@@ -1,0 +1,10 @@
+
+resume_id,job_id,resume_text,job_text,relevance_label
+R1,J1,"Python SQL Flask REST APIs","Python SQL backend API development",1
+R2,J1,"React CSS HTML frontend components","Python SQL backend API development",0
+R3,J2,"AWS Docker Linux CI CD","AWS Docker cloud infrastructure",1
+R4,J2,"Digital marketing SEO social media","AWS Docker cloud infrastructure",0
+R5,J3,"PostgreSQL SQL database queries joins","SQL PostgreSQL database management",1
+R6,J3,"Java Android mobile application development","SQL PostgreSQL database management",0
+R7,J4,"Python pandas data cleaning visualization","Python data analysis pandas",1
+R8,J4,"Kubernetes Docker Jenkins deployment pipelines","Python data analysis pandas",0
