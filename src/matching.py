@@ -17,12 +17,13 @@ def calculate_skill_coverage(required_skills, resume_skills):
     missing = sorted(required - candidate)
 
     coverage = len(matched) / len(required) * 100
-    return round(coverage, 2), missing
+    return round(coverage, 2), missing, matched
 
 if __name__ == "__main__":
     job_skills = ["Python", "Machine Learning", "Data Analysis"]
     resume_skills = ["Python", "Data Analysis", "SQL"]
 
-    score, missing = calculate_skill_coverage(job_skills, resume_skills)
+    score, missing, matched = calculate_skill_coverage(job_skills, resume_skills)
     print(f"Skill coverage: {score}%")
     print(f"Missing skills: {missing}")
+    print(f"Matched skills: {matched}")

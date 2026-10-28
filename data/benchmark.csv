@@ -1,10 +1,34 @@
 
 resume_id,job_id,resume_text,job_text,relevance_label
-R1,J1,"Python SQL Flask REST APIs","Python SQL backend API development",1
-R2,J1,"React CSS HTML frontend components","Python SQL backend API development",0
-R3,J2,"AWS Docker Linux CI CD","AWS Docker cloud infrastructure",1
-R4,J2,"Digital marketing SEO social media","AWS Docker cloud infrastructure",0
-R5,J3,"PostgreSQL SQL database queries joins","SQL PostgreSQL database management",1
-R6,J3,"Java Android mobile application development","SQL PostgreSQL database management",0
-R7,J4,"Python pandas data cleaning visualization","Python data analysis pandas",1
-R8,J4,"Kubernetes Docker Jenkins deployment pipelines","Python data analysis pandas",0
+R01,J1,"Python SQL Flask REST APIs backend development","Python SQL Flask backend API development",2
+R02,J1,"Python SQL Django REST API development","Python SQL Flask backend API development",2
+R03,J1,"Python SQL programming coursework","Python SQL Flask backend API development",1
+R04,J1,"React CSS HTML frontend components","Python SQL Flask backend API development",0
+R05,J1,"Java Spring Boot REST APIs","Python SQL Flask backend API development",1
+R06,J1,"Python Python SQL SQL Flask Flask REST APIs","Python SQL Flask backend API development",1
+R07,J1,"Excel accounting financial reporting","Python SQL Flask backend API development",0
+R08,J1,"C++ algorithms data structures","Python SQL Flask backend API development",0
+R09,J2,"AWS Docker Linux CI CD cloud infrastructure","AWS Docker Linux cloud infrastructure",2
+R10,J2,"AWS EC2 S3 IAM VPC deployment","AWS Docker Linux cloud infrastructure",2
+R11,J2,"Linux Bash scripting server administration","AWS Docker Linux cloud infrastructure",1
+R12,J2,"Digital marketing SEO social media","AWS Docker Linux cloud infrastructure",0
+R13,J2,"Docker Kubernetes Jenkins deployment pipelines","AWS Docker Linux cloud infrastructure",1
+R14,J2,"AWS AWS Docker Docker Linux Linux","AWS Docker Linux cloud infrastructure",1
+R15,J2,"Python pandas data visualization","AWS Docker Linux cloud infrastructure",0
+R16,J2,"HTML CSS JavaScript React UI development","AWS Docker Linux cloud infrastructure",0
+R17,J3,"PostgreSQL SQL database queries joins","SQL PostgreSQL database management",2
+R18,J3,"SQL MySQL database design query optimization","SQL PostgreSQL database management",2
+R19,J3,"PostgreSQL indexes joins transactions","SQL PostgreSQL database management",2
+R20,J3,"Java Android mobile application development","SQL PostgreSQL database management",0
+R21,J3,"Python pandas data cleaning","SQL PostgreSQL database management",1
+R22,J3,"SQL SQL PostgreSQL PostgreSQL database queries","SQL PostgreSQL database management",1
+R23,J3,"AWS Docker Linux infrastructure","SQL PostgreSQL database management",0
+R24,J3,"Excel bookkeeping financial analysis","SQL PostgreSQL database management",0
+R25,J4,"Python pandas data cleaning visualization","Python data analysis pandas",2
+R26,J4,"Python NumPy pandas exploratory data analysis","Python data analysis pandas",2
+R27,J4,"SQL Excel business reporting dashboards","Python data analysis pandas",1
+R28,J4,"Kubernetes Docker Jenkins deployment pipelines","Python data analysis pandas",0
+R29,J4,"Python statistics data cleaning charts","Python data analysis pandas",2
+R30,J4,"Python Python pandas pandas data analysis","Python data analysis pandas",1
+R31,J4,"Java Spring Boot microservices","Python data analysis pandas",0
+R32,J4,"Photoshop graphic design branding","Python data analysis pandas",0
