@@ -4,9 +4,13 @@ import React, { useEffect, useRef } from "react";
 
 /** Dark when a .dark / [data-theme=dark] ancestor says so, light when .light says so, else the system's setting. */
 const isDark = (host, mq) => {
-  if (host.closest(".dark, [data-theme='dark']")) return true;
-  if (host.closest(".light, [data-theme='light']")) return false;
-  return !!mq?.matches;
+  if (typeof document !== 'undefined') {
+    if (document.documentElement.classList.contains('dark')) return true;
+    if (document.documentElement.classList.contains('light')) return false;
+  }
+  if (host?.closest?.(".dark, [data-theme='dark']")) return true;
+  if (host?.closest?.(".light, [data-theme='light']")) return false;
+  return false;
 };
 
 /** The questions, tailored for Hiredge - The Intelligent Career & Bias-Free Hiring Hub. */
@@ -215,8 +219,8 @@ const CSS = `
   --tui-face-lo: #DCD6CA;
   --tui-well: #D8D2C4;
   --tui-skirt: #B8B09F;
-  --tui-ink: #1B1A17;
-  --tui-ink-2: #615B52;
+  --tui-ink: #11141B;
+  --tui-ink-2: #3E3B36;
   --tui-rule: rgb(193 95 60 / 0.16);
   --tui-cap: #C15F3C;
   --tui-cap-hi: #D36C47;
@@ -314,9 +318,24 @@ const CSS = `
   font: 800 clamp(32px, 4.5cqi, 54px)/1.05 var(--fq-sans);
   letter-spacing: -0.03em;
   text-wrap: balance;
-  color: var(--tui-ink);
+  color: #11141B !important;
 }
-.fq-head .fq-lead { margin-top: 18px; max-width: 38ch; font-size: clamp(15px, 1.2cqi, 17px); color: var(--tui-ink-2); text-wrap: pretty; }
+:is(.dark, [data-theme='dark']) .fq-title,
+.fq[data-finish='graphite'] .fq-title {
+  color: #FFFFFF !important;
+}
+.fq-head .fq-lead {
+  margin-top: 18px;
+  max-width: 38ch;
+  font-size: clamp(15px, 1.2cqi, 17px);
+  color: #2D3748 !important;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+:is(.dark, [data-theme='dark']) .fq-head .fq-lead,
+.fq[data-finish='graphite'] .fq-head .fq-lead {
+  color: #CBD5E1 !important;
+}
 
 .fq-drawer {
   position: relative;
@@ -482,7 +501,16 @@ const CSS = `
   margin-top: 28px;
   padding-inline: 4px;
 }
-.fq-note { font-size: 14.5px; color: var(--tui-ink-2); max-width: 44ch; }
+.fq-note {
+  font-size: 14.5px;
+  color: #2D3748 !important;
+  font-weight: 500;
+  max-width: 44ch;
+}
+:is(.dark, [data-theme='dark']) .fq-note,
+.fq[data-finish='graphite'] .fq-note {
+  color: #CBD5E1 !important;
+}
 .fq-key {
   display: inline-flex;
   align-items: center;
