@@ -7,6 +7,7 @@ import {
   ShieldCheck, 
   Users, 
   LogOut,
+  Settings,
   Calendar,
   Layers,
   Award,
@@ -14,7 +15,7 @@ import {
   Inbox
 } from 'lucide-react';
 
-export default function HiredgeDashboard({ user, onSignOut }) {
+export default function HiredgeDashboard({ user, onSignOut, onOpenSettings }) {
   const isRecruiter = user?.role === 'recruiter';
 
   return (

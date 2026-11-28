@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { LayoutDashboard, LogIn, ArrowUpRight, Sun, Moon, Info, Settings, HelpCircle } from 'lucide-react';
 
-export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut }) {
+export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut, onOpenSettings }) {
   const { toast, theme, toggleTheme } = useApp();
 
   return (
@@ -102,16 +102,20 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
         {/* Right Section: Custom Settings Button + Theme Switcher + Auth Button */}
         <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
           
-          {/* Custom Settings Button just before Theme changing button */}
-          <motion.button
-            whileHover={{ scale: 1.08, rotate: 15 }}
-            whileTap={{ scale: 0.92, rotate: -15 }}
-            onClick={() => toast({ type: 'info', message: 'Hiredge Preferences: System Theme, Notification Keys & Security Verified.' })}
-            className="p-2.5 rounded-2xl bg-white dark:bg-gray-800 border border-[#DDD5C8] dark:border-white/15 shadow-xs hover:border-[#C15F3C]/50 hover:shadow-sm transition-all cursor-pointer flex items-center justify-center text-[#615B52] dark:text-gray-300 hover:text-[#C15F3C] dark:hover:text-[#F3C3A6]"
-            title="Hiredge Preferences & Settings"
-          >
-            <Settings className="w-4 h-4" />
-          </motion.button>
+          {/* Settings Button: Only visible when logged in / signed in */}
+          {currentUser && (
+            <motion.button
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              whileHover={{ scale: 1.08, rotate: 20 }}
+              whileTap={{ scale: 0.92, rotate: -15 }}
+              onClick={onOpenSettings}
+              className="p-2.5 rounded-2xl bg-white dark:bg-gray-800 border border-[#DDD5C8] dark:border-white/15 shadow-xs hover:border-[#C15F3C]/50 hover:shadow-sm transition-all cursor-pointer flex items-center justify-center text-[#615B52] dark:text-gray-300 hover:text-[#C15F3C] dark:hover:text-[#F3C3A6]"
+              title="Account Settings"
+            >
+              <Settings className="w-4 h-4" />
+            </motion.button>
+          )}
 
           {/* Custom Animated Theme Switcher Button */}
           <motion.button
