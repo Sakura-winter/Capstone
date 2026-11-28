@@ -10,6 +10,8 @@ import CandidatePortal from './components/CandidatePortal';
 import BiasAuditView from './components/BiasAuditView';
 import AboutSection from './components/AboutSection';
 import FAQSection from './components/FAQSection';
+import FeedbackSection from './components/FeedbackSection';
+import HelpDeskSection from './components/HelpDeskSection';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('landing'); // 'landing' | 'auth' | 'dashboard' | 'company' | 'candidates' | 'bias' | 'about' | 'faq'
@@ -104,6 +106,12 @@ export default function App() {
         )}
         {activeTab === 'faq' && (
           <FAQSection onNavigate={setActiveTab} />
+        )}
+        {activeTab === 'feedback' && (
+          <FeedbackSection onNavigate={setActiveTab} currentUser={currentUser} />
+        )}
+        {activeTab === 'helpdesk' && (
+          <HelpDeskSection onNavigate={setActiveTab} currentUser={currentUser} />
         )}
       </main>
 

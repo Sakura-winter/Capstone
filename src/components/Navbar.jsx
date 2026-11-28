@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
-import { LayoutDashboard, LogIn, ArrowUpRight, Sun, Moon, Info, Settings, HelpCircle } from 'lucide-react';
+import { LayoutDashboard, LogIn, ArrowUpRight, Sun, Moon, Info, Settings, HelpCircle, MessageSquareHeart, LifeBuoy } from 'lucide-react';
 
 export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut, onOpenSettings }) {
   const { toast, theme, toggleTheme } = useApp();
@@ -82,6 +82,30 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
           >
             <HelpCircle className="w-4 h-4" />
             <span>FAQ Drawer</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('feedback')}
+            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              activeTab === 'feedback'
+                ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
+                : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
+            }`}
+          >
+            <MessageSquareHeart className="w-4 h-4" />
+            <span>Feedback</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('helpdesk')}
+            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              activeTab === 'helpdesk'
+                ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
+                : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
+            }`}
+          >
+            <LifeBuoy className="w-4 h-4" />
+            <span>Help Desk</span>
           </button>
 
           {currentUser && (
