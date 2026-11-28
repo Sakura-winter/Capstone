@@ -32,6 +32,8 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
   const [recruiterStep, setRecruiterStep] = useState('credentials');
   const [otpCode, setOtpCode] = useState(['', '', '', '', '', '']);
   const [resendCooldown, setResendCooldown] = useState(0);
+  const [generatedOtp, setGeneratedOtp] = useState('849201');
+  const [otpToast, setOtpToast] = useState(false);
 
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
@@ -60,9 +62,19 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
     }, 1800);
   };
 
+  // Generate random 6 digit OTP for demonstration
+  const generateNewOtp = () => {
+    const code = Math.floor(100000 + Math.random() * 900000).toString();
+    setGeneratedOtp(code);
+    setOtpToast(true);
+    setTimeout(() => setOtpToast(false), 9000);
+    return code;
+  };
+
   // Handle Recruiter Step 1 (Credentials) -> Step 2 (2FA OTP)
   const handleRecruiterCredentialsSubmit = (e) => {
     e.preventDefault();
+    const newCode = generateNewOtp();
     setRecruiterStep('2fa');
     setResendCooldown(45);
     const interval = setInterval(() => {
@@ -74,6 +86,12 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
         return prev - 1;
       });
     }, 1000);
+  };
+
+  const handleAutoFillOtp = () => {
+    if (generatedOtp) {
+      setOtpCode(generatedOtp.split(''));
+    }
   };
 
   // Handle OTP digit changes
@@ -536,6 +554,38 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
                       </p>
                     </div>
 
+                    {/* Simulated Live Inbox Banner with Instant 1-Click Auto-Fill */}
+                    <div className="p-3.5 rounded-2xl border bg-black/5 dark:bg-white/5 space-y-2 text-left" style={{ borderColor: 'var(--card-border)' }}>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#C15F3C] flex items-center gap-1.5">
+                          <Mail className="w-3.5 h-3.5" />
+                          <span>Simulation: Simulated Email Inbox</span>
+                        </span>
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold">
+                          Token Ready
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between pt-1">
+                        <div>
+                          <p className="text-xs font-bold" style={{ color: 'var(--app-text)' }}>
+                            Your Security Verification Code:
+                          </p>
+                          <p className="text-xl font-black font-mono tracking-widest text-[#C15F3C] mt-0.5">
+                            {generatedOtp}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleAutoFillOtp}
+                          className="px-3 py-1.5 rounded-xl bg-[#C15F3C]/15 hover:bg-[#C15F3C] hover:text-white text-[#C15F3C] text-xs font-bold border border-[#C15F3C]/30 transition-all cursor-pointer flex items-center gap-1"
+                          title="Auto-fill the 6 input boxes with this code"
+                        >
+                          <Sparkles className="w-3.5 h-3.5" />
+                          <span>1-Click Auto Fill</span>
+                        </button>
+                      </div>
+                    </div>
+
                     <form onSubmit={handleVerifyOtp} className="space-y-6">
                       {/* 6 Digit Input Boxes */}
                       <div className="flex justify-center gap-2.5 sm:gap-3">
@@ -568,7 +618,10 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
                         <button
                           type="button"
                           disabled={resendCooldown > 0}
-                          onClick={() => setResendCooldown(45)}
+                          onClick={() => {
+                            generateNewOtp();
+                            setResendCooldown(45);
+                          }}
                           className={`font-semibold cursor-pointer flex items-center gap-1 ${resendCooldown > 0 ? 'text-gray-400 cursor-not-allowed' : 'text-[#C15F3C] hover:underline'}`}
                         >
                           <RefreshCw className="w-3 h-3" />
