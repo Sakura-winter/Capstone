@@ -8,6 +8,7 @@ import {
   Users, 
   LogOut,
   Settings,
+  Pencil,
   Calendar,
   Layers,
   Award,
@@ -15,7 +16,7 @@ import {
   Inbox
 } from 'lucide-react';
 
-export default function HiredgeDashboard({ user, onSignOut, onOpenSettings }) {
+export default function HiredgeDashboard({ user, onSignOut, onOpenSettings, onOpenProfileStudio }) {
   const isRecruiter = user?.role === 'recruiter';
 
   return (
@@ -24,8 +25,27 @@ export default function HiredgeDashboard({ user, onSignOut, onOpenSettings }) {
       {/* Dashboard Top Header Bar with Verified Session Details */}
       <div className="rounded-[32px] glass-cream-card-warm p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
         <div className="flex items-center space-x-4">
-          <div className="w-16 h-16 rounded-full overflow-hidden border bg-white shadow-xs shrink-0" style={{ borderColor: 'var(--card-border)' }}>
-            <img src="/hiredge-logo.jpg" alt="User Avatar" className="w-full h-full object-cover" />
+          <div className="relative group shrink-0">
+            <div 
+              className="w-16 h-16 rounded-full overflow-hidden border bg-white shadow-xs" 
+              style={{ 
+                borderColor: user?.auraGlow === 'emerald' ? '#10B981' : user?.auraGlow === 'cyan' ? '#06B6D4' : '#C15F3C',
+                boxShadow: user?.auraGlow ? '0 0 16px rgba(193, 95, 60, 0.35)' : undefined
+              }}
+            >
+              <img src={user?.avatar || '/hiredge-logo.jpg'} alt="User Avatar" className="w-full h-full object-cover" />
+            </div>
+            
+            {/* Pencil button directly on avatar */}
+            <motion.button
+              whileHover={{ scale: 1.15 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={onOpenProfileStudio}
+              className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#C15F3C] text-white flex items-center justify-center shadow-md border-2 border-white dark:border-gray-900 cursor-pointer"
+              title="Customize Profile & Avatar"
+            >
+              <Pencil className="w-3 h-3" />
+            </motion.button>
           </div>
 
           <div>
@@ -48,7 +68,19 @@ export default function HiredgeDashboard({ user, onSignOut, onOpenSettings }) {
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={onOpenProfileStudio}
+            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-bold transition-all hover:border-[#C15F3C] hover:text-[#C15F3C] cursor-pointer shadow-2xs"
+            style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--card-border)', color: 'var(--app-text)' }}
+            title="Open Profile Studio Customization"
+          >
+            <Pencil className="w-3.5 h-3.5 text-[#C15F3C]" />
+            <span>Edit Profile</span>
+          </motion.button>
+
           <button 
             onClick={onSignOut}
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-bold transition-all hover:bg-rose-500/10 hover:border-rose-500/30 hover:text-rose-600 cursor-pointer"

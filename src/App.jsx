@@ -4,6 +4,7 @@ import LandingPage from './components/LandingPage';
 import AuthSection from './components/AuthSection';
 import HiredgeDashboard from './components/HiredgeDashboard';
 import SettingsModal from './components/SettingsModal';
+import ProfileCustomizationSection from './components/ProfileCustomizationSection';
 import WayfernFooter from './components/WayfernFooter';
 import CompanyConsole from './components/CompanyConsole';
 import CandidatePortal from './components/CandidatePortal';
@@ -96,6 +97,19 @@ export default function App() {
             user={currentUser} 
             onSignOut={handleSignOut} 
             onOpenSettings={() => setIsSettingsOpen(true)}
+            onOpenProfileStudio={() => setActiveTab('profile-customization')}
+          />
+        )}
+        {activeTab === 'profile-customization' && (
+          <ProfileCustomizationSection 
+            currentUser={currentUser}
+            onUpdateProfile={(updatedUser) => {
+              setCurrentUser(updatedUser);
+              try {
+                localStorage.setItem('hiredge_user', JSON.stringify(updatedUser));
+              } catch (e) {}
+            }}
+            onNavigateBack={() => setActiveTab('dashboard')}
           />
         )}
         {activeTab === 'company' && <CompanyConsole />}
