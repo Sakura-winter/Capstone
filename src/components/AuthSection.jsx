@@ -28,12 +28,12 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
   // 'login' | 'signup'
   const [authMode, setAuthMode] = useState('login');
   
-  // Recruiter 2-Step Verification state: 'credentials' | '2fa' | 'verified'
+  // Recruiter 2-Step Verification state: 'credentials' | 'captcha' | 'verified'
   const [recruiterStep, setRecruiterStep] = useState('credentials');
-  const [otpCode, setOtpCode] = useState(['', '', '', '', '', '']);
-  const [resendCooldown, setResendCooldown] = useState(0);
-  const [generatedOtp, setGeneratedOtp] = useState('849201');
-  const [otpToast, setOtpToast] = useState(false);
+  const [captchaCode, setCaptchaCode] = useState('');
+  const [userCaptchaInput, setUserCaptchaInput] = useState('');
+  const [captchaError, setCaptchaError] = useState('');
+  const [captchaKey, setCaptchaKey] = useState(0);
 
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
@@ -62,66 +62,48 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
     }, 1800);
   };
 
-  // Generate random 6 digit OTP for demonstration
-  const generateNewOtp = () => {
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
-    setGeneratedOtp(code);
-    setOtpToast(true);
-    setTimeout(() => setOtpToast(false), 9000);
-    return code;
+  // Generate random alphanumeric 6-character Captcha string
+  const generateNewCaptcha = () => {
+    const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz';
+    let result = '';
+    for (let i = 0; i < 6; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    setCaptchaCode(result);
+    setUserCaptchaInput('');
+    setCaptchaError('');
+    setCaptchaKey(prev => prev + 1);
+    return result;
   };
 
-  // Handle Recruiter Step 1 (Credentials) -> Step 2 (2FA OTP)
+  // Handle Recruiter Step 1 (Credentials) -> Step 2 (Security Captcha)
   const handleRecruiterCredentialsSubmit = (e) => {
     e.preventDefault();
-    const newCode = generateNewOtp();
-    setRecruiterStep('2fa');
-    setResendCooldown(45);
-    const interval = setInterval(() => {
-      setResendCooldown((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
+    generateNewCaptcha();
+    setRecruiterStep('captcha');
   };
 
-  const handleAutoFillOtp = () => {
-    if (generatedOtp) {
-      setOtpCode(generatedOtp.split(''));
-    }
-  };
-
-  // Handle OTP digit changes
-  const handleOtpChange = (index, value) => {
-    if (value.length > 1) value = value.slice(-1);
-    const newOtp = [...otpCode];
-    newOtp[index] = value;
-    setOtpCode(newOtp);
-
-    // Auto-advance to next input
-    if (value && index < 5) {
-      const nextInput = document.getElementById(`otp-${index + 1}`);
-      if (nextInput) nextInput.focus();
-    }
-  };
-
-  const handleOtpKeyDown = (index, e) => {
-    if (e.key === 'Backspace' && !otpCode[index] && index > 0) {
-      const prevInput = document.getElementById(`otp-${index - 1}`);
-      if (prevInput) prevInput.focus();
-    }
-  };
-
-  // Handle Recruiter OTP Submit
-  const handleVerifyOtp = (e) => {
+  // Handle Captcha Verification Submit
+  const handleVerifyCaptcha = (e) => {
     e.preventDefault();
+    setCaptchaError('');
+
+    if (!userCaptchaInput.trim()) {
+      setCaptchaError('Please enter the security verification characters.');
+      return;
+    }
+
+    if (userCaptchaInput.trim() !== captchaCode) {
+      setCaptchaError('Incorrect characters entered. Captcha is case-sensitive.');
+      generateNewCaptcha();
+      return;
+    }
+
+    // Success
     setRecruiterStep('verified');
     setTimeout(() => {
       setRecruiterStep('credentials');
-      setOtpCode(['', '', '', '', '', '']);
+      setUserCaptchaInput('');
       if (onAuthSuccess) {
         onAuthSuccess({
           role: 'recruiter',
@@ -130,7 +112,7 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
           email: formData.workEmail || 'recruiter@company.com'
         });
       }
-    }, 1800);
+    }, 1500);
   };
 
   return (
@@ -434,10 +416,10 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
                   <div className="w-12 h-0.5 bg-gray-300 dark:bg-gray-700" />
 
                   <div className="flex items-center gap-2">
-                    <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${recruiterStep === '2fa' ? 'bg-[#C15F3C] text-white' : recruiterStep === 'verified' ? 'bg-emerald-500 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-500'}`}>
+                    <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${recruiterStep === 'captcha' ? 'bg-[#C15F3C] text-white' : recruiterStep === 'verified' ? 'bg-emerald-500 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-500'}`}>
                       2
                     </span>
-                    <span className="text-xs font-bold" style={{ color: recruiterStep === '2fa' ? 'var(--app-text)' : 'var(--app-text-muted)' }}>Security OTP (2FA)</span>
+                    <span className="text-xs font-bold" style={{ color: recruiterStep === 'captcha' ? 'var(--app-text)' : 'var(--app-text-muted)' }}>Security Captcha</span>
                   </div>
                 </div>
 
@@ -534,8 +516,8 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
                   </div>
                 )}
 
-                {/* Sub-Step 2: Recruiter 2FA OTP Code Verification */}
-                {recruiterStep === '2fa' && (
+                {/* Sub-Step 2: Recruiter Security Captcha Verification */}
+                {recruiterStep === 'captcha' && (
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -543,99 +525,120 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
                   >
                     <div className="text-center space-y-2">
                       <div className="w-14 h-14 mx-auto rounded-full bg-[#C15F3C]/15 text-[#C15F3C] flex items-center justify-center shadow-xs">
-                        <Fingerprint className="w-8 h-8" />
+                        <ShieldCheck className="w-8 h-8" />
                       </div>
                       <h4 className="text-2xl font-black" style={{ color: 'var(--app-text)' }}>
-                        Two-Factor Authentication
+                        Security Verification
                       </h4>
                       <p className="text-xs max-w-sm mx-auto" style={{ color: 'var(--app-text-muted)' }}>
-                        We sent a 6-digit security token to your registered work email: <br />
-                        <strong className="text-[#C15F3C] font-mono">{formData.workEmail || 'recruiter@company.com'}</strong>
+                        Confirm you are a verified human recruiter by typing the randomly generated security characters below.
                       </p>
                     </div>
 
-                    {/* Simulated Live Inbox Banner with Instant 1-Click Auto-Fill */}
-                    <div className="p-3.5 rounded-2xl border bg-black/5 dark:bg-white/5 space-y-2 text-left" style={{ borderColor: 'var(--card-border)' }}>
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#C15F3C] flex items-center gap-1.5">
-                          <Mail className="w-3.5 h-3.5" />
-                          <span>Simulation: Simulated Email Inbox</span>
-                        </span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold">
-                          Token Ready
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between pt-1">
-                        <div>
-                          <p className="text-xs font-bold" style={{ color: 'var(--app-text)' }}>
-                            Your Security Verification Code:
-                          </p>
-                          <p className="text-xl font-black font-mono tracking-widest text-[#C15F3C] mt-0.5">
-                            {generatedOtp}
-                          </p>
+                    <form onSubmit={handleVerifyCaptcha} className="space-y-5">
+                      
+                      {/* Tactile Organic Wave CAPTCHA Box */}
+                      <div className="p-4 rounded-2xl border bg-black/5 dark:bg-white/5 space-y-3" style={{ borderColor: 'var(--card-border)' }}>
+                        <div className="flex items-center justify-between text-xs px-1">
+                          <span className="font-bold text-[#C15F3C] uppercase text-[10px] tracking-wider">
+                            Security Image
+                          </span>
+                          <button
+                            type="button"
+                            onClick={generateNewCaptcha}
+                            className="text-xs font-semibold text-[#C15F3C] hover:underline flex items-center gap-1 cursor-pointer"
+                            title="Generate another code"
+                          >
+                            <RefreshCw className="w-3.5 h-3.5" />
+                            <span>Change Captcha</span>
+                          </button>
                         </div>
-                        <button
-                          type="button"
-                          onClick={handleAutoFillOtp}
-                          className="px-3 py-1.5 rounded-xl bg-[#C15F3C]/15 hover:bg-[#C15F3C] hover:text-white text-[#C15F3C] text-xs font-bold border border-[#C15F3C]/30 transition-all cursor-pointer flex items-center gap-1"
-                          title="Auto-fill the 6 input boxes with this code"
+
+                        {/* Styled Distorted Noise Display Canvas */}
+                        <div 
+                          key={captchaKey}
+                          className="h-18 rounded-xl border flex items-center justify-center select-none relative overflow-hidden shadow-inner cursor-pointer"
+                          onClick={generateNewCaptcha}
+                          style={{ 
+                            background: 'repeating-linear-gradient(45deg, rgba(193,95,60,0.06), rgba(193,95,60,0.06) 10px, rgba(0,0,0,0.04) 10px, rgba(0,0,0,0.04) 20px)',
+                            borderColor: 'var(--card-border)' 
+                          }}
+                          title="Click to refresh image"
                         >
-                          <Sparkles className="w-3.5 h-3.5" />
-                          <span>1-Click Auto Fill</span>
-                        </button>
-                      </div>
-                    </div>
+                          {/* Noise wave lines */}
+                          <svg className="absolute inset-0 w-full h-full opacity-35 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="0" y1="20" x2="350" y2="45" stroke="#C15F3C" strokeWidth="1.5" />
+                            <line x1="0" y1="55" x2="350" y2="15" stroke="#736B5E" strokeWidth="1" strokeDasharray="5,5" />
+                            <circle cx="50" cy="30" r="15" fill="none" stroke="#C15F3C" strokeWidth="1" opacity="0.4" />
+                            <circle cx="220" cy="40" r="25" fill="none" stroke="#C15F3C" strokeWidth="0.8" opacity="0.3" />
+                          </svg>
 
-                    <form onSubmit={handleVerifyOtp} className="space-y-6">
-                      {/* 6 Digit Input Boxes */}
-                      <div className="flex justify-center gap-2.5 sm:gap-3">
-                        {otpCode.map((digit, index) => (
+                          {/* Individual Styled Displaced Characters */}
+                          <div className="flex items-center justify-center gap-2.5 sm:gap-3.5 relative z-10 px-4">
+                            {captchaCode.split('').map((char, cIdx) => {
+                              const rotations = [-12, 8, -6, 14, -10, 12];
+                              const offsets = [3, -2, 4, -3, 2, -4];
+                              const colors = ['#C15F3C', '#2B2823', '#A84B29', '#C15F3C', '#3E3830', '#D97706'];
+                              return (
+                                <span
+                                  key={cIdx}
+                                  className="text-2xl sm:text-3xl font-black font-mono tracking-wider italic"
+                                  style={{
+                                    transform: `rotate(${rotations[cIdx % rotations.length]}deg) translateY(${offsets[cIdx % offsets.length]}px)`,
+                                    color: colors[cIdx % colors.length],
+                                    textShadow: '1px 1px 2px rgba(0,0,0,0.2)'
+                                  }}
+                                >
+                                  {char}
+                                </span>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* User Captcha Input Field */}
+                      <div>
+                        <label className="block text-xs font-bold mb-1.5" style={{ color: 'var(--app-text)' }}>
+                          Enter the characters shown above
+                        </label>
+                        <div className="relative">
                           <input
-                            key={index}
-                            id={`otp-${index}`}
                             type="text"
-                            inputMode="numeric"
-                            maxLength={1}
-                            value={digit}
-                            onChange={(e) => handleOtpChange(index, e.target.value)}
-                            onKeyDown={(e) => handleOtpKeyDown(index, e)}
-                            className="w-11 h-13 sm:w-12 sm:h-14 text-center text-lg font-black font-mono rounded-xl border focus:outline-none focus:border-[#C15F3C] focus:ring-2 focus:ring-[#C15F3C]/20 transition-all shadow-xs"
+                            value={userCaptchaInput}
+                            onChange={(e) => setUserCaptchaInput(e.target.value)}
+                            placeholder="Type captcha characters here"
+                            autoFocus
+                            className="w-full px-4 py-3 rounded-xl border text-base font-mono font-bold tracking-widest text-center focus:outline-none focus:border-[#C15F3C] focus:ring-2 focus:ring-[#C15F3C]/20 shadow-xs transition-colors"
                             style={{ backgroundColor: 'var(--input-bg)', color: 'var(--app-text)', borderColor: 'var(--card-border)' }}
-                            autoFocus={index === 0}
                           />
-                        ))}
+                        </div>
                       </div>
 
-                      <div className="flex items-center justify-between text-xs px-2" style={{ color: 'var(--app-text-muted)' }}>
+                      {captchaError && (
+                        <p className="text-xs font-bold text-rose-600 dark:text-rose-400 text-center">
+                          {captchaError}
+                        </p>
+                      )}
+
+                      <div className="flex items-center justify-between text-xs px-1" style={{ color: 'var(--app-text-muted)' }}>
                         <button
                           type="button"
                           onClick={() => setRecruiterStep('credentials')}
                           className="hover:underline text-gray-500 cursor-pointer"
                         >
-                          ← Change Email
+                          ← Change Credentials
                         </button>
-
-                        <button
-                          type="button"
-                          disabled={resendCooldown > 0}
-                          onClick={() => {
-                            generateNewOtp();
-                            setResendCooldown(45);
-                          }}
-                          className={`font-semibold cursor-pointer flex items-center gap-1 ${resendCooldown > 0 ? 'text-gray-400 cursor-not-allowed' : 'text-[#C15F3C] hover:underline'}`}
-                        >
-                          <RefreshCw className="w-3 h-3" />
-                          <span>{resendCooldown > 0 ? `Resend code in ${resendCooldown}s` : 'Resend Code'}</span>
-                        </button>
+                        <span className="text-[11px] text-[#736B5E]">Case-sensitive</span>
                       </div>
 
                       <motion.button
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         type="submit"
-                        disabled={otpCode.some((d) => !d)}
+                        disabled={!userCaptchaInput.trim()}
                         className={`w-full py-3.5 px-4 rounded-xl font-bold text-xs text-white transition-all flex items-center justify-center gap-2 cursor-pointer shadow-md ${
-                          otpCode.every((d) => d)
+                          userCaptchaInput.trim()
                             ? 'bg-[#C15F3C] hover:bg-[#A84B29] shadow-[#C15F3C]/25'
                             : 'bg-gray-400 dark:bg-gray-700 opacity-60 cursor-not-allowed'
                         }`}
