@@ -37,7 +37,7 @@ const CARDS = Object.freeze([
   }),
   Object.freeze({
     id: 'beta', tab: 'Beta Release',
-    q: 'What does the Hiredge Î² (Beta) status signify?',
+    q: 'What does the Hiredge β (Beta) status signify?',
     a: 'Hiredge is currently operating in curated Beta for select enterprise hiring partners and ambitious candidates. All core matching algorithms, DIR fairness engines, and secure portals are live and fully active.',
   }),
   Object.freeze({
@@ -108,6 +108,101 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 let seq = 0;
 
+
+// Realistic tactile physical audio synthesis using Web Audio API (zero external assets, instant zero-latency)
+let audioCtx = null;
+
+function getAudioContext() {
+  if (typeof window === 'undefined') return null;
+  if (!audioCtx) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (AudioContext) {
+      audioCtx = new AudioContext();
+    }
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
+
+function playPaperDrawerSound(isOpenAction = true) {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    // Component 1: Tactile Cardboard / Heavy Manilla Paper Slide (Filtered Textured Pink Noise)
+    const bufferSize = Math.floor(ctx.sampleRate * 0.22);
+    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const output = noiseBuffer.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + white * 0.0555179;
+      b1 = 0.99332 * b1 + white * 0.0750759;
+      b2 = 0.96900 * b2 + white * 0.1538520;
+      output[i] = (b0 + b1 + b2) * 0.4;
+    }
+
+    const noiseNode = ctx.createBufferSource();
+    noiseNode.buffer = noiseBuffer;
+
+    // Bandpass filter centered around 1400Hz - 2200Hz to simulate crisp paper-on-paper friction
+    const paperFilter = ctx.createBiquadFilter();
+    paperFilter.type = 'bandpass';
+    paperFilter.frequency.setValueAtTime(isOpenAction ? 1800 : 1300, now);
+    paperFilter.frequency.exponentialRampToValueAtTime(isOpenAction ? 850 : 1600, now + 0.2);
+    paperFilter.Q.setValueAtTime(1.8, now);
+
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.setValueAtTime(0.001, now);
+    noiseGain.gain.linearRampToValueAtTime(0.12, now + 0.03);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.21);
+
+    noiseNode.connect(paperFilter);
+    paperFilter.connect(noiseGain);
+    noiseGain.connect(ctx.destination);
+    noiseNode.start(now);
+    noiseNode.stop(now + 0.22);
+
+    // Component 2: Drawer Rail Wooden / Aluminium Glide Resonance
+    const glideOsc = ctx.createOscillator();
+    const glideGain = ctx.createGain();
+    glideOsc.type = 'triangle';
+    glideOsc.frequency.setValueAtTime(isOpenAction ? 140 : 210, now);
+    glideOsc.frequency.exponentialRampToValueAtTime(isOpenAction ? 75 : 90, now + 0.15);
+
+    glideGain.gain.setValueAtTime(0.001, now);
+    glideGain.gain.linearRampToValueAtTime(0.045, now + 0.02);
+    glideGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+
+    glideOsc.connect(glideGain);
+    glideGain.connect(ctx.destination);
+    glideOsc.start(now);
+    glideOsc.stop(now + 0.16);
+
+    // Component 3: Subtle tactile drawer latch / index card stop click
+    const clickOsc = ctx.createOscillator();
+    const clickGain = ctx.createGain();
+    clickOsc.type = 'sine';
+    const clickStartTime = isOpenAction ? now + 0.015 : now + 0.005;
+    clickOsc.frequency.setValueAtTime(isOpenAction ? 520 : 380, clickStartTime);
+    clickOsc.frequency.exponentialRampToValueAtTime(80, clickStartTime + 0.035);
+
+    clickGain.gain.setValueAtTime(0.001, clickStartTime);
+    clickGain.gain.linearRampToValueAtTime(0.08, clickStartTime + 0.004);
+    clickGain.gain.exponentialRampToValueAtTime(0.0001, clickStartTime + 0.035);
+
+    clickOsc.connect(clickGain);
+    clickGain.connect(ctx.destination);
+    clickOsc.start(clickStartTime);
+    clickOsc.stop(clickStartTime + 0.04);
+  } catch (e) {
+    // Graceful fallback if Web Audio is blocked or unsupported
+  }
+}
+
 function mount(host, opts = {}) {
   let o = normalise(opts);
   const uid = `fq${(seq += 1)}`;
@@ -128,6 +223,11 @@ function mount(host, opts = {}) {
       </summary>
       <div class="fq-face"><p class="fq-a">${esc(c.a)}</p><p class="fq-filed" aria-hidden="true">Filed under ${esc(c.tab)} · ${cardNumber(i)}</p></div>
     </details>`).join('');
+    // Attach paper drawer open/close realistic audio effect
+    root.querySelectorAll('.fq-card').forEach((card) => {
+      card.removeEventListener('click', card._soundHandler);
+    });
+
     root.innerHTML = `<div class="fq-wrap">
   <header class="fq-head">
     <p class="fq-label"></p>
@@ -154,6 +254,24 @@ function mount(host, opts = {}) {
     root.querySelector('.fq-holder-card').textContent = o.drawer;
     root.querySelector('.fq-note').textContent = o.askNote;
     root.querySelector('.fq-key').textContent = o.askLabel;
+
+    // Attach click listener on each card summary for instant tactile sound response
+    root.querySelectorAll('.fq-card').forEach((card) => {
+      const summary = card.querySelector('summary');
+      if (summary) {
+        summary.addEventListener('click', () => {
+          // If not open currently, clicking will open it -> play realistic paper drawer open glide
+          const willOpen = !card.hasAttribute('open');
+          playPaperDrawerSound(willOpen);
+        });
+      }
+    });
+
+    // Also attach sound when clicking the drawer front cup pull or Ask us key
+    const drawerCup = root.querySelector('.fq-drawer-front');
+    if (drawerCup) {
+      drawerCup.addEventListener('click', () => playPaperDrawerSound(true));
+    }
   };
 
   const dark = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
