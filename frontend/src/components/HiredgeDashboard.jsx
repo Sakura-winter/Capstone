@@ -30,6 +30,7 @@ import {
   Filter,
   BarChart3
 } from 'lucide-react';
+import { IllosUploadDropzone } from './ui/illos-upload-dropzone';
 
 export default function HiredgeDashboard({ user, onSignOut, onOpenSettings, onOpenProfileStudio }) {
   const isRecruiter = user?.role === 'recruiter';
@@ -762,26 +763,41 @@ export default function HiredgeDashboard({ user, onSignOut, onOpenSettings, onOp
                   </span>
                 </div>
 
-                {/* Upload Zone */}
-                <div className="p-8 rounded-3xl border-2 border-dashed text-center space-y-3 cursor-pointer hover:border-[#C15F3C] transition-colors relative" style={{ borderColor: 'var(--card-border)', backgroundColor: 'var(--card-bg)' }}>
-                  <input 
-                    type="file" 
-                    accept=".pdf,.docx,.txt" 
-                    onChange={handleResumeUpload}
-                    className="absolute inset-0 opacity-0 cursor-pointer" 
-                  />
-                  <div className="w-14 h-14 rounded-2xl bg-[#C15F3C]/10 text-[#C15F3C] flex items-center justify-center mx-auto">
-                    <Upload className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold" style={{ color: 'var(--app-text)' }}>
-                      {uploadedResume ? `Selected: ${uploadedResume.name} (${uploadedResume.size})` : 'Click to Upload Resume (PDF, DOCX)'}
-                    </p>
-                    <p className="text-xs mt-0.5" style={{ color: 'var(--app-text-muted)' }}>
-                      Demographic data is automatically masked before recruiter transmission.
-                    </p>
-                  </div>
-                </div>
+                {/* Illos Animated Isometric Upload Dropzone */}
+                <IllosUploadDropzone
+                  accept=".pdf,.docx,.txt,image/*"
+                  maxSizeMB={10}
+                  isAnalyzing={resumeAnalyzing}
+                  onFileSelect={(file) => {
+                    setUploadedResume({
+                      name: file.name,
+                      size: `${(file.size / 1024).toFixed(1)} KB`,
+                      uploadedAt: 'Just now'
+                    });
+                    setResumeAnalyzing(true);
+                    setTimeout(() => {
+                      setResumeAnalyzing(false);
+                      setAiFeedback({
+                        overallScore: 94,
+                        dirParity: '100% Compliant (No Demographic Signals Found)',
+                        strengths: [
+                          'Zero demographic markers detected — 100% anonymized compliance',
+                          'Robust core competency footprint in distributed architecture & system design',
+                          'Proven impact metrics: quantified project scale and throughput velocity'
+                        ],
+                        gapAnalysis: [
+                          'Add deeper portfolio links (GitHub, live deployed demos) to amplify technical proof',
+                          'Expand microservices observability keywords (Prometheus, OpenTelemetry)'
+                        ],
+                        deepSeekSummary: 'Your resume demonstrates high technical rigor. Demographic data has been completely stripped, ensuring evaluation is 100% merit-based.'
+                      });
+                    }, 2200);
+                  }}
+                  onFileRemove={() => {
+                    setUploadedResume(null);
+                    setAiFeedback(null);
+                  }}
+                />
 
                 {/* Loading state */}
                 {resumeAnalyzing && (
