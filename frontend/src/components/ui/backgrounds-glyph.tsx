@@ -486,6 +486,78 @@ function GlyphBackgroundContent({
     return () => cancelFrame(tick);
   }, [playing]);
 
+  React.useEffect(() => {
+    if (!playing || !interactive || reduce) return;
+
+    const handleGlobalPointerMove = (e: MouseEvent | TouchEvent) => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      let clientX = 0;
+      let clientY = 0;
+      if ('touches' in e && e.touches.length > 0) {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      } else if ('clientX' in e) {
+        clientX = e.clientX;
+        clientY = e.clientY;
+      } else {
+        return;
+      }
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const now = timeRef.current;
+      const trail = trailRef.current;
+      const last = trail[trail.length - 1];
+      const energy = activityRef.current;
+      const current =
+        energy.value *
+        Math.exp(-Math.max(0, now - energy.at) / ACTIVITY_DECAY);
+      activityRef.current = {
+        value: Math.min(
+          1,
+          current + (last ? Math.hypot(x - last.x, y - last.y) : 0) / 450,
+        ),
+        at: now,
+      };
+      if (last && Math.hypot(x - last.x, y - last.y) < 14) return;
+      trailRef.current = [
+        ...trail.filter((p) => now - p.t < TRAIL_LIFE).slice(1 - TRAIL),
+        { x, y, t: now },
+      ];
+    };
+
+    const handleGlobalPointerDown = (e: MouseEvent | TouchEvent) => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      let clientX = 0;
+      let clientY = 0;
+      if ('touches' in e && e.touches.length > 0) {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      } else if ('clientX' in e) {
+        clientX = e.clientX;
+        clientY = e.clientY;
+      } else {
+        return;
+      }
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      spawn(x, y);
+    };
+
+    window.addEventListener("pointerdown", handleGlobalPointerDown, { passive: true });
+    window.addEventListener("pointermove", handleGlobalPointerMove, { passive: true });
+    window.addEventListener("touchstart", handleGlobalPointerDown, { passive: true });
+    window.addEventListener("touchmove", handleGlobalPointerMove, { passive: true });
+
+    return () => {
+      window.removeEventListener("pointerdown", handleGlobalPointerDown);
+      window.removeEventListener("pointermove", handleGlobalPointerMove);
+      window.removeEventListener("touchstart", handleGlobalPointerDown);
+      window.removeEventListener("touchmove", handleGlobalPointerMove);
+    };
+  }, [playing, interactive, reduce]);
+
   const point = (event: React.PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     return { x: event.clientX - rect.left, y: event.clientY - rect.top };

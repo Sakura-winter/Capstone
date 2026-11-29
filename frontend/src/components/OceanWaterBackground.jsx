@@ -22,12 +22,12 @@ export default function OceanWaterBackground() {
       style={{ zIndex: 0 }}
       aria-hidden="true"
     >
-      {/* ── Layer 0: Interactive WebGL Glyph Matrix Canvas (Delicate, ethereal ocean code) ── */}
-      <div className="absolute inset-0 opacity-25 dark:opacity-35 mix-blend-multiply dark:mix-blend-screen pointer-events-auto">
+      {/* ── Layer 0: Interactive WebGL Glyph Matrix Canvas (Vivid, responsive water ripples) ── */}
+      <div className="absolute inset-0 opacity-45 dark:opacity-60 mix-blend-multiply dark:mix-blend-screen pointer-events-none">
         <GlyphBackground
-          glowColor="#38bdf8"
-          shapeColor="#2dd4bf"
-          fontSize={11}
+          glowColor="#0284c7"
+          shapeColor="#06b6d4"
+          fontSize={12}
           interactive={true}
           className="w-full h-full"
         />
