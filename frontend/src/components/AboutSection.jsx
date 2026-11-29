@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Heart, Zap, Shield, Users, TrendingUp, Eye, ArrowRight, Lightbulb, Target, Globe } from 'lucide-react';
+import { HandDrawnUnderline, HandDrawnDivider, HandDrawnStar, HandDrawnCorner, HandDrawnDots } from './HandDrawn';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
@@ -107,7 +108,17 @@ export default function AboutSection({ onNavigate }) {
             style={{ color: 'var(--app-text)' }}
           >
             Why{' '}
-            <span style={{ color: '#C15F3C' }}>Hiredge</span>{' '}
+            <span style={{ color: '#C15F3C' }} className="relative inline-block">
+              Hiredge
+              {/* ✦ Hand-drawn underline beneath "Hiredge" in hero */}
+              <span className="absolute -bottom-2 left-0 w-full pointer-events-none">
+                <HandDrawnUnderline color="#C15F3C" opacity={0.5} delay="0.5s" />
+              </span>
+              {/* ✦ Star accent top-right */}
+              <span className="absolute -top-4 -right-6 pointer-events-none hidden sm:block">
+                <HandDrawnStar color="#C15F3C" size={20} opacity={0.6} delay="1s" />
+              </span>
+            </span>{' '}
             Exists
           </h1>
 
@@ -163,6 +174,10 @@ export default function AboutSection({ onNavigate }) {
         className="py-16 px-4 max-w-6xl mx-auto"
       >
         <motion.div variants={fadeUp} className="text-center mb-12">
+          {/* ✦ Hand-drawn divider above pillars heading */}
+          <div className="flex justify-center mb-4 pointer-events-none">
+            <HandDrawnDivider color="#C15F3C" opacity={0.2} delay="0.1s" className="max-w-xs" />
+          </div>
           <h2
             className="text-3xl md:text-5xl font-black tracking-tight mb-4"
             style={{ color: 'var(--app-text)' }}
@@ -209,6 +224,12 @@ export default function AboutSection({ onNavigate }) {
         className="py-16 px-4 max-w-4xl mx-auto"
       >
         <motion.div variants={fadeUp} className="text-center mb-12">
+          {/* ✦ Hand-drawn divider + star before timeline heading */}
+          <div className="flex items-center justify-center gap-3 mb-4 pointer-events-none">
+            <HandDrawnDivider color="#C15F3C" opacity={0.18} delay="0.1s" className="max-w-[120px]" />
+            <HandDrawnStar color="#C15F3C" size={18} opacity={0.6} delay="0.5s" />
+            <HandDrawnDivider color="#C15F3C" opacity={0.18} delay="0.3s" className="max-w-[120px]" />
+          </div>
           <h2
             className="text-3xl md:text-5xl font-black tracking-tight mb-4"
             style={{ color: 'var(--app-text)' }}

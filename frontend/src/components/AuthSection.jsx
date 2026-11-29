@@ -25,6 +25,7 @@ import { sanitizeInput, sanitizeEmail, checkRateLimit, resetRateLimit } from '..
 import CloudflareTurnstile from './CloudflareTurnstile';
 import { playKeyboardClick } from '../utils/sound';
 import { triggerGoogleOAuth } from '../security/googleAuth';
+import { HandDrawnCheck, HandDrawnCorner, HandDrawnStar, HandDrawnUnderline } from './HandDrawn';
 
 export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
   // 'candidate' | 'recruiter'
@@ -207,8 +208,12 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
 
       {/* Main Dual-Gateway Selector Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight" style={{ color: 'var(--app-text)' }}>
+        <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight relative inline-block" style={{ color: 'var(--app-text)' }}>
           Choose Your Dedicated Gateway
+          {/* ✦ Hand-drawn squiggly underline beneath heading */}
+          <span className="absolute -bottom-2 left-0 w-full pointer-events-none">
+            <HandDrawnUnderline color="#C15F3C" opacity={0.35} delay="0.3s" />
+          </span>
         </h2>
         <p className="text-sm font-medium" style={{ color: 'var(--app-text-muted)' }}>
           To safeguard applicant privacy and corporate integrity, Candidate and Recruiter portals operate under isolated, dedicated security architectures.
@@ -295,7 +300,8 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
                 { title: 'Full Data Ownership', desc: 'Encrypted candidate profile with demographic protection.' },
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3 p-3.5 rounded-2xl border" style={{ backgroundColor: 'var(--subtle-surface)', borderColor: 'var(--card-border)' }}>
-                  <Check className="w-4 h-4 text-[#C15F3C] shrink-0 mt-0.5" />
+                  {/* ✦ Hand-drawn wobbly checkmarks in candidate pillars */}
+                  <HandDrawnCheck color="#C15F3C" size={18} delay={`${idx * 0.18}s`} className="mt-0.5" />
                   <div>
                     <h5 className="text-xs font-bold" style={{ color: 'var(--app-text)' }}>{item.title}</h5>
                     <p className="text-[11px] mt-0.5" style={{ color: 'var(--app-text-muted)' }}>{item.desc}</p>
@@ -329,6 +335,13 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
             transition={{ duration: 0.4, ease: 'easeOut' }}
             className="glass-cream-card-warm rounded-3xl sm:rounded-[36px] p-5 sm:p-11 shadow-xl relative overflow-hidden"
           >
+            {/* ✦ Hand-drawn corner ornaments on the auth card */}
+            <span className="absolute top-3 left-3 pointer-events-none select-none">
+              <HandDrawnCorner color="#C15F3C" opacity={0.13} size={44} delay="0.6s" />
+            </span>
+            <span className="absolute top-3 right-3 pointer-events-none select-none">
+              <HandDrawnCorner color="#C15F3C" opacity={0.13} size={44} flip delay="0.8s" />
+            </span>
             {/* GATEWAY 1: CANDIDATE PORTAL */}
             {gateway === 'candidate' && (
               <div>

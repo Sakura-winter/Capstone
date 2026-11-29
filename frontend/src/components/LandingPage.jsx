@@ -14,6 +14,17 @@ import {
   HelpCircle
 } from 'lucide-react';
 import { FaqDrawer } from './ui/faq-drawer';
+import {
+  HandDrawnUnderline,
+  HandDrawnArrow,
+  HandDrawnDots,
+  HandDrawnStar,
+  HandDrawnDivider,
+  HandDrawnCorner,
+  HandDrawnCircle,
+  HandDrawnLightbulb,
+  HandDrawnCheck,
+} from './HandDrawn';
 
 export default function LandingPage({ onNavigate, onOpenAuth }) {
   return (
@@ -37,6 +48,13 @@ export default function LandingPage({ onNavigate, onOpenAuth }) {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="relative overflow-hidden pt-12 pb-16 px-6 md:px-14 rounded-[36px] glass-cream-card-warm text-center"
       >
+        {/* ✦ Hand-drawn corner ornaments on the hero card */}
+        <span className="absolute top-3 left-3 pointer-events-none select-none">
+          <HandDrawnCorner color="#C15F3C" opacity={0.18} size={52} delay="0.8s" />
+        </span>
+        <span className="absolute top-3 right-3 pointer-events-none select-none">
+          <HandDrawnCorner color="#C15F3C" opacity={0.18} size={52} flip delay="1.0s" />
+        </span>
         <div className="max-w-3xl mx-auto space-y-8">
           
           {/* Logo Showcase - Borderless Circular Organic Badge */}
@@ -63,11 +81,27 @@ export default function LandingPage({ onNavigate, onOpenAuth }) {
           {/* Heading - Crisp Black in Light Mode, Pure White in Dark Mode */}
           <div className="space-y-4">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.15]" style={{ color: 'var(--app-text)' }}>
-              Bridge The Gap With <br />
-              <span className="text-[#C15F3C]">
+              <span className="relative inline-block">
+                Bridge The Gap
+                {/* ✦ Hand-drawn squiggly underline beneath "Bridge The Gap" */}
+                <span className="absolute -bottom-2 left-0 w-full flex justify-center pointer-events-none">
+                  <HandDrawnUnderline color="#C15F3C" opacity={0.5} delay="0.6s" className="w-full" />
+                </span>
+              </span>
+              {' '}With <br />
+              <span className="text-[#C15F3C] relative inline-block">
                 Hiredge
+                {/* ✦ Starburst accent beside Hiredge */}
+                <span className="absolute -top-3 -right-8 hidden sm:block pointer-events-none">
+                  <HandDrawnStar color="#C15F3C" size={22} opacity={0.7} delay="1.2s" />
+                </span>
               </span>
             </h1>
+
+            {/* ✦ Scattered dots above paragraph for texture */}
+            <div className="flex justify-center opacity-60 pointer-events-none">
+              <HandDrawnDots color="#C15F3C" opacity={0.22} className="w-72 h-8" />
+            </div>
 
             <p className="text-base sm:text-lg font-medium max-w-2xl mx-auto leading-relaxed" style={{ color: 'var(--app-text-muted)' }}>
               Connecting candidates and recruiters through deep understanding, genuine dialogue, and transparent evaluation — bringing empathy and clarity to every hiring decision.
@@ -75,7 +109,11 @@ export default function LandingPage({ onNavigate, onOpenAuth }) {
           </div>
 
           {/* Primary Action Button - Wired to Sign In / Login */}
-          <div className="pt-2 flex justify-center">
+          <div className="pt-2 flex justify-center relative">
+            {/* ✦ Hand-drawn arrow pointing down toward CTA button */}
+            <span className="absolute -top-7 left-1/2 -translate-x-1/2 pointer-events-none hidden sm:block">
+              <HandDrawnArrow direction="down" color="#C15F3C" opacity={0.3} delay="1.5s" className="w-5 h-8" />
+            </span>
             <motion.button
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.97 }}
@@ -92,8 +130,15 @@ export default function LandingPage({ onNavigate, onOpenAuth }) {
       {/* Core Philosophy & Concept Behind Hiredge */}
       <section className="space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-2">
+          {/* ✦ Hand-drawn divider above section */}
+          <div className="flex justify-center mb-3 pointer-events-none">
+            <HandDrawnDivider color="#C15F3C" opacity={0.22} delay="0.1s" className="max-w-xs" />
+          </div>
           <div className="inline-flex items-center gap-2 text-[#C15F3C] text-xs font-bold uppercase tracking-wider">
-            <Lightbulb className="w-4 h-4" />
+            {/* ✦ Hand-drawn lightbulb replaces the flat Lucide icon */}
+            <span className="inline-block -mb-1">
+              <HandDrawnLightbulb color="#C15F3C" size={20} opacity={0.75} delay="0.2s" />
+            </span>
             <span>The Concept Behind Hiredge</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold" style={{ color: 'var(--app-text)' }}>
@@ -186,7 +231,8 @@ export default function LandingPage({ onNavigate, onOpenAuth }) {
                 },
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3.5 p-3.5 rounded-2xl border" style={{ backgroundColor: 'var(--subtle-surface)', borderColor: 'var(--card-border)' }}>
-                  <CheckCircle2 className="w-5 h-5 text-[#C15F3C] shrink-0 mt-0.5" />
+                  {/* ✦ Hand-drawn wobbly checkmark instead of flat icon */}
+                  <HandDrawnCheck color="#C15F3C" size={20} delay={`${idx * 0.2}s`} className="mt-0.5" />
                   <div>
                     <h4 className="text-sm font-bold" style={{ color: 'var(--app-text)' }}>{item.title}</h4>
                     <p className="text-xs mt-0.5 leading-relaxed" style={{ color: 'var(--app-text-muted)' }}>{item.desc}</p>
@@ -197,7 +243,11 @@ export default function LandingPage({ onNavigate, onOpenAuth }) {
           </div>
 
           {/* Showcase Visual Card */}
-          <div className="rounded-3xl p-7 md:p-9 border shadow-sm space-y-6 glass-cream-card-warm">
+          <div className="rounded-3xl p-7 md:p-9 border shadow-sm space-y-6 glass-cream-card-warm relative">
+            {/* ✦ Hand-drawn corner ornaments on the scorecard */}
+            <span className="absolute bottom-3 right-3 pointer-events-none select-none opacity-70">
+              <HandDrawnCorner color="#C15F3C" opacity={0.15} size={40} flip delay="0.5s" />
+            </span>
             <div className="flex items-center justify-between border-b pb-4" style={{ borderColor: 'var(--card-border)' }}>
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-2xl bg-white p-1 border shadow-xs" style={{ borderColor: 'var(--card-border)' }}>
@@ -283,7 +333,13 @@ export default function LandingPage({ onNavigate, onOpenAuth }) {
                 style={{ color: 'var(--app-text)' }}
               >
                 Built to{' '}
-                <span style={{ color: '#C15F3C' }}>Restore Humanity</span>{' '}
+                <span style={{ color: '#C15F3C' }} className="relative inline-block">
+                  Restore Humanity
+                  {/* ✦ Hand-drawn underline beneath "Restore Humanity" */}
+                  <span className="absolute -bottom-2 left-0 w-full pointer-events-none">
+                    <HandDrawnUnderline color="#C15F3C" opacity={0.45} delay="0.4s" />
+                  </span>
+                </span>{' '}
                 to Hiring
               </h2>
 
@@ -302,7 +358,11 @@ export default function LandingPage({ onNavigate, onOpenAuth }) {
                   { value: '12k+', label: 'People Helped' },
                   { value: '3.2x', label: 'Faster Matching' },
                 ].map(({ value, label }) => (
-                  <div key={label} className="text-center">
+                  <div key={label} className="text-center relative">
+                    {/* ✦ Tiny starburst behind each stat value */}
+                    <span className="absolute -top-2 -right-3 pointer-events-none">
+                      <HandDrawnStar color="#C15F3C" size={14} opacity={0.35} delay="0.8s" />
+                    </span>
                     <div className="text-3xl font-black" style={{ color: '#C15F3C' }}>{value}</div>
                     <div className="text-xs font-medium mt-1" style={{ color: 'var(--app-text-muted)' }}>{label}</div>
                   </div>
@@ -330,6 +390,10 @@ export default function LandingPage({ onNavigate, onOpenAuth }) {
       {/* ── FAQ Drawer Section on Landing Page ── */}
       <section className="py-12 px-4 max-w-7xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
+          {/* ✦ Hand-drawn divider before FAQ heading */}
+          <div className="flex justify-center mb-2 pointer-events-none">
+            <HandDrawnDivider color="#C15F3C" opacity={0.2} delay="0.1s" className="max-w-xs" />
+          </div>
           <span 
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold"
             style={{ backgroundColor: 'rgba(193, 95, 60, 0.12)', color: '#C15F3C', border: '1px solid rgba(193, 95, 60, 0.25)' }}
