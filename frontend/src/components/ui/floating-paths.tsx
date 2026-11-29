@@ -28,6 +28,18 @@ export function FloatingPathsBackground({
 
   return (
     <div className={cn("w-full h-full relative overflow-hidden", className)}>
+      <style>{`
+        @keyframes floatDash {
+          0% { stroke-dashoffset: 0; opacity: 0.4; }
+          50% { stroke-dashoffset: 600; opacity: 0.85; }
+          100% { stroke-dashoffset: 1200; opacity: 0.4; }
+        }
+        .fp-path {
+          stroke-dasharray: 200 400;
+          animation: floatDash 18s linear infinite;
+          will-change: stroke-dashoffset, opacity;
+        }
+      `}</style>
       <div className="absolute inset-0 pointer-events-none">
         <svg
           className="w-full h-full"
@@ -36,22 +48,16 @@ export function FloatingPathsBackground({
           fill="none"
         >
           {paths.map((path) => (
-            <motion.path
+            <path
               key={path.id}
               d={path.d}
               stroke={path.color}
               strokeWidth={path.width}
-              strokeOpacity={0.25 + (path.id / 36) * 0.45}
-              initial={{ pathLength: 0.2, opacity: 0.5 }}
-              animate={{
-                pathLength: [0.2, 1, 0.4],
-                opacity: [0.35, 0.85, 0.35],
-                pathOffset: [0, 1, 0],
-              }}
-              transition={{
-                duration: 15 + (path.id % 5) * 3,
-                repeat: Number.POSITIVE_INFINITY,
-                ease: "linear",
+              className="fp-path"
+              style={{
+                animationDuration: `${14 + (path.id % 6) * 2.5}s`,
+                animationDelay: `${(path.id % 8) * -2}s`,
+                strokeOpacity: 0.35 + (path.id / 36) * 0.45,
               }}
             />
           ))}

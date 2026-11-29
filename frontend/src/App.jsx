@@ -75,9 +75,10 @@ export default function App() {
     }));
   };
 
-  const handleDeleteAccount = () => {
-    handleSignOut();
-  };
+  // Synchronize scroll position smoothly to top when switching sections
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [activeTab]);
 
   return (
     <SecurityGuard onSessionExpired={handleSignOut}>

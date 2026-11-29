@@ -13,9 +13,23 @@ export const AppProvider = ({ children }) => {
   const [publicFeed, setPublicFeed] = useState([]);
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState(null);
-  const [theme, setTheme] = useState('light'); // 'light' | 'dark'
+  const [theme, setTheme] = useState(() => {
+    try {
+      const savedTheme = localStorage.getItem('hiredge_theme');
+      if (savedTheme) {
+        if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+        else document.documentElement.classList.remove('dark');
+        return savedTheme;
+      }
+      return 'light';
+    } catch {
+      return 'light';
+    }
+  });
 
   const toggleTheme = () => {
+    // Add smooth theme transition class briefly to avoid jarring color jumps
+    document.documentElement.classList.add('theme-transitioning');
     setTheme(prev => {
       const nextTheme = prev === 'light' ? 'dark' : 'light';
       if (nextTheme === 'dark') {
@@ -23,6 +37,12 @@ export const AppProvider = ({ children }) => {
       } else {
         document.documentElement.classList.remove('dark');
       }
+      try {
+        localStorage.setItem('hiredge_theme', nextTheme);
+      } catch (_) {}
+      setTimeout(() => {
+        document.documentElement.classList.remove('theme-transitioning');
+      }, 350);
       return nextTheme;
     });
   };
