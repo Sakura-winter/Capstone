@@ -1,15 +1,13 @@
 import React from 'react';
-import GlyphBackground from './ui/backgrounds-glyph';
 
 /**
  * OceanWaterBackground.jsx — Fullscreen ambient liquid water / ocean ripple background
- * seamlessly blended with interactive WebGL Glyph Matrix particles.
  *
- * Features:
- * - Interactive WebGL Matrix Glyphs reacting smoothly to cursor movement and clicks
+ * Lightweight, zero-lag, 60fps GPU-accelerated CSS implementation:
  * - Fluid undulating wave currents using layered procedural SVGs
  * - Sunlit underwater caustics (gentle light refraction meshes)
  * - Drifting luminous ocean particles (micro bubbles / bioluminescent flecks)
+ * - 100% GPU composited (will-change: transform) with ZERO CPU loop overhead
  * - Zero interference with text, buttons, or card readability (pointer-events-none, z-[0])
  * - Light mode: crystalline coastal turquoise & soft azure ripples (#38bdf8 / #2dd4bf)
  * - Dark mode: deep bioluminescent abyssal oceanic currents (#0284c7 / #0d9488)
@@ -22,17 +20,6 @@ export default function OceanWaterBackground() {
       style={{ zIndex: 0 }}
       aria-hidden="true"
     >
-      {/* ── Layer 0: Interactive WebGL Glyph Matrix Canvas (Vivid, responsive water ripples) ── */}
-      <div className="absolute inset-0 opacity-45 dark:opacity-60 mix-blend-multiply dark:mix-blend-screen pointer-events-none">
-        <GlyphBackground
-          glowColor="#0284c7"
-          shapeColor="#06b6d4"
-          fontSize={12}
-          interactive={true}
-          className="w-full h-full"
-        />
-      </div>
-
       {/* ── Base Ambient Ocean Tone Gradient ── */}
       <div 
         className="absolute inset-0 transition-opacity duration-1000"

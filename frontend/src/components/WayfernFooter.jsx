@@ -5,8 +5,8 @@ export default function WayfernFooter() {
   return (
     <footer className="relative w-full overflow-hidden pt-20 pb-8 mt-24 border-t border-[#E8E2D8] dark:border-white/10 transition-colors">
       {/* ── Floating Paths Effect Specifically Positioned Behind Footer from the Left Side ── */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-50 dark:opacity-60 -z-10 flex items-center justify-start">
-        <FloatingPathsBackground position={-1} className="w-full h-full max-w-5xl -translate-x-12">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10 flex items-center justify-start opacity-75 dark:opacity-85">
+        <FloatingPathsBackground position={-1} className="w-full h-full min-h-[300px]">
           <div className="w-full h-full" />
         </FloatingPathsBackground>
       </div>
