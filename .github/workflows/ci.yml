@@ -11,39 +11,72 @@ on:
       - main
   workflow_dispatch:
 
-# Permissions: Enforce Least Privilege (Read-only contents)
+# Least-privilege: read-only by default
 permissions:
   contents: read
 
 jobs:
-  # ───────────────────────────────────────────────────────────────────────────
-  # Job 1: Secret Leak & Vulnerability Audit (Security Gate)
-  # ───────────────────────────────────────────────────────────────────────────
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Job 1: Gitleaks — Automated Secret Scanner (Security Gate #1)
+  # Scans FULL git history for leaked passwords, tokens, API keys, URIs, etc.
+  # Uses GITHUB_TOKEN (auto-provided — no manual secret needed)
+  # ─────────────────────────────────────────────────────────────────────────────
+  gitleaks-scan:
+    name: Gitleaks Secret Detector
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Full Git History
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Full history required for Gitleaks
+
+      - name: Run Gitleaks Secret Scanner
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Job 2: Security Audit — .env tracking & .gitignore coverage check
+  # ─────────────────────────────────────────────────────────────────────────────
   security-audit:
     name: Security & Secret Leak Scanner
     runs-on: ubuntu-latest
+    needs: gitleaks-scan
     steps:
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      - name: Verify No Leaked Secrets (.env or credentials)
+      - name: Verify No Leaked Secrets (.env files)
         run: |
-          echo "Scanning repository for accidentally tracked .env files or tokens..."
-          if find . -name "*.env" -not -path "*/node_modules/*" -not -path "*/.git/*" | grep -v "\.env\.example"; then
-            echo "SECURITY VIOLATION: Tracked .env file detected!"
+          echo "Scanning for accidentally tracked .env files..."
+          FOUND=$(find . -name "*.env" \
+            -not -path "*/node_modules/*" \
+            -not -path "*/.git/*" \
+            -not -name "*.env.example" \
+            -not -name ".env.example" 2>/dev/null || true)
+          if [ -n "$FOUND" ]; then
+            echo "SECURITY VIOLATION: Tracked .env file(s) detected!"
+            echo "$FOUND"
             exit 1
-          else
-            echo "PASSED: Zero tracked .env files found."
           fi
+          echo "PASSED: Zero tracked .env files found."
 
-      - name: Verify Clean .gitignore Rules
+      - name: Verify .gitignore Covers Secrets
         run: |
           grep -q "^\.env" frontend/.gitignore || { echo "frontend/.gitignore missing .env rule"; exit 1; }
-          echo "PASSED: Gitignore rules properly protect secrets."
+          grep -q "^\.env" server/.gitignore   || { echo "server/.gitignore missing .env rule";   exit 1; }
+          echo "PASSED: .gitignore rules properly protect secrets in all directories."
 
-  # ───────────────────────────────────────────────────────────────────────────
-  # Job 2: Frontend Production Build & Code Quality Check
-  # ───────────────────────────────────────────────────────────────────────────
+      - name: Check Husky Hooks Are Present
+        run: |
+          test -f frontend/.husky/pre-commit || { echo "Missing frontend/.husky/pre-commit"; exit 1; }
+          test -f frontend/.husky/commit-msg || { echo "Missing frontend/.husky/commit-msg"; exit 1; }
+          echo "PASSED: Husky pre-commit and commit-msg hooks are configured."
+
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Job 3: Frontend Production Build & Code Quality Check
+  # ─────────────────────────────────────────────────────────────────────────────
   frontend-build:
     name: Frontend Build & Verification
     runs-on: ubuntu-latest
@@ -61,21 +94,21 @@ jobs:
 
       - name: Install Frontend Dependencies
         working-directory: frontend
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Build Production Bundle (Vite)
         working-directory: frontend
         run: npm run build
 
-      - name: Verify Single-Page-App Redirects
+      - name: Verify SPA Redirects for Cloudflare Pages
         working-directory: frontend
         run: |
           test -f dist/_redirects || test -f public/_redirects
           echo "PASSED: Cloudflare SPA _redirects rule verified."
 
-  # ───────────────────────────────────────────────────────────────────────────
-  # Job 3: Backend Node Service Syntax & Health Validation
-  # ───────────────────────────────────────────────────────────────────────────
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Job 4: Backend Node Service Syntax & Health Validation
+  # ─────────────────────────────────────────────────────────────────────────────
   server-validation:
     name: Backend Node Service Validation
     runs-on: ubuntu-latest
@@ -89,9 +122,15 @@ jobs:
         with:
           node-version: 20
 
-      - name: Validate Server Dependencies Syntax
+      - name: Syntax-check Server JavaScript Modules
         working-directory: server
         run: |
           node -c db.js
           node -c server.js
           echo "PASSED: Server JavaScript modules pass syntax checks."
+
+      - name: Verify .env.example Is Present (Safe Template)
+        working-directory: server
+        run: |
+          test -f .env.example || { echo ".env.example template is missing from server/"; exit 1; }
+          echo "PASSED: .env.example template exists for new contributors."

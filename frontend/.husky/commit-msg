@@ -1,0 +1,25 @@
+#!/bin/sh
+# Husky commit-msg hook — enforces Conventional Commits format
+# Format: type(scope): short description
+# Examples:
+#   feat(auth): add rate limiting to login form
+#   fix(ui): correct mobile nav overflow
+#   security(api): sanitize MongoDB query inputs
+
+commit_regex='^(feat|fix|chore|ci|docs|refactor|style|test|perf|security|build|revert)(\(.+\))?: .{1,100}$'
+
+if ! grep -qE "$commit_regex" "$1"; then
+  echo ""
+  echo "❌ Bad commit message format!"
+  echo ""
+  echo "   Required format: type(scope): description"
+  echo "   Allowed types: feat | fix | chore | ci | docs | refactor | style | test | perf | security | build | revert"
+  echo ""
+  echo "   Examples:"
+  echo "     feat(auth): add rate limiting to login form"
+  echo "     security(env): remove accidental credential from tracked files"
+  echo "     fix(api): correct MongoDB connection timeout"
+  echo ""
+  echo "   Your message: $(cat $1)"
+  exit 1
+fi

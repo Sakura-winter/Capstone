@@ -1,0 +1,24 @@
+#!/bin/sh
+# Husky pre-commit hook — blocks accidental secret commits
+# Runs automatically on `git commit` for every contributor who clones this repo
+echo "🔍 Running pre-commit security checks..."
+
+# 1. Block .env files from being staged
+STAGED_ENV=$(git diff --cached --name-only | grep -E "(^|/)\.env$|(^|/)\.env\.[^e]" | grep -v "\.env\.example")
+if [ -n "$STAGED_ENV" ]; then
+  echo "❌ ERROR: Attempting to commit a .env file containing secrets!"
+  echo "   Offending file(s): $STAGED_ENV"
+  echo "   Add it to .gitignore and use .env.example for templates."
+  exit 1
+fi
+
+# 2. Block obvious secret patterns in staged diff
+SECRET_PATTERN="(password|secret|api_key|MONGODB_URI|CLOUDFLARE_API_TOKEN|mongodb\+srv://[^<])"
+if git diff --cached | grep -iE "$SECRET_PATTERN" | grep "^+" | grep -v "^+++" | grep -qE ".{20,}"; then
+  echo "❌ WARNING: Possible hardcoded secret detected in staged changes!"
+  echo "   Use environment variables and .env files (gitignored) instead."
+  echo "   Run: git diff --cached | grep -iE '$SECRET_PATTERN'"
+  exit 1
+fi
+
+echo "✅ Pre-commit checks passed — no secrets detected."

@@ -1,0 +1,18 @@
+title = "Hiredge Gitleaks Config"
+
+[allowlist]
+  description = "Safe example / template files — no real secrets"
+  paths = [
+    '''server/\.env\.example''',
+    '''MONGODB_SETUP\.md''',
+    '''SECURITY\.md''',
+    '''\.gitleaks\.toml''',
+  ]
+  regexes = [
+    # Placeholder tokens in docs / examples
+    '''\<db_password\>''',
+    '''\<db_username\>''',
+    '''\<your_.*_here\>''',
+    # Turnstile public site key (not a secret)
+    '''0x4AAAAAABkMwzxrJP6U9l6z''',
+  ]
