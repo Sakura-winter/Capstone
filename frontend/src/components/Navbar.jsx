@@ -47,11 +47,11 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
           </div>
         </div>
 
-        {/* Center Nav Navigation */}
-        <nav className="flex items-center space-x-1 bg-[#EFECE6]/80 dark:bg-gray-800/60 p-1.5 rounded-2xl border border-[#E0DCD4] dark:border-white/10 backdrop-blur-md">
+        {/* Center Nav Navigation: Horizontal scroll on mobile, original layout on desktop */}
+        <nav className="flex items-center space-x-1 bg-[#EFECE6]/80 dark:bg-gray-800/60 p-1.5 rounded-2xl border border-[#E0DCD4] dark:border-white/10 backdrop-blur-md overflow-x-auto max-w-[calc(100vw-120px)] md:max-w-none no-scrollbar">
           <button
             onClick={() => { playKeyboardClick(); setActiveTab('landing'); }}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
+            className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0 active:scale-95 ${
               activeTab === 'landing'
                 ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
                 : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
@@ -63,7 +63,7 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
 
           <button
             onClick={() => { playKeyboardClick(); setActiveTab('about'); }}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
+            className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0 active:scale-95 ${
               activeTab === 'about'
                 ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
                 : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
@@ -75,7 +75,7 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
 
           <button
             onClick={() => { playKeyboardClick(); setActiveTab('faq'); }}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
+            className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0 active:scale-95 ${
               activeTab === 'faq'
                 ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
                 : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
@@ -87,7 +87,7 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
 
           <button
             onClick={() => { playKeyboardClick(); setActiveTab('feedback'); }}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
+            className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0 active:scale-95 ${
               activeTab === 'feedback'
                 ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
                 : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
@@ -99,7 +99,7 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
 
           <button
             onClick={() => { playKeyboardClick(); setActiveTab('helpdesk'); }}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
+            className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0 active:scale-95 ${
               activeTab === 'helpdesk'
                 ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
                 : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
@@ -112,7 +112,7 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
           {currentUser && (
             <button
               onClick={() => { playKeyboardClick(); setActiveTab('dashboard'); }}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
+              className={`flex items-center space-x-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0 active:scale-95 ${
                 activeTab === 'dashboard'
                   ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
                   : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
@@ -185,15 +185,16 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
                   : 'bg-white dark:bg-gray-800 text-[#0D0F14] dark:text-white border-[#DDD5C8] dark:border-white/15 hover:border-[#C15F3C]/50 hover:shadow-sm'
               }`}
             >
-              <div className={`w-6 h-6 rounded-xl flex items-center justify-center transition-colors ${
+              <div className={`w-6 h-6 rounded-xl flex items-center justify-center transition-colors shrink-0 ${
                 activeTab === 'auth' 
                   ? 'bg-white/20 text-white' 
                   : 'bg-[#C15F3C]/10 text-[#C15F3C]'
               }`}>
                 <LogIn className="w-3.5 h-3.5" />
               </div>
-              <span>Sign In / Login</span>
-              <ArrowUpRight className={`w-3.5 h-3.5 transition-colors ${
+              <span className="hidden sm:inline">Sign In / Login</span>
+              <span className="sm:hidden">Login</span>
+              <ArrowUpRight className={`w-3.5 h-3.5 transition-colors shrink-0 ${
                 activeTab === 'auth' ? 'text-white' : 'text-[#9E968B]'
               }`} />
             </motion.button>

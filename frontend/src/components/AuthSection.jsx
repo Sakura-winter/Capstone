@@ -321,13 +321,13 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
         </div>
 
         {/* Right Column: Dedicated Gateway Card */}
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 w-full">
           <motion.div
             key={gateway}
             initial={{ opacity: 0, x: gateway === 'candidate' ? -15 : 15 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="glass-cream-card-warm rounded-[36px] p-8 sm:p-11 shadow-xl relative overflow-hidden"
+            className="glass-cream-card-warm rounded-3xl sm:rounded-[36px] p-5 sm:p-11 shadow-xl relative overflow-hidden"
           >
             {/* GATEWAY 1: CANDIDATE PORTAL */}
             {gateway === 'candidate' && (
