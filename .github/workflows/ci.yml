@@ -106,6 +106,16 @@ jobs:
           test -f dist/_redirects || test -f public/_redirects
           echo "PASSED: Cloudflare SPA _redirects rule verified."
 
+      - name: Automated Cloudflare Pages Deployment
+        if: github.ref == 'refs/heads/resume_frontend' && env.CLOUDFLARE_API_TOKEN != ''
+        working-directory: frontend
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '1cf43926e33c66d7d2159bfe871daa3e' }}
+        run: |
+          npx wrangler pages deploy dist --project-name=hiredge --branch=main
+          echo "DEPLOY SUCCESS: Automated deployment pushed to Cloudflare Pages!"
+
   # ─────────────────────────────────────────────────────────────────────────────
   # Job 4: Backend Node Service Syntax & Health Validation
   # ─────────────────────────────────────────────────────────────────────────────
