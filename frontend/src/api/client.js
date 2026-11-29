@@ -102,6 +102,17 @@ export const api = {
   getGapAnalysis: (candId, jobId) => apiClient.get(`/curriculum/gap-analysis/${candId}/${jobId}`),
   getRegionalDeficits: (district) => apiClient.get(`/curriculum/regional-deficits`, { params: { district } }),
   getPlatformOverview: () => apiClient.get('/analytics/overview'),
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // MongoDB Atlas Cloud Integration (Port 5000)
+  // ─────────────────────────────────────────────────────────────────────────
+  mongo: {
+    checkHealth: () => axios.get('http://localhost:5000/api/health', { timeout: 4000 }),
+    submitFeedback: (data) => axios.post('http://localhost:5000/api/feedback', data, { timeout: 6000 }),
+    getFeedbacks: () => axios.get('http://localhost:5000/api/feedback', { timeout: 6000 }),
+    submitTicket: (data) => axios.post('http://localhost:5000/api/tickets', data, { timeout: 6000 }),
+    syncProfile: (data) => axios.post('http://localhost:5000/api/profiles/sync', data, { timeout: 6000 }),
+  },
 };
 
 export default apiClient;
