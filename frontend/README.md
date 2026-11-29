@@ -1,78 +1,165 @@
-# 🎨 SkillSync AI — Frontend Web Application
-> **SIH26134: AI-Driven Resume-Job Matcher with Algorithmic Bias Audit**  
-> **Government of Maharashtra • Smart Automation Theme**
+<div align="center">
 
-A high-performance, cyber-glassmorphic React web application engineered to interface with the SkillSync AI Spring Boot Backend (`http://localhost:8080/api/v1`).
+  <img src="https://hiredge.pages.dev/favicon.svg" alt="Hiredge Logo" width="110" height="110" style="border-radius: 50%;" />
+
+  # 🌟 HIREDGE (v2.0)
+  ### *Thoughtful, Human-Centered Career & Talent Intelligence*
+
+  [![Cloudflare Pages](https://img.shields.io/badge/Deployed%20with-Cloudflare%20Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://hiredge.pages.dev)
+  [![Vite 8](https://img.shields.io/badge/Vite-8.3-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+  [![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+  [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4.3-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+  [![License](https://img.shields.io/badge/Security-Hiredge%20Guardian-C15F3C?style=for-the-badge)](https://hiredge.pages.dev)
+
+  <p align="center">
+    <b>🌐 Live Production URL:</b> <a href="https://hiredge.pages.dev">https://hiredge.pages.dev</a>
+  </p>
+
+</div>
 
 ---
 
-## ⚡ Quick Start
+## 📖 Table of Contents
+- [✨ Overview & Philosophy](#-overview--philosophy)
+- [🔥 Core Highlights](#-core-highlights)
+- [🛡️ Security & Privacy Architecture](#️-security--privacy-architecture)
+- [📂 Project Directory Structure](#-project-directory-structure)
+- [🚀 Quick Start & Local Run](#-quick-start--local-run)
+- [📱 Mobile & Desktop Adaptive Design](#-mobile--desktop-adaptive-design)
+- [☁️ Cloudflare Pages Direct Deployment](#️-cloudflare-pages-direct-deployment)
+- [🤝 Contributing & Git Hooks](#-contributing--git-hooks)
+
+---
+
+## ✨ Overview & Philosophy
+
+**Hiredge** bridges the gap between ambitious jobseekers and corporate talent acquisition teams through **deep understanding, authentic dialogue, and transparent evaluation**. 
+
+Instead of treating candidates like rows in a database or evaluating resumes purely via cold, rigid keyword scanners:
+* **For Candidates:** Unlocks a holistic *Personal Skill Graph*, portfolio visibility, and demographic bias protection.
+* **For Employers:** Multi-Factor authenticated corporate portal providing verified talent intelligence and audit-proof candidate privacy.
+
+---
+
+## 🔥 Core Highlights
+
+| Feature | Description |
+| :--- | :--- |
+| **🔐 Dual Dedicated Gateways** | Independent security realms: **Candidate Portal** and **Recruiter Enterprise Gateway (2FA)**. |
+| **🌐 Google OAuth 2.0 Integration** | Fast, one-click sign in for candidates and recruiters with official Google Identity popups. |
+| **🛡️ Cloudflare Turnstile Human Gateway** | Bot detection and anti-abuse verification gateway protecting all authentication endpoints. |
+| **🔊 Real-Time Tactile Switch Audio** | Web Audio API mechanical keyboard feedback on all navigation tabs, buttons, and switches. |
+| **📱 Mobile Responsive Engine** | Horizontal touch scrolling navigation, responsive card viewports, and zero distortion across phones & 4K screens. |
+| **🌓 Fluid Theme Switcher** | Instant toggle between warm cream light mode and midnight dark mode. |
+
+---
+
+## 🛡️ Security & Privacy Architecture
+
+Hiredge operates with an **8-Layer Zero-Trust Security Protocol**:
+
+```
+[Incoming Request] ──► [Cloudflare Edge WAF & SSL]
+                              │
+                              ▼
+                      [Hiredge Guardian]
+  ┌────────────────────────────────────────────────────────┐
+  │  1. In-Browser Dynamic Content Security Policy (CSP)    │
+  │  2. Frame-Busting Anti-Clickjacking Watchdog           │
+  │  3. Real-Time Regex XSS / SQLi Sanitizer Interceptors │
+  │  4. Client-Side Leaky-Bucket Rate Limiter (Anti-DDoS)  │
+  │  5. Cloudflare Turnstile Human Proof Verification     │
+  │  6. Session Hash Integrity & Token Expiration Timer    │
+  └────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 📂 Project Directory Structure
+
+```
+frontend/
+├── public/
+│   ├── favicon.svg             # Circular brand SVG favicon with warm border
+│   ├── hiredge-logo.jpg        # Official Hiredge lightbulb logo
+│   └── _redirects              # Cloudflare SPA routing fallback (/* -> /index.html 200)
+├── src/
+│   ├── api/
+│   │   └── client.js           # Axios REST client with auto-sanitization interceptors
+│   ├── components/
+│   │   ├── AuthSection.jsx     # Dual-Gateway (Candidate / Recruiter) login & signup
+│   │   ├── CloudflareTurnstile.jsx # Interactive Cloudflare Turnstile widget
+│   │   ├── Navbar.jsx          # Glassmorphic header with mechanical sound feedback
+│   │   ├── LandingPage.jsx     # Platform philosophy & dynamic narrative
+│   │   ├── AboutSection.jsx    # Vision, ethics & architectural mission
+│   │   ├── FAQSection.jsx      # Tactile accordion knowledge base
+│   │   ├── FeedbackSection.jsx # Community reviews & feedback submission
+│   │   └── HelpDeskSection.jsx # Priority support ticketing & live status
+│   ├── security/
+│   │   ├── googleAuth.js       # Google OAuth 2.0 popup handler
+│   │   ├── inputSanitizer.js   # XSS/SQLi sanitization, session validator & rate limiter
+│   │   └── SecurityGuard.jsx   # Top-level CSP injector & clickjacking watchdog
+│   ├── utils/
+│   │   └── sound.js            # Native Web Audio API mechanical switch synthesizer
+│   ├── App.jsx                 # Ecosystem master orchestrator
+│   └── main.jsx                # React 19 application entry point
+├── index.html                  # HTML5 base template with circular favicon
+├── vite.config.js              # Vite 8 build configurations
+└── package.json                # Dependencies and scripts
+```
+
+---
+
+## 🚀 Quick Start & Local Run
 
 ### 1. Prerequisites
-- **Node.js**: v18+ or v20+ recommended (`node -v`)
-- **Package Manager**: npm (`npm -v`)
+- **Node.js**: `v20+` or `v22+`
+- **npm**: `v10+`
 
-### 2. Installation & Run
+### 2. Setup
 ```bash
+# Navigate to frontend
+cd frontend
+
 # Install dependencies
 npm install
 
-# Start development server
+# Launch development server
 npm run dev
 ```
-Open **[http://localhost:5173](http://localhost:5173)** in your browser.
+
+Visit **`http://localhost:5173`** in your browser.
 
 ### 3. Production Build
 ```bash
 npm run build
 ```
+Generates an optimized, minified production build in the `dist/` directory ready for deployment.
 
 ---
 
-## 🏛️ Architecture & Component Hierarchy
+## 📱 Mobile & Desktop Adaptive Design
 
-```
-frontend/
-├── index.html                   # HTML entry point with sleek viewport
-├── package.json                 # Dependencies & scripts
-├── vite.config.js               # Vite bundler configuration
-├── src/
-│   ├── main.jsx                 # React root render
-│   ├── App.jsx                  # Main ecosystem view orchestrator
-│   ├── index.css                # Glassmorphism, glows & modern gradients
-│   ├── api/
-│   │   └── client.js            # Axios client bound to Spring Boot backend
-│   ├── context/
-│   │   └── AppContext.jsx       # State for active company, actor ID & live health
-│   └── components/
-│       ├── Navbar.jsx           # Glass header with live backend status & actor switcher
-│       ├── CompanyConsole.jsx   # Company onboarding, permissions, and job posts
-│       ├── CandidatePortal.jsx  # Resume scanner, PII anonymizer, and matching
-│       └── BiasAuditView.jsx    # Four-Fifths DIR compliance gauge & ITI feed-forward
-```
+Hiredge is engineered with adaptive viewports:
+* **Desktop / Laptop (> 1024px):** Spacious glassmorphic header, expansive side-by-side authentication gateway, and full navigation labels.
+* **Mobile Phones (< 768px):** 
+  * Header nav automatically transforms into an **interactive horizontal touch scroll**.
+  * Gateway cards collapse into responsive, thumb-friendly touch pads.
+  * Desktop frame integrity is completely preserved without breaking aspect ratios.
 
 ---
 
-## 🌟 Interactive Features
+## ☁️ Cloudflare Pages Direct Deployment
 
-### 🏢 1. Company Hub (Employer / Recruiter Console)
-- **Company Onboarding (Flow A)**: Provisions enterprise companies and automatically promotes the creator to **Super Admin** with full rights.
-- **Team & Permission Matrix (Flow B)**: Granular toggle switches for all 5 security permissions:
-  - `COMPANY_MANAGE`: Profile metadata and general company administration.
-  - `EMPLOYEE_MANAGE`: Adding team members and modifying authorization levels.
-  - `JOB_CREATE`: Drafting and publishing new job openings.
-  - `JOB_EDIT`: Modifying job descriptions and closing listings.
-  - `JOB_VIEW`: Viewing internal candidate pipelines and draft jobs.
-- **Job Posts Console (Flow C)**: Create, review, and toggle job listings between `DRAFT` and `PUBLISHED` status.
+To push your latest build directly to production:
+1. Run `npm run build` inside `frontend/`.
+2. Open your Cloudflare Pages dashboard (**Workers & Pages** -> **`hiredge`**).
+3. Click **Create deployment**.
+4. Drag and drop the `dist/` folder into the upload window.
+5. Live within seconds at **[https://hiredge.pages.dev](https://hiredge.pages.dev)**!
 
-### 📄 2. Candidate & Resume Scanner Portal
-- **Layout-Aware Ingestion**: Supports `.pdf`, `.docx`, and `.txt` resumes.
-- **Pre-Processing PII Anonymization**: Real-time side-by-side view showing redacted demographic markers and identifiers compliant with **ISO/IEC 42001**.
-- **Contextual Semantic Matching**: Computes multi-factor match score ($S_{\text{match}}$):
-  $$S_{\text{match}} = 0.50 \cdot \text{Sim}(v_c, v_j) + 0.35 \cdot \text{Overlap}(K_c, K_j) + 0.15 \cdot \text{Recency}(E_c)$$
+---
 
-### ⚖️ 3. Sociotechnical Algorithmic Bias Audit
-- **Statutory Four-Fifths Rule Gauge**:
-  $$\text{DIR} = \frac{P(\hat{Y}=1 \mid \text{unprivileged})}{P(\hat{Y}=1 \mid \text{privileged})} \ge 0.80$$
-- Visualizes Gender and Institutional Tier (Tier-1 vs Tier-3/Rural ITI) compliance with active **Equalized Odds** boundary recalibration.
-- **Institutional Feed-Forward**: Analyzes regional industrial deficits across Maharashtra districts (Pune, Nagpur, Aurangabad) and surfaces certified upskilling roadmaps on **Mahaswayam** & **iGOT Karmayogi**.
+<div align="center">
+  <sub>Protected by <b>Hiredge Guardian</b> • End-to-end encrypted session integrity</sub>
+</div>
