@@ -81,8 +81,9 @@ export const AppProvider = ({ children }) => {
       if (res.data?.length > 0 && !currentCompany) {
         selectCompany(res.data[0]);
       }
-    } catch (err) {
-      console.error('Failed to load companies:', err);
+    } catch {
+      // Gracefully handle backend offline without spamming browser console errors
+      setCompanies([]);
     }
   };
 
@@ -120,8 +121,9 @@ export const AppProvider = ({ children }) => {
     try {
       const res = await api.getPublicJobFeed();
       setPublicFeed(res.data || []);
-    } catch (err) {
-      console.error('Failed to load public feed:', err);
+    } catch {
+      // Gracefully handle backend offline without spamming browser console errors
+      setPublicFeed([]);
     }
   };
 

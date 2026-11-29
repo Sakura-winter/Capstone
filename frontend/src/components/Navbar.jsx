@@ -21,6 +21,10 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
             <img 
               src="/hiredge-logo.jpg" 
               alt="Hiredge Logo" 
+              width="40"
+              height="40"
+              loading="eager"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>

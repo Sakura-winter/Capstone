@@ -12,31 +12,31 @@ export function FloatingPathsBackground({
   className?: string;
   children?: React.ReactNode;
 }) {
-  const paths = Array.from({ length: 36 }, (_, i) => ({
+  const paths = Array.from({ length: 18 }, (_, i) => ({
     id: i,
-    d: `M-${380 - i * 5 * position} -${189 + i * 6}C-${
-      380 - i * 5 * position
-    } -${189 + i * 6} -${312 - i * 5 * position} ${216 - i * 6} ${
-      152 - i * 5 * position
-    } ${343 - i * 6}C${616 - i * 5 * position} ${470 - i * 6} ${
-      684 - i * 5 * position
-    } ${875 - i * 6} ${684 - i * 5 * position} ${875 - i * 6}`,
+    d: `M-${380 - i * 10 * position} -${189 + i * 12}C-${
+      380 - i * 10 * position
+    } -${189 + i * 12} -${312 - i * 10 * position} ${216 - i * 12} ${
+      152 - i * 10 * position
+    } ${343 - i * 12}C${616 - i * 10 * position} ${470 - i * 12} ${
+      684 - i * 10 * position
+    } ${875 - i * 12} ${684 - i * 10 * position} ${875 - i * 12}`,
     color: i % 2 === 0 ? '#C15F3C' : '#0284c7',
-    width: 0.8 + i * 0.05,
+    width: 0.9 + i * 0.08,
   }));
 
   return (
     <div className={cn("w-full h-full relative overflow-hidden", className)}>
       <style>{`
         @keyframes floatDash {
-          0% { stroke-dashoffset: 0; opacity: 0.4; }
+          0% { stroke-dashoffset: 0; opacity: 0.45; }
           50% { stroke-dashoffset: 600; opacity: 0.85; }
-          100% { stroke-dashoffset: 1200; opacity: 0.4; }
+          100% { stroke-dashoffset: 1200; opacity: 0.45; }
         }
         .fp-path {
           stroke-dasharray: 200 400;
-          animation: floatDash 18s linear infinite;
-          will-change: stroke-dashoffset, opacity;
+          animation: floatDash 20s linear infinite;
+          will-change: stroke-dashoffset;
         }
       `}</style>
       <div className="absolute inset-0 pointer-events-none">
@@ -54,9 +54,9 @@ export function FloatingPathsBackground({
               strokeWidth={path.width}
               className="fp-path"
               style={{
-                animationDuration: `${14 + (path.id % 6) * 2.5}s`,
-                animationDelay: `${(path.id % 8) * -2}s`,
-                strokeOpacity: 0.35 + (path.id / 36) * 0.45,
+                animationDuration: `${16 + (path.id % 4) * 3}s`,
+                animationDelay: `${(path.id % 6) * -3}s`,
+                strokeOpacity: 0.35 + (path.id / 18) * 0.45,
               }}
             />
           ))}

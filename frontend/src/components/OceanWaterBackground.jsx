@@ -102,14 +102,10 @@ export default function OceanWaterBackground() {
       {/* ── Shimmering Micro Water Flecks (Bubbles / Light Reflections) ── */}
       <div className="absolute inset-0 pointer-events-none">
         {[
-          { left: '12%', top: '25%', size: 4, dur: '12s', delay: '0s' },
-          { left: '28%', top: '65%', size: 5, dur: '15s', delay: '2s' },
-          { left: '45%', top: '15%', size: 3, dur: '10s', delay: '1s' },
-          { left: '62%', top: '45%', size: 6, dur: '18s', delay: '3s' },
-          { left: '78%', top: '80%', size: 4, dur: '14s', delay: '0.5s' },
-          { left: '88%', top: '30%', size: 5, dur: '16s', delay: '4s' },
-          { left: '35%', top: '85%', size: 3, dur: '11s', delay: '1.5s' },
-          { left: '70%', top: '10%', size: 4, dur: '13s', delay: '2.5s' },
+          { left: '15%', top: '30%', size: 4, dur: '12s', delay: '0s' },
+          { left: '45%', top: '20%', size: 3, dur: '10s', delay: '1s' },
+          { left: '75%', top: '70%', size: 5, dur: '15s', delay: '2s' },
+          { left: '85%', top: '35%', size: 4, dur: '14s', delay: '3s' },
         ].map((bubble, i) => (
           <div
             key={i}

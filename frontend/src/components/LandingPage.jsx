@@ -68,6 +68,11 @@ export default function LandingPage({ onNavigate, onOpenAuth }) {
               <img 
                 src="/hiredge-logo.jpg" 
                 alt="Hiredge Logo" 
+                width="144"
+                height="144"
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>

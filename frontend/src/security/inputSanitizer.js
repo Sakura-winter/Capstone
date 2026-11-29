@@ -340,7 +340,6 @@ export function injectCSPMetaTag() {
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob: https:",
     "connect-src 'self' http://localhost:8080 https://localhost:8080",
-    "frame-ancestors 'none'",           // Clickjacking protection
     "form-action 'self'",
     "base-uri 'self'",
     "object-src 'none'",
@@ -365,7 +364,6 @@ export function injectSecurityMetaTags() {
     { name: 'referrer', content: 'strict-origin-when-cross-origin' },
     { httpEquiv: 'X-Content-Type-Options', content: 'nosniff' },
     { httpEquiv: 'Permissions-Policy', content: 'geolocation=(), microphone=(), camera=()' },
-    { name: 'robots', content: 'noindex, nofollow' }, // Prevent indexing of auth/dashboard pages
   ];
 
   for (const attrs of securityMetas) {

@@ -62,15 +62,18 @@ html {
   background: rgba(193, 95, 60, 0.7);
 }
 
-/* Smooth theme transition without full-page repaint flashes */
+/* Fast, smooth theme transition targeted strictly to surface containers to avoid lag/jank */
 .theme-transitioning,
-.theme-transitioning *,
-.theme-transitioning *:before,
-.theme-transitioning *:after {
-  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  transition-delay: 0s !important;
+.theme-transitioning body,
+.theme-transitioning header,
+.theme-transitioning main,
+.theme-transitioning footer,
+.theme-transitioning .glass-cream-card,
+.theme-transitioning .glass-cream-card-warm,
+.theme-transitioning .glass-navbar {
+  transition: background-color 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease !important;
 }
 
 body {
