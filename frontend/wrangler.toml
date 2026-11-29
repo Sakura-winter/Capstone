@@ -1,0 +1,4 @@
+name = "hiredge"
+compatibility_date = "2026-11-29"
+pages_build_output_dir = "./dist"
+account_id = "1cf43926e33c66d7d2159bfe871daa3e"
