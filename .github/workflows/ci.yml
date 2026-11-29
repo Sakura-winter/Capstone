@@ -94,7 +94,7 @@ jobs:
 
       - name: Install Frontend Dependencies
         working-directory: frontend
-        run: npm ci --ignore-scripts
+        run: npm install --ignore-scripts
 
       - name: Build Production Bundle (Vite)
         working-directory: frontend
