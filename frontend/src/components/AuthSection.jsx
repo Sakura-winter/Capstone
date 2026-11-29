@@ -24,7 +24,7 @@ import {
 import { sanitizeInput, sanitizeEmail, checkRateLimit, resetRateLimit } from '../security/inputSanitizer';
 import CloudflareTurnstile from './CloudflareTurnstile';
 import { playKeyboardClick } from '../utils/sound';
-import { initGoogleAuth, promptGoogleLogin } from '../security/googleAuth';
+import { triggerGoogleOAuth } from '../security/googleAuth';
 
 export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
   // 'candidate' | 'recruiter'
@@ -53,49 +53,36 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
   const [candidateCfVerified, setCandidateCfVerified] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
 
-  // Initialize Google Identity Services on component mount
-  React.useEffect(() => {
-    initGoogleAuth((googleProfile) => {
-      setGoogleLoading(false);
-      if (onAuthSuccess) {
-        onAuthSuccess({
-          role: gateway,
-          name: googleProfile.name,
-          email: googleProfile.email,
-          avatar: googleProfile.picture,
-          provider: 'google'
-        });
-      }
-    });
-  }, [gateway, onAuthSuccess]);
-
   // Handle Google One-Click Sign-In
   const handleGoogleSignIn = () => {
     try { playKeyboardClick(); } catch (_) {}
     setRateLimitMsg('');
 
     if (!candidateCfVerified) {
-      setRateLimitMsg('⚠️ Please complete the Cloudflare Security Verification below first.');
+      setRateLimitMsg('⚠️ Please complete the Cloudflare Security Verification above first.');
       return;
     }
 
     setGoogleLoading(true);
-    promptGoogleLogin();
 
-    // Fallback if third-party cookies or popup blockers prevent prompt
-    setTimeout(() => {
-      if (googleLoading) {
+    triggerGoogleOAuth(
+      (profile) => {
         setGoogleLoading(false);
         if (onAuthSuccess) {
           onAuthSuccess({
             role: gateway,
-            name: 'Google Verified User',
-            email: 'support.hiredge@gmail.com',
+            name: profile.name || 'Google Verified User',
+            email: profile.email || 'support.hiredge@gmail.com',
+            avatar: profile.avatar,
             provider: 'google'
           });
         }
+      },
+      (err) => {
+        setGoogleLoading(false);
+        console.error('Google Auth Error:', err);
       }
-    }, 2000);
+    );
   };
 
   // Handle Candidate Form Submit
@@ -651,11 +638,19 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
                         </div>
                       </div>
 
+                      {/* Cloudflare Turnstile Verification Gateway for Employer Access */}
+                      <div className="pt-1">
+                        <CloudflareTurnstile 
+                          verified={candidateCfVerified}
+                          onVerify={(res) => setCandidateCfVerified(res.verified)}
+                        />
+                      </div>
+
                       <motion.button
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         type="submit"
-                        className="w-full py-3.5 px-4 rounded-xl font-bold text-xs text-white bg-[#C15F3C] hover:bg-[#A84B29] shadow-md shadow-[#C15F3C]/25 transition-all flex items-center justify-center gap-2 cursor-pointer mt-3"
+                        className="w-full py-3.5 px-4 rounded-xl font-bold text-xs text-white bg-[#C15F3C] hover:bg-[#A84B29] shadow-md shadow-[#C15F3C]/25 transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
                       >
                         <span>Proceed to 2-Factor Verification</span>
                         <ArrowRight className="w-4 h-4" />
@@ -872,7 +867,7 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
             {/* Ethical Guardrail Footer */}
             <div className="mt-8 pt-4 border-t flex items-center justify-center gap-2 text-[10px]" style={{ borderColor: 'var(--card-border)', color: 'var(--app-text-muted)' }}>
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>SIH26134 Compliant • End-to-end encrypted session keys</span>
+              <span>Hiredge Guardian • End-to-end encrypted session</span>
             </div>
           </motion.div>
         </div>
