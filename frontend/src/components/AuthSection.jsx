@@ -22,6 +22,8 @@ import {
   Briefcase
 } from 'lucide-react';
 import { sanitizeInput, sanitizeEmail, checkRateLimit, resetRateLimit } from '../security/inputSanitizer';
+import CloudflareTurnstile from './CloudflareTurnstile';
+import { playKeyboardClick } from '../utils/sound';
 
 export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
   // 'candidate' | 'recruiter'
@@ -47,11 +49,42 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
     domainVerified: false
   });
   const [candidateSubmitted, setCandidateSubmitted] = useState(false);
+  const [candidateCfVerified, setCandidateCfVerified] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+
+  // Handle Google One-Click Sign-In
+  const handleGoogleSignIn = () => {
+    try { playKeyboardClick(); } catch (_) {}
+    setRateLimitMsg('');
+
+    if (!candidateCfVerified) {
+      setRateLimitMsg('⚠️ Please complete the Cloudflare Security Verification below first.');
+      return;
+    }
+
+    setGoogleLoading(true);
+    setTimeout(() => {
+      setGoogleLoading(false);
+      if (onAuthSuccess) {
+        onAuthSuccess({
+          role: gateway,
+          name: 'Google Verified User',
+          email: 'user.hiredge@gmail.com',
+          provider: 'google'
+        });
+      }
+    }, 1200);
+  };
 
   // Handle Candidate Form Submit
   const handleCandidateSubmit = (e) => {
     e.preventDefault();
     setRateLimitMsg('');
+
+    if (!candidateCfVerified) {
+      setRateLimitMsg('⚠️ Please verify you are human via the Cloudflare gateway before signing in.');
+      return;
+    }
 
     // Rate Limit Check: max 5 attempts per minute
     const rl = checkRateLimit('auth_candidate', 5, 60000);
@@ -398,14 +431,64 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
                       </div>
                     </div>
 
+                    {/* Cloudflare Turnstile Verification Gateway */}
+                    <div className="pt-1">
+                      <CloudflareTurnstile 
+                        verified={candidateCfVerified}
+                        onVerify={(res) => setCandidateCfVerified(res.verified)}
+                      />
+                    </div>
+
                     <motion.button
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                       type="submit"
-                      className="w-full py-3.5 px-4 rounded-xl font-bold text-xs text-white bg-[#C15F3C] hover:bg-[#A84B29] shadow-md shadow-[#C15F3C]/25 transition-all flex items-center justify-center gap-2 cursor-pointer mt-3"
+                      className="w-full py-3.5 px-4 rounded-xl font-bold text-xs text-white bg-[#C15F3C] hover:bg-[#A84B29] shadow-md shadow-[#C15F3C]/25 transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
                     >
                       <span>{authMode === 'login' ? 'Sign In as Candidate' : 'Create Free Candidate Account'}</span>
                       <ArrowRight className="w-4 h-4" />
+                    </motion.button>
+
+                    {/* Or Divider */}
+                    <div className="relative my-3 flex items-center justify-center">
+                      <div className="border-t w-full" style={{ borderColor: 'var(--card-border)' }}></div>
+                      <span className="bg-white dark:bg-gray-800 px-3 text-[10px] font-bold uppercase tracking-wider text-[#999187] absolute">
+                        or continue with
+                      </span>
+                    </div>
+
+                    {/* Sign In with Google Button */}
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      type="button"
+                      onClick={handleGoogleSignIn}
+                      disabled={googleLoading}
+                      className="w-full py-3 px-4 rounded-xl font-bold text-xs border flex items-center justify-center gap-3 transition-all cursor-pointer shadow-xs bg-white dark:bg-gray-800 hover:bg-[#F9F7F4] dark:hover:bg-gray-750"
+                      style={{ borderColor: 'var(--card-border)', color: 'var(--app-text)' }}
+                    >
+                      {/* Google Multi-Color SVG G Icon */}
+                      <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                        <path
+                          fill="#4285F4"
+                          d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
+                        />
+                        <path
+                          fill="#34A853"
+                          d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"
+                        />
+                        <path
+                          fill="#FBBC05"
+                          d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"
+                        />
+                        <path
+                          fill="#EA4335"
+                          d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
+                        />
+                      </svg>
+                      <span>
+                        {googleLoading ? 'Connecting to Google...' : 'Sign in with Google'}
+                      </span>
                     </motion.button>
 
                     <div className="pt-3 text-center text-xs" style={{ color: 'var(--app-text-muted)' }}>
@@ -555,6 +638,47 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
                         <span>Proceed to 2-Factor Verification</span>
                         <ArrowRight className="w-4 h-4" />
                       </motion.button>
+
+                      {/* Or Divider */}
+                      <div className="relative my-3 flex items-center justify-center">
+                        <div className="border-t w-full" style={{ borderColor: 'var(--card-border)' }}></div>
+                        <span className="bg-white dark:bg-gray-800 px-3 text-[10px] font-bold uppercase tracking-wider text-[#999187] absolute">
+                          or continue with
+                        </span>
+                      </div>
+
+                      {/* Recruiter Google Workspace Sign-In */}
+                      <motion.button
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        type="button"
+                        onClick={handleGoogleSignIn}
+                        disabled={googleLoading}
+                        className="w-full py-3 px-4 rounded-xl font-bold text-xs border flex items-center justify-center gap-3 transition-all cursor-pointer shadow-xs bg-white dark:bg-gray-800 hover:bg-[#F9F7F4] dark:hover:bg-gray-750"
+                        style={{ borderColor: 'var(--card-border)', color: 'var(--app-text)' }}
+                      >
+                        <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                          <path
+                            fill="#4285F4"
+                            d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"
+                          />
+                          <path
+                            fill="#34A853"
+                            d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"
+                          />
+                          <path
+                            fill="#FBBC05"
+                            d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"
+                          />
+                          <path
+                            fill="#EA4335"
+                            d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
+                          />
+                        </svg>
+                        <span>
+                          {googleLoading ? 'Connecting to Google Workspace...' : 'Sign in with Google Workspace'}
+                        </span>
+                      </motion.button>
                     </form>
                   </div>
                 )}
@@ -574,8 +698,17 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
                         Security Verification
                       </h4>
                       <p className="text-xs max-w-sm mx-auto" style={{ color: 'var(--app-text-muted)' }}>
-                        Confirm you are a verified human recruiter by typing the randomly generated security characters below.
+                        Confirm you are an authorized recruiter through our dual security gateway.
                       </p>
+                    </div>
+
+                    {/* Integrated Cloudflare Turnstile Gateway Verification */}
+                    <div className="pb-2">
+                      <CloudflareTurnstile 
+                        onVerify={(res) => {
+                          setCandidateCfVerified(true);
+                        }}
+                      />
                     </div>
 
                     <form onSubmit={handleVerifyCaptcha} className="space-y-5">
