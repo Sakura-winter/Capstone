@@ -45,7 +45,7 @@ export default function FAQSection({ onNavigate }) {
           single={true}
           askNote="Still have questions? Our human empathy desk answers promptly."
           askLabel="Reach Our Team"
-          askHref="mailto:support@hiredge.ai"
+          askHref="mailto:support.hiredge@gmail.com"
           finish="auto"
         />
       </motion.div>

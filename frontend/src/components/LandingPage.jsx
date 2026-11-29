@@ -355,7 +355,7 @@ export default function LandingPage({ onNavigate, onOpenAuth }) {
           single={true}
           askNote="Have a custom inquiry? Our empathy desk responds within the hour."
           askLabel="Reach Our Team"
-          askHref="mailto:support@hiredge.ai"
+          askHref="mailto:support.hiredge@gmail.com"
           finish="auto"
         />
       </section>

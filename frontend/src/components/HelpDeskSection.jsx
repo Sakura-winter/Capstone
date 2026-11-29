@@ -74,7 +74,7 @@ export default function HelpDeskSection({ onNavigate, currentUser }) {
     },
     {
       q: 'How do I report an algorithmic bias concern in evaluation results?',
-      a: 'You can submit a ticket under "Bias Audit Review" or email compliance@hiredge.ai directly with your session ID. Every flagged test triggers an automated DIR re-audit.'
+      a: 'You can submit a ticket under "Bias Audit Review" or email support.hiredge@gmail.com directly with your session ID. Every flagged test triggers an automated DIR re-audit.'
     },
     {
       q: 'Can recruiters export candidate resumes without mutual acceptance?',
@@ -143,10 +143,13 @@ export default function HelpDeskSection({ onNavigate, currentUser }) {
             <Mail className="w-5 h-5" />
           </div>
           <h3 className="font-bold text-sm" style={{ color: 'var(--app-text)' }}>Direct Email Support</h3>
-          <p className="text-xs" style={{ color: 'var(--app-text-muted)' }}>hello@hiredge.ai</p>
-          <span className="inline-block text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full mt-1">
-            2-Hour SLA
-          </span>
+          <p className="text-xs font-semibold text-[#C15F3C]">support.hiredge@gmail.com</p>
+          <a 
+            href="mailto:support.hiredge@gmail.com" 
+            className="inline-block text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 px-2.5 py-0.5 rounded-full mt-1 transition-colors"
+          >
+            Email Support (2-Hour SLA)
+          </a>
         </div>
 
         <div className="rounded-3xl glass-cream-card-warm p-6 border shadow-xs space-y-2 text-center" style={{ borderColor: 'var(--card-border)' }}>

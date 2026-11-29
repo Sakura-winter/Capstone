@@ -48,7 +48,7 @@ const CARDS = Object.freeze([
   Object.freeze({
     id: 'support', tab: 'Support',
     q: 'How can I connect with the Hiredge support team?',
-    a: 'Reach our dedicated engineering and empathy desk anytime at hello@hiredge.ai. Verified candidates and enterprise teams receive guaranteed responses within 2 hours.',
+    a: 'Reach our dedicated engineering and empathy desk anytime at support.hiredge@gmail.com. Verified candidates and enterprise teams receive guaranteed responses within 2 hours.',
   }),
 ]);
 
@@ -64,8 +64,8 @@ const DEFAULTS = Object.freeze({
   open: '1',
   single: true,
   askNote: 'Have a unique question? Our team responds within the hour.',
-  askLabel: 'Ask us',
-  askHref: 'mailto:hello@hiredge.ai',
+  askLabel: 'Reach Our Team',
+  askHref: 'mailto:support.hiredge@gmail.com',
   finish: 'auto',
 });
 
