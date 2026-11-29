@@ -75,6 +75,12 @@ export default function App() {
     }));
   };
 
+  const handleDeleteAccount = () => {
+    setCurrentUser(null);
+    localStorage.removeItem('hiredge_user');
+    setActiveTab('landing');
+  };
+
   // Synchronize scroll position smoothly to top when switching sections
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
