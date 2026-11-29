@@ -15,6 +15,7 @@ import FeedbackSection from './components/FeedbackSection';
 import HelpDeskSection from './components/HelpDeskSection';
 import SecurityGuard from './security/SecurityGuard';
 import { validateSessionUser, enrichSessionUser } from './security/inputSanitizer';
+import OceanWaterBackground from './components/OceanWaterBackground';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('landing'); // 'landing' | 'auth' | 'dashboard' | 'company' | 'candidates' | 'bias' | 'about' | 'faq'
@@ -80,7 +81,10 @@ export default function App() {
 
   return (
     <SecurityGuard onSessionExpired={handleSignOut}>
-      <div className="min-h-screen w-full flex flex-col font-sans transition-colors duration-300" style={{ backgroundColor: 'var(--app-bg)', color: 'var(--app-text)' }}>
+      <div className="min-h-screen w-full flex flex-col font-sans transition-colors duration-300 relative" style={{ backgroundColor: 'var(--app-bg)', color: 'var(--app-text)' }}>
+        {/* Full-application ambient ocean water effect */}
+        <OceanWaterBackground />
+
         <Navbar 
           activeTab={activeTab} 
           setActiveTab={setActiveTab} 

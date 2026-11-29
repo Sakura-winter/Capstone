@@ -109,3 +109,80 @@ body {
 .animate-warm-2 {
   animation: warmFloat2 26s ease-in-out infinite;
 }
+
+/* ── Ocean & Water Ripple Animations ── */
+@keyframes oceanSwell1 {
+  0% {
+    transform: translate3d(-10%, 0, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(5%, -15px, 0) scaleY(1.04);
+  }
+  100% {
+    transform: translate3d(-10%, 0, 0) scaleY(1);
+  }
+}
+
+@keyframes oceanSwell2 {
+  0% {
+    transform: translate3d(0%, 0, 0) scaleY(1.02);
+  }
+  50% {
+    transform: translate3d(-12%, 18px, 0) scaleY(0.96);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0) scaleY(1.02);
+  }
+}
+
+@keyframes oceanCausticsShimmer {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1) rotate(0deg);
+  }
+  33% {
+    opacity: 0.55;
+    transform: scale(1.06) rotate(1.2deg);
+  }
+  66% {
+    opacity: 0.40;
+    transform: scale(0.97) rotate(-0.8deg);
+  }
+}
+
+@keyframes oceanBubbleDrift {
+  0% {
+    transform: translateY(0px) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-80px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.ocean-swell-1 {
+  animation: oceanSwell1 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ocean-swell-2 {
+  animation: oceanSwell2 30s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ocean-caustics {
+  animation: oceanCausticsShimmer 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ocean-bubble {
+  animation: oceanBubbleDrift ease-in-out infinite;
+  will-change: transform, opacity;
+}
