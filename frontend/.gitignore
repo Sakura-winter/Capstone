@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Environment variables & secrets (NEVER commit tokens or keys)
+.env
+.env.*
+!.env.example
+
+# Cloudflare local state
+.wrangler
+.wrangler/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
