@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { LayoutDashboard, LogIn, ArrowUpRight, Sun, Moon, Info, Settings, HelpCircle, MessageSquareHeart, LifeBuoy } from 'lucide-react';
+import { playKeyboardClick } from '../utils/sound';
 
 export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut, onOpenSettings }) {
   const { toast, theme, toggleTheme } = useApp();
@@ -49,8 +50,8 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
         {/* Center Nav Navigation */}
         <nav className="flex items-center space-x-1 bg-[#EFECE6]/80 dark:bg-gray-800/60 p-1.5 rounded-2xl border border-[#E0DCD4] dark:border-white/10 backdrop-blur-md">
           <button
-            onClick={() => setActiveTab('landing')}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            onClick={() => { playKeyboardClick(); setActiveTab('landing'); }}
+            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
               activeTab === 'landing'
                 ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
                 : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
@@ -61,8 +62,8 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
           </button>
 
           <button
-            onClick={() => setActiveTab('about')}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            onClick={() => { playKeyboardClick(); setActiveTab('about'); }}
+            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
               activeTab === 'about'
                 ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
                 : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
@@ -73,8 +74,8 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
           </button>
 
           <button
-            onClick={() => setActiveTab('faq')}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            onClick={() => { playKeyboardClick(); setActiveTab('faq'); }}
+            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
               activeTab === 'faq'
                 ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
                 : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
@@ -85,8 +86,8 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
           </button>
 
           <button
-            onClick={() => setActiveTab('feedback')}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            onClick={() => { playKeyboardClick(); setActiveTab('feedback'); }}
+            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
               activeTab === 'feedback'
                 ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
                 : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
@@ -97,8 +98,8 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
           </button>
 
           <button
-            onClick={() => setActiveTab('helpdesk')}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            onClick={() => { playKeyboardClick(); setActiveTab('helpdesk'); }}
+            className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
               activeTab === 'helpdesk'
                 ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
                 : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
@@ -110,8 +111,8 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
 
           {currentUser && (
             <button
-              onClick={() => setActiveTab('dashboard')}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              onClick={() => { playKeyboardClick(); setActiveTab('dashboard'); }}
+              className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer active:scale-95 ${
                 activeTab === 'dashboard'
                   ? 'bg-[#C15F3C] text-white shadow-sm shadow-[#C15F3C]/30'
                   : 'text-[#615B52] dark:text-gray-300 hover:text-[#1F242E] dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/10'
@@ -145,7 +146,7 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
           <motion.button
             whileHover={{ scale: 1.08, rotate: 6 }}
             whileTap={{ scale: 0.92, rotate: -10 }}
-            onClick={toggleTheme}
+            onClick={() => { playKeyboardClick(); toggleTheme(); }}
             className="p-2.5 rounded-2xl bg-white dark:bg-gray-800 border border-[#DDD5C8] dark:border-white/15 shadow-xs hover:border-[#C15F3C]/50 hover:shadow-sm transition-all cursor-pointer flex items-center justify-center"
             title={theme === 'dark' ? 'Switch to Creamy Light Mode' : 'Switch to Soft Dark Mode'}
           >
@@ -177,7 +178,7 @@ export default function Navbar({ activeTab, setActiveTab, currentUser, onSignOut
             <motion.button
               whileHover={{ scale: 1.04, y: -1 }}
               whileTap={{ scale: 0.96 }}
-              onClick={() => setActiveTab('auth')}
+              onClick={() => { playKeyboardClick(); setActiveTab('auth'); }}
               className={`px-4 py-2 rounded-2xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 border shadow-xs ${
                 activeTab === 'auth'
                   ? 'bg-[#C15F3C] text-white border-[#C15F3C] shadow-md shadow-[#C15F3C]/30'
