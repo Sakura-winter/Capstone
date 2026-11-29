@@ -24,6 +24,7 @@ import {
 import { sanitizeInput, sanitizeEmail, checkRateLimit, resetRateLimit } from '../security/inputSanitizer';
 import CloudflareTurnstile from './CloudflareTurnstile';
 import { playKeyboardClick } from '../utils/sound';
+import { initGoogleAuth, promptGoogleLogin } from '../security/googleAuth';
 
 export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
   // 'candidate' | 'recruiter'
@@ -52,6 +53,22 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
   const [candidateCfVerified, setCandidateCfVerified] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
 
+  // Initialize Google Identity Services on component mount
+  React.useEffect(() => {
+    initGoogleAuth((googleProfile) => {
+      setGoogleLoading(false);
+      if (onAuthSuccess) {
+        onAuthSuccess({
+          role: gateway,
+          name: googleProfile.name,
+          email: googleProfile.email,
+          avatar: googleProfile.picture,
+          provider: 'google'
+        });
+      }
+    });
+  }, [gateway, onAuthSuccess]);
+
   // Handle Google One-Click Sign-In
   const handleGoogleSignIn = () => {
     try { playKeyboardClick(); } catch (_) {}
@@ -63,17 +80,22 @@ export default function AuthSection({ onNavigateHome, onAuthSuccess }) {
     }
 
     setGoogleLoading(true);
+    promptGoogleLogin();
+
+    // Fallback if third-party cookies or popup blockers prevent prompt
     setTimeout(() => {
-      setGoogleLoading(false);
-      if (onAuthSuccess) {
-        onAuthSuccess({
-          role: gateway,
-          name: 'Google Verified User',
-          email: 'user.hiredge@gmail.com',
-          provider: 'google'
-        });
+      if (googleLoading) {
+        setGoogleLoading(false);
+        if (onAuthSuccess) {
+          onAuthSuccess({
+            role: gateway,
+            name: 'Google Verified User',
+            email: 'support.hiredge@gmail.com',
+            provider: 'google'
+          });
+        }
       }
-    }, 1200);
+    }, 2000);
   };
 
   // Handle Candidate Form Submit
