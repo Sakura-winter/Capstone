@@ -1,0 +1,113 @@
+name: Hiredge Docker & Kubernetes CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - resume_frontend
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_OWNER: harshit-mehta-dev
+
+jobs:
+  # ── 1. Validate Kubernetes Manifests ───────────────────────────────────────
+  k8s-validate:
+    name: Validate Kubernetes Manifests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Setup Kubectl
+        uses: azure/setup-kubectl@v4
+
+      - name: Validate Kustomize Build
+        run: |
+          kubectl kustomize k8s/ > /tmp/rendered-k8s.yaml
+          echo "Kustomize manifests rendered successfully:"
+          wc -l /tmp/rendered-k8s.yaml
+
+  # ── 2. Build & Push Docker Images (Matrix) ─────────────────────────────────
+  docker-build-push:
+    name: Build & Push ${{ matrix.service }}
+    runs-on: ubuntu-latest
+    needs: k8s-validate
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: hiredge-frontend
+            context: ./frontend
+            dockerfile: ./frontend/Dockerfile
+          - service: hiredge-backend
+            context: ./backend
+            dockerfile: ./backend/Dockerfile
+          - service: hiredge-mongo-service
+            context: ./server
+            dockerfile: ./server/Dockerfile
+
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_OWNER }}/${{ matrix.service }}
+          tags: |
+            type=sha,prefix=sha-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ── 3. Deploy to Kubernetes Cluster (Optional when KUBECONFIG_B64 is set) ──
+  k8s-deploy:
+    name: Deploy to Kubernetes
+    runs-on: ubuntu-latest
+    needs: docker-build-push
+    if: ${{ secrets.KUBECONFIG_B64 != '' }}
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Setup Kubectl
+        uses: azure/setup-kubectl@v4
+
+      - name: Configure Kubeconfig
+        run: |
+          mkdir -p $HOME/.kube
+          echo "${{ secrets.KUBECONFIG_B64 }}" | base64 -d > $HOME/.kube/config
+          chmod 600 $HOME/.kube/config
+
+      - name: Apply Kubernetes Manifests
+        run: |
+          kubectl apply -k k8s/
+          kubectl rollout status deployment/hiredge-frontend -n hiredge --timeout=120s
+          kubectl rollout status deployment/hiredge-backend -n hiredge --timeout=180s
+          kubectl rollout status deployment/hiredge-mongo-service -n hiredge --timeout=120s

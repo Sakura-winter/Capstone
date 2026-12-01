@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hiredge-frontend
+  namespace: hiredge
+  labels:
+    app: hiredge-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hiredge-frontend
+  template:
+    metadata:
+      labels:
+        app: hiredge-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: ghcr.io/harshit-mehta-dev/hiredge-frontend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+              name: http
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: hiredge
+  labels:
+    app: hiredge-frontend
+spec:
+  type: ClusterIP
+  selector:
+    app: hiredge-frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80

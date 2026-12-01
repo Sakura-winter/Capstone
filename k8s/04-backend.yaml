@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hiredge-backend
+  namespace: hiredge
+  labels:
+    app: hiredge-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hiredge-backend
+  template:
+    metadata:
+      labels:
+        app: hiredge-backend
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/harshit-mehta-dev/hiredge-backend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              name: http
+          envFrom:
+            - configMapRef:
+                name: hiredge-config
+            - secretRef:
+                name: hiredge-secrets
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "384Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1024Mi"
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: hiredge
+  labels:
+    app: hiredge-backend
+spec:
+  type: ClusterIP
+  selector:
+    app: hiredge-backend
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

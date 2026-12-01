@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hiredge
+  labels:
+    app.kubernetes.io/name: hiredge
+    app.kubernetes.io/part-of: hiredge-platform

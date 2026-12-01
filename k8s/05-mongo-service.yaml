@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hiredge-mongo-service
+  namespace: hiredge
+  labels:
+    app: hiredge-mongo-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hiredge-mongo-service
+  template:
+    metadata:
+      labels:
+        app: hiredge-mongo-service
+    spec:
+      containers:
+        - name: mongo-service
+          image: ghcr.io/harshit-mehta-dev/hiredge-mongo-service:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+              name: http
+          env:
+            - name: PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: hiredge-config
+                  key: MONGO_SERVICE_PORT
+            - name: MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: hiredge-secrets
+                  key: MONGODB_URI
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo-service
+  namespace: hiredge
+  labels:
+    app: hiredge-mongo-service
+spec:
+  type: ClusterIP
+  selector:
+    app: hiredge-mongo-service
+  ports:
+    - name: http
+      port: 5000
+      targetPort: 5000
