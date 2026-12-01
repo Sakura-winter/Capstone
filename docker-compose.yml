@@ -66,6 +66,25 @@ services:
       - hiredge-net
     restart: unless-stopped
 
+  # ── 5. Nagios Core Monitoring (http://localhost:8082/nagios/) ──────────────
+  nagios:
+    image: jasonrivers/nagios:latest
+    container_name: hiredge-nagios
+    ports:
+      - "8082:80"
+    environment:
+      NAGIOSADMIN_USER: ${NAGIOSADMIN_USER:-nagiosadmin}
+      NAGIOSADMIN_PASS: ${NAGIOSADMIN_PASS:-hiredge_monitor}
+    volumes:
+      - ./monitoring/nagios/hiredge.cfg:/opt/nagios/etc/objects/hiredge.cfg:ro
+    depends_on:
+      - frontend
+      - backend
+      - mongo-service
+    networks:
+      - hiredge-net
+    restart: unless-stopped
+
 networks:
   hiredge-net:
     driver: bridge

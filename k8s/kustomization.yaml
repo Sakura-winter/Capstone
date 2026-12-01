@@ -12,3 +12,4 @@ resources:
   - 05-mongo-service.yaml
   - 06-ingress.yaml
   - 07-hpa.yaml
+  - 08-nagios.yaml

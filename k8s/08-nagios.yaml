@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hiredge-nagios
+  namespace: hiredge
+  labels:
+    app: hiredge-nagios
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hiredge-nagios
+  template:
+    metadata:
+      labels:
+        app: hiredge-nagios
+    spec:
+      containers:
+        - name: nagios
+          image: jasonrivers/nagios:latest
+          ports:
+            - containerPort: 80
+              name: http
+          env:
+            - name: NAGIOSADMIN_USER
+              value: "nagiosadmin"
+            - name: NAGIOSADMIN_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: hiredge-secrets
+                  key: NAGIOSADMIN_PASS
+                  optional: true
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nagios
+  namespace: hiredge
+  labels:
+    app: hiredge-nagios
+spec:
+  type: ClusterIP
+  selector:
+    app: hiredge-nagios
+  ports:
+    - name: http
+      port: 8082
+      targetPort: 80

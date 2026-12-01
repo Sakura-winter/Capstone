@@ -1,0 +1,40 @@
+---
+- name: Provision and Deploy Hiredge Platform with Nagios Monitoring
+  hosts: hiredge_nodes
+  become: true
+  vars:
+    app_dir: /opt/hiredge
+    nagios_url: "http://localhost:8082/nagios/"
+
+  tasks:
+    - name: Ensure application directory exists
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Verify Docker is installed and running
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Deploy Hiredge Docker Compose stack (Frontend, Backend, Mongo, Nagios)
+      ansible.builtin.command:
+        cmd: docker compose up -d --build
+        chdir: "{{ playbook_dir }}/../.."
+      register: compose_result
+      changed_when: "'Started' in compose_result.stderr or 'Created' in compose_result.stderr"
+
+    - name: Wait for Nagios web interface to become available
+      ansible.builtin.uri:
+        url: "{{ nagios_url }}"
+        status_code: [200, 401]
+      register: nagios_health
+      retries: 10
+      delay: 5
+      until: nagios_health.status in [200, 401]
+
+    - name: Display Nagios monitoring endpoint
+      ansible.builtin.debug:
+        msg: "Nagios monitoring is live at {{ nagios_url }}"

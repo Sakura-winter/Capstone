@@ -90,3 +90,24 @@ kubectl get all -n hiredge
 
 - **CI (`ci.yml`)**: Runs on every push/PR across `main`, `resume_frontend`, `frontend`, `backend`, and `server` branches. Enforces Gitleaks secret scanning, `.env` leak checks, frontend Vite build, and backend Maven tests.
 - **CD (`cd-docker-k8s.yml`)**: Runs on pushes to `main` and `resume_frontend`. Validates `k8s/` with `kubectl kustomize`, builds & pushes all three Docker images to `ghcr.io` with GitHub Actions layer caching, and automatically deploys to Kubernetes if `KUBECONFIG_B64` is configured in repository secrets.
+
+---
+
+## 5. Nagios Monitoring, Puppet & Ansible Automation
+
+### Nagios Core (`http://localhost:8082/nagios/`)
+- **Docker Compose**: Runs `jasonrivers/nagios:latest` on port `8082` (`http://localhost:8082/nagios/`).
+- **Host & Service Checks** (`monitoring/nagios/hiredge.cfg`): Monitors `hiredge-frontend` (`/healthz`), `hiredge-backend` (`/api/v1/health`), and `hiredge-mongo-service` (TCP `5000`).
+- **Kubernetes**: Deployed via `k8s/08-nagios.yaml` inside the `hiredge` namespace.
+
+### Puppet (`infra/puppet/manifests/site.pp`)
+Enforces declarative node state: installs `docker.io`, `nagios-nrpe-server`, and `nagios-plugins`, keeps services running, and configures `/etc/nagios/nrpe.d/hiredge.cfg`.
+```bash
+puppet apply infra/puppet/manifests/site.pp
+```
+
+### Ansible (`infra/ansible/playbook.yml`)
+Automates provisioning, brings up the full `docker-compose.yml` stack, and verifies `http://localhost:8082/nagios/` is reachable:
+```bash
+ansible-playbook -i infra/ansible/inventory.ini infra/ansible/playbook.yml
+```
