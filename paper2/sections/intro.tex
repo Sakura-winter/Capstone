@@ -1,0 +1,43 @@
+\section{Introduction}
+\label{sec:intro}
+
+Automated screening now sits at the entrance of most high-volume hiring pipelines. Applicant tracking systems (ATS) parse r\'esum\'es and filter them by keywords. Embedding models and learned recommenders rank candidates by similarity to a job description. Increasingly, large language models (LLMs) read a r\'esum\'e and return a score, a summary or a shortlisting decision, and later stages use AI to score video interviews and unproctored tests. Because hiring decisions shape access to employment, regulators classify AI used for recruitment as high-risk \citep{euaiact2024}, and a substantial literature audits these systems for bias \citep{raghavan2020mitigating,wilson2024gender,armstrong2024silicon,fabris2025fairness}.
+
+Bias audits, however, usually treat the application as a fixed input. Applicants are not passive. They know software will read their documents, and they adapt. Some adaptations are long-standing, such as mirroring the vocabulary of a job advertisement. Others are new and depend on generative AI: r\'esum\'es and cover letters written or polished by an LLM, instructions hidden in white text that address the screening model directly, fabricated profiles, and chatbots consulted during an assessment. Practitioner commentary describes the result as an ``arms race'' in which candidates use AI to apply at scale while employers use AI to filter the resulting flood \citep{westover2026signal,fernandezmateo2025generative}. When the party being evaluated writes part of the screening input, the usual trust relationship between an assessor and the material it assesses is inverted \citep{barach2026resumeshield}.
+
+This raises questions that bias audits do not answer. How do applicants manipulate automated screeners, and how well does it work? Which kinds of screener are vulnerable to which manipulations? What defences have been proposed, and at what cost to honest applicants? The evidence is scattered across computer security, natural language processing, economics, information systems, personnel selection and professional communication, and most of it appeared in 2025--2026. Each community uses its own vocabulary: ``prompt injection'', ``strategic manipulation'', ``faking'', ``impression management'', ``signalling''.
+
+Existing reviews do not fill this gap (\cref{tab:priorreviews}). Reviews of algorithmic hiring concentrate on discrimination and fairness \citep{kochling2020discriminated,fabris2025fairness} or on ethics \citep{hunkenschroer2022ethics}. Reviews of automation at work study how people react to algorithmic decisions \citep{langer2021future}, and position papers set out scientific and legal concerns about AI selection tools \citep{tippins2021scientific}. None treats applicants as strategic actors who adapt their materials or behaviour to the screener. The personnel-selection literature on faking has engaged with generative AI \citep{lievens2024effects,dunlop2026forbid}, but it rarely considers r\'esum\'e screeners or LLM-specific attacks. The security literature on prompt injection, conversely, does not engage with selection validity.
+
+\begin{table}[t]
+\centering
+\caption{Prior reviews related to AI-based hiring, compared with this review.}
+\label{tab:priorreviews}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.4cm}}
+\toprule
+Review & Focus & Systematic & Applicant manipulation \\
+\midrule
+\citet{kochling2020discriminated} & Discrimination and fairness in algorithmic recruitment and HR development & Yes & Not addressed \\
+\citet{langer2021future} & Effects of decision automation on people targeted by algorithms and on observers & Yes (narrative synthesis) & Reactions only \\
+\citet{tippins2021scientific} & Scientific, legal and ethical concerns about AI selection tools & No (position paper) & Not a focus \\
+\citet{hunkenschroer2022ethics} & Ethics of AI-enabled recruiting and selection & Yes & Not a focus \\
+\citet{fabris2025fairness} & Fairness and bias across the algorithmic hiring pipeline & Survey & Not a focus \\
+This review & Applicant-side manipulation of AI-based screening and defences against it & Yes (PRISMA 2020) & Primary focus \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We address this gap with a systematic review following PRISMA 2020 \citep{page2021prisma}, guided by three research questions:
+\begin{description}
+  \item[RQ1] What forms of applicant-side manipulation of automated r\'esum\'e, application and assessment screening have been studied, and against which types of screener?
+  \item[RQ2] What empirical evidence exists on the prevalence and effectiveness of these manipulations, and how certain is it?
+  \item[RQ3] What defences have been proposed and evaluated, at what cost to honest applicants, and what gaps remain?
+\end{description}
+
+\paragraph{Contributions.}
+(i)~A reproducible, audited search of OpenAlex and arXiv with citation snowballing, which identified 84 studies; the scripts, term lists and screening records are released.
+(ii)~A conceptual lens that connects signalling theory, Goodhart's law, applicant-faking models and adversarial machine learning, and a taxonomy that describes each manipulation on five dimensions rather than by technique alone.
+(iii)~An evidence matrix that cross-tabulates manipulations against types of screening system, an appraisal of every study, and certainty ratings for each main finding.
+(iv)~Comparison tables of the injection and detection studies, which show how small, synthetic and non-adaptive most evaluations are.
+(v)~A classification of defences into six families, placed alongside the general prompt-injection literature, with their fairness and legal implications, and a research agenda and practice recommendations graded by the strength of the evidence.

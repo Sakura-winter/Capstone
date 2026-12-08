@@ -1,0 +1,10 @@
+{
+ "Non-research item, dataset, duplicate version, protocol or registry entry": 26,
+ "Labour-market, organisational or applicant-reaction study without manipulation": 108,
+ "AI hiring/application tool or writing aid without a manipulation or defence focus": 75,
+ "Bias or fairness audit without applicant manipulation": 42,
+ "Term ambiguity / unrelated domain": 64,
+ "Employer-side fraud (fake job postings)": 15,
+ "General method without a hiring application (background only)": 3,
+ "_note": "Corrected from 28 to 26 after the methods audit: two records counted here were the database copies of studies later included (database stream 46 assessed rather than 44). Total 333 = 286 (database) + 47 (snowballing)."
+}

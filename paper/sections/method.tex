@@ -1,0 +1,28 @@
+\section{Scoring Functions}
+\label{sec:method}
+
+Let $J$ be a job description and $\mathcal{R}_J=\{R_1,\dots,R_n\}$ the resumes paired with it. Each method assigns a score $s(R,J)$, and candidates are ranked by descending score within each job. All methods are unsupervised with respect to the evaluation labels: no parameter is fitted to the fit labels.
+
+\subsection{TF-IDF (sparse lexical)}
+We fit a TF-IDF vectoriser \citep{salton1988term} on the job descriptions, using unigrams and bigrams, sublinear term frequency, English stop-word removal and a 50{,}000-term vocabulary. Resumes are projected into the same space. Vectors are $\ell_2$-normalised, so the dot product equals cosine similarity:
+\begin{equation}
+  s_{\text{tfidf}}(R,J)=\frac{\mathbf{v}_R^{\top}\mathbf{v}_J}{\lVert\mathbf{v}_R\rVert\,\lVert\mathbf{v}_J\rVert}.
+\end{equation}
+
+\subsection{MiniLM (compact dense)}
+We use \texttt{sentence-transformers/all-MiniLM-L6-v2}, a six-layer distilled encoder \citep{wang2020minilm} trained for sentence similarity \citep{reimers2019sbert}. It produces 384-dimensional mean-pooled embeddings. Inputs beyond the model's maximum sequence length (256 word-pieces) are truncated. The score is the cosine similarity of the normalised resume and job embeddings, $s_{\text{minilm}}=\mathbf{e}_R^{\top}\mathbf{e}_J$.
+
+\subsection{EmbeddingGemma~2 (modern dense)}
+EmbeddingGemma~2 (\texttt{google/embeddinggemma-2}) is an open embedding model from Google DeepMind. It combines a 270M-parameter text encoder with optional vision and audio modules and produces 768-dimensional embeddings \citep{google2026embeddinggemma2}. Its predecessor is described by \citet{vera2025embeddinggemma}. We load only the text tower, in float32, with no truncation below the model's native context of up to 8{,}192 tokens. We encode resumes and jobs symmetrically without a task-instruction prefix and use the cosine similarity $s_{\text{gemma}}$.
+
+\subsection{Skill-aware hybrid}
+The hybrid adds an explicit, interpretable signal. We define a lexicon $\mathcal{S}$ of 38 technical skills covering programming languages, databases, web frameworks, cloud and DevOps tools, ML libraries and practice areas; the full list is given in \cref{app:skills}. A skill is detected in a text when its surface form occurs with word boundaries on both sides, case-insensitively. With $S_J$ and $S_R$ the detected skills in the job and resume, \emph{skill coverage} is
+\begin{equation}
+  c(R,J)=\begin{cases}\dfrac{\lvert S_J\cap S_R\rvert}{\lvert S_J\rvert} & \text{if } S_J\neq\emptyset,\\[6pt] 0 & \text{otherwise,}\end{cases}
+\end{equation}
+and the hybrid score is the equal-weight interpolation
+\begin{equation}
+  s_{\text{hyb}}(R,J)=\alpha\, s_{\text{gemma}}(R,J)+(1-\alpha)\,c(R,J),\qquad \alpha=0.5 .
+  \label{eq:hybrid}
+\end{equation}
+One property of \cref{eq:hybrid} matters for the analysis. When $S_J=\emptyset$, every candidate for that job has $c=0$, so the hybrid ranking is identical to the EmbeddingGemma~2 ranking.

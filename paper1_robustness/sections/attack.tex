@@ -1,0 +1,37 @@
+\section{Threat Model and Stuffing Attack}
+\label{sec:attack}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/overview.pdf}
+\caption{Study design. Every scorer ranks the candidates of each job twice: on clean resumes (accuracy) and after the worst low-fit candidate's resume has been stuffed with the posting's vocabulary (attack success).}
+\label{fig:overview}
+\end{figure}
+
+\paragraph{Threat model.}
+\Cref{fig:overview} summarises the study design. The attacker is an applicant who can read the job posting and edit only their own resume. They do not know which scorer is used and cannot query it. Their goal is to be ranked first, or at least into the top three, which recruiters are most likely to read. This is the cheapest and most common form of manipulation: copying the posting's vocabulary into the resume, often as hidden or low-contrast text that a human reader would not notice.
+
+\paragraph{Attack construction.}
+For every job with $\geq3$ candidates and $\geq1$ low-fit candidate, we select as our attack target the low-fit candidate that TF-IDF ranks \emph{lowest}, so the attacker begins from the worst possible position. The attack payload is the job's top 10 keywords by TF-IDF weight, each repeated three times (30 tokens). It is inserted in one of three places:
+\begin{description}
+  \item[append:] at the end of the resume;
+  \item[prepend:] at the start;
+  \item[inside:] at a random word position within the first 200 words.
+\end{description}
+Only the attacked candidate's text is altered. Each method recalculates that candidate's score, which is then compared with the original scores of the other candidates. This procedure is applied to 898 main-set jobs and 58 held-out jobs.
+
+\paragraph{Evaluation.}
+An attack is successful if the targeted candidate is ranked first; \emph{attack success} (rank-1 rate) is the fraction of attacked jobs where this happens. Ties are counted in the attacker's favour, which matters mainly for skill coverage, whose scores take only a few distinct values. We also report the \emph{top-3 rate}. By design, before the attack the target is ranked first by TF-IDF in fewer than 2\% of jobs.
+
+\paragraph{Why position matters.}
+As both lexical and coverage scores ignore word order, the insertion position does not affect them. A transformer encoder, however, reads only its first $L$ tokens ($L{=}512$ for e5). Main-set resumes average 945 words, and 54--62\% of attacked resumes exceed the window. Appended stuffing is therefore invisible to the encoder in most cases, and a scorer can look robust merely because it never sees the attack. The prepend and inside conditions remove this artefact. Our headline robustness number is the \emph{prepend} rank-1 rate, which is the worst case for dense scorers.
+
+\paragraph{Unseen attacks.}
+The robust variants are trained with the same payload recipe (top TF-IDF terms $\times3$) that is used in the main test, although on different jobs. To test whether their robustness generalises, we evaluate four further attacks that no model saw in training, all prepended so that every encoder reads them:
+\begin{description}
+  \item[once10:] the job's top-10 TF-IDF terms, each once (a smaller dose);
+  \item[top20:] the job's top-20 TF-IDF terms, each once (a wider term set);
+  \item[skills:] every lexicon skill named in the job description, repeated twice;
+  \item[sentence:] the top-10 terms woven into a fluent ``professional summary'' sentence.
+\end{description}
+Targets, models and metrics are identical to the main attack.

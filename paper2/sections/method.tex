@@ -1,0 +1,94 @@
+\section{Review Method}
+\label{sec:method}
+The review follows the PRISMA 2020 reporting guideline \citep{page2021prisma}, and the synthesis follows the Synthesis Without Meta-analysis (SWiM) guideline \citep{campbell2020swim}. A PRISMA checklist is given in \cref{app:prisma}. \Cref{fig:prisma} summarises the flow of records.
+
+\paragraph{Protocol and registration.} The review was not registered and no protocol was published in advance. The research questions, eligibility criteria and search strategy were fixed before screening began. All later changes are reported here: the second-pass screening of triage-excluded records (below) and the tightening of criteria I2 and I3 during eligibility assessment.
+
+\subsection{Information sources and searches}
+\paragraph{Databases.} We searched OpenAlex \citep{openalex}, an open bibliographic catalogue that indexes journals, conference proceedings, books, theses and preprint servers including arXiv, SSRN and Research Square. Its coverage of preprints matters because much of the relevant work appeared in 2025--2026. All searches were run on 29 November 2026, restricted to publication years 2015--2026, and combined three queries:
+\begin{itemize}
+\item \textbf{S1} required, in the title, both a hiring-document term (r\'esum\'e, CV, ``curriculum vitae'', ``job applicant'', ``applicant tracking'', ``candidate screening'', hiring, ``personnel selection'', ``recruitment screening'') and a manipulation or generative-AI term (for example ``prompt injection'', ``keyword stuffing'', ``hidden text'', adversarial, manipulation, strategic, gaming, ``AI-generated'', ChatGPT, ``large language model'', fraud, faking, deepfake, ``impression management'').
+\item \textbf{S2} required the same document terms in the title and a manipulation term anywhere in the title or abstract.
+\item \textbf{S3} widened the document terms to other application materials and screening settings (``cover letter'', ``job application'', ``application materials'', ``video interview'', ``algorithmic hiring'', ``automated hiring'', ``AI recruitment'', ``e-recruitment'', ``talent acquisition''), combined with manipulation terms in the title or abstract, including cheating and AI assistance.
+\end{itemize}
+To catch preprints that OpenAlex might index late, we also queried the arXiv API, pairing each of eight document terms in the title with each of eleven manipulation terms in the abstract (88 queries). The exact query strings are given in \cref{app:queries}. The database searches returned 1{,}414 records (S1 440, S2 769, S3 157, arXiv 48). Removing 283 duplicates, matched on DOI and normalised title, left 1{,}131 unique records.
+
+\paragraph{Citation snowballing.} For every study included from the database searches, plus two studies located by targeted searches for known work on generative AI and labour-market signalling \citep{wiles2025algorithmic,galdin2025making}, we retrieved all works it cites (backward snowballing) and all works citing it (forward snowballing) through OpenAlex. This produced 1{,}055 unique records, of which 45 were already among the database records, leaving 1{,}010 new records. Studies added in the second pass (below) were not snowballed, which we note as a limitation.
+
+\subsection{Eligibility criteria}
+A study was \textbf{included} if
+(I1) its object was an automated or AI-assisted system that screens, ranks, matches or assesses job applicants, or the applicant materials and behaviour that such a system or its human operators evaluate (r\'esum\'es, CVs, cover letters, applications, platform profiles, AI-scored interviews and tests);
+(I2) it measured, demonstrated or modelled applicant-side manipulation as it affects an evaluation, namely lexical gaming, hidden or injected content, generative-AI authoring or assistance, fabrication, data poisoning or identity fraud, or faking and deceptive impression management in AI-assessed or unproctored settings; or it proposed or evaluated a defence against such manipulation;
+(I3) it was a primary study (empirical, technical, design or formal), or a conceptual analysis that proposed a specific framework, model or defence; and
+(I4) it was written in English.
+A study was \textbf{excluded} if it was a secondary review; audited demographic bias without a manipulation component; described a screening or writing tool without a manipulation or defence focus; studied labour-market, organisational or applicant-reaction effects without a manipulation component; concerned employer-side fraud (fake job postings or recruiters); concerned admissions rather than employment; presented a general method with no hiring application; used a search term in an unrelated sense (for example ``CV'' for computer vision); or was a non-research item, dataset record, duplicate version, registry entry or protocol without results.
+
+\subsection{Selection process}
+\paragraph{Automated triage.} In both streams, a rule-based triage first removed records whose title and abstract did not jointly contain (a)~an application-document or hiring term, (b)~an AI or automation term, and (c)~a manipulation or generative-AI term, or that contained off-topic biomedical or ecological terms. This removed 799 database records and 954 snowballing records. The term lists and script are released with the review data.
+
+\paragraph{Screening and eligibility.} The remaining 388 records (332 from databases, 56 from snowballing) were screened on title and abstract. Full texts were consulted where they were openly available and the abstract was insufficient. Of the 55 records that passed screening, four were excluded at eligibility assessment after I2 and I3 were tightened (\cref{tab:excluded}).
+
+\paragraph{Triage audit and second pass.} To estimate what the triage missed, we drew a random sample of 100 triage-excluded records (seed 42). Two were relevant: a study proposal without results, which was excluded, and one eligible study, which was included \citep{erceg2026blockchain}. Because this suggested imperfect recall, we re-examined every record in the retrieval pool that had not been screened (2{,}258 after DOI and title deduplication; this count exceeds the triage totals because it also contains records that the original pipeline had dropped as duplicate versions). Two broader keyword screens, which required a hiring term and a manipulation term but relaxed the AI term (\cref{app:queries}), flagged 449 of these records. They were screened on title and abstract against the same criteria. Thirty met them, and for one further record neither the abstract nor the full text could be retrieved. The 31 studies from the audit are reported under ``other methods'' in \cref{fig:prisma}.
+
+\paragraph{Reviewers and use of AI tools.} An LLM-based assistant (Claude, Anthropic) was used to run the searches, apply the triage, screen titles and abstracts, draft extraction entries and check citations against the source records. The first author reviewed every inclusion decision, extracted finding and appraisal score against the title and abstract, and against the full text where it was available. No second human reviewer screened independently, and we treat this as a limitation (\cref{sec:limitations}).
+
+\subsection{Data items}
+For each included study we extracted the manipulation category, the type of screening system studied (keyword or sparse lexical; embedding or learned matcher; LLM screener; human evaluator; AI-scored interview or test; verification or identity system), the study design, the data source and sample size, the main findings, any defence proposed, and conflicts of interest. Where a study existed in several versions, for example a preprint and a conference paper, we cited the peer-reviewed version.
+
+\subsection{Appraisal}
+\label{sec:appraisal}
+The evidence mixes peer-reviewed papers, preprints, theses and vendor reports, and its designs range from field experiments and measurement studies to system papers and commentaries. Design-specific tools such as the Mixed Methods Appraisal Tool \citep{hong2018mmat} cover empirical designs but not system papers, security benchmarks or formal models, which make up much of this literature. We therefore used a five-item \emph{evidence-profile} checklist, informed by MMAT's screening questions and by security-evaluation practice. Each item scores one point:
+(Q1)~peer-reviewed;
+(Q2)~reports an empirical evaluation (not only a design or argument);
+(Q3)~uses real applicant data or a field setting, meaning real applicant documents, real hiring decisions or real recruiters or applicants in situ, rather than only synthetic or simulated material;
+(Q4)~reports the sample or data size;
+(Q5)~no apparent commercial interest in the result, meaning no authorship by a vendor or industry team promoting a product, and no declared conflict.
+Scores (0--5) are listed in \cref{tab:studies}. Items Q2--Q4 were coded from the abstract and, where available, the full text, so Q4 may understate reporting in closed-access studies. Scores are an evidence profile, not a validated quality scale. They were used to weight claims in the synthesis, not to exclude studies.
+
+\subsection{Synthesis and certainty}
+The heterogeneity of designs and outcomes (attack success rates, ranking changes, detection scores, effect sizes on test scores, field hiring outcomes) precluded meta-analysis. Following SWiM, we grouped studies by manipulation category and by type of screening system, report the direction and size of effects in the authors' own metrics, and use the comparison tables to show the conditions of each evaluation. For each main finding we rated certainty as \emph{high}, \emph{moderate}, \emph{low} or \emph{very low}, adapting the GRADE domains \citep{guyatt2008grade}: we started from the strongest design contributing to the finding and downgraded for risk of bias (synthetic data, small samples, self-reported labels, commercial interest), inconsistency, indirectness (laboratory or simulated settings, non-adaptive attackers) and imprecision or single-source evidence. Ratings are given in \cref{tab:sof}.
+
+\begin{sidewaysfigure}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=left,font=\small,text width=50mm,fill=gray!4,inner sep=5pt},
+  side/.style={draw,rounded corners=2pt,align=left,font=\footnotesize,text width=36mm,fill=orange!6,inner sep=5pt},
+  hdr/.style={font=\small\bfseries,align=center,text width=50mm},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+% database stream
+\node[hdr] (h1) {Databases};
+\node[box,anchor=north] (id) at ($(h1.south)+(0,-2mm)$) {Records identified (29 Nov 2026): OpenAlex S1 $n=440$, S2 $n=769$, S3 $n=157$; arXiv $n=48$ (total 1{,}414)};
+\node[side,anchor=west] (dup) at ($(id.east)+(4mm,0)$) {Duplicates removed ($n=283$)};
+\node[box,anchor=north] (u) at ($(id.south)+(0,-6mm)$) {Unique records ($n=1{,}131$)};
+\node[side,anchor=west] (tri) at ($(u.east)+(4mm,0)$) {Removed by automated triage ($n=799$)};
+\node[box,anchor=north] (ta) at ($(u.south)+(0,-6mm)$) {Screened on title and abstract ($n=332$)};
+\node[side,anchor=west] (ex) at ($(ta.east)+(4mm,0)$) {Excluded ($n=286$)};
+\node[box,anchor=north] (el) at ($(ta.south)+(0,-6mm)$) {Assessed for eligibility ($n=46$)};
+\node[side,anchor=west] (elx) at ($(el.east)+(4mm,0)$) {Excluded ($n=4$; \cref{tab:excluded})};
+\node[box,anchor=north] (db) at ($(el.south)+(0,-6mm)$) {Included from databases ($n=42$)};
+% snowball stream
+\node[hdr,anchor=west] (h2) at ($(h1.east)+(48mm,0)$) {Citation snowballing};
+\node[box,anchor=north] (sn) at ($(h2.south)+(0,-2mm)$) {Backward and forward citations of included studies ($n=1{,}055$)};
+\node[side,anchor=west] (sd) at ($(sn.east)+(4mm,0)$) {Already in database records ($n=45$)};
+\node[box,anchor=north] (sn2) at ($(sn.south)+(0,-6mm)$) {New records ($n=1{,}010$)};
+\node[side,anchor=west] (st) at ($(sn2.east)+(4mm,0)$) {Removed by automated triage ($n=954$)};
+\node[box,anchor=north] (sta) at ($(sn2.south)+(0,-6mm)$) {Screened on title and abstract ($n=56$)};
+\node[side,anchor=west] (sx) at ($(sta.east)+(4mm,0)$) {Excluded ($n=47$)};
+\node[box,anchor=north] (sinc) at ($(sta.south)+(0,-6mm)$) {Included from snowballing ($n=9$)};
+% other methods
+\node[hdr,anchor=west] (h3) at ($(h2.east)+(48mm,0)$) {Other methods};
+\node[box,anchor=north] (tg) at ($(h3.south)+(0,-2mm)$) {Targeted searches ($n=2$ included)};
+\node[box,anchor=north] (au) at ($(tg.south)+(0,-6mm)$) {Triage audit: unscreened records re-examined ($n=2{,}258$); random validation sample ($n=100$)};
+\node[box,anchor=north] (af) at ($(au.south)+(0,-6mm)$) {Flagged by broader keyword screens and screened ($n=449$)};
+\node[side,anchor=west] (afx) at ($(af.east)+(4mm,0)$) {Excluded ($n=418$); not retrievable ($n=1$)};
+\node[box,anchor=north] (ainc) at ($(af.south)+(0,-6mm)$) {Included from audit ($n=31$: 30 from second pass, 1 from validation sample); total other methods $n=33$};
+\node[box,anchor=north,fill=blue!6,text width=70mm,align=center] (inc) at ($(sinc.south |- ainc.south)+(0,-8mm)$) {\textbf{Studies included in the review ($n=84$)}};
+\foreach \a/\b in {id/u,u/ta,ta/el,el/db,sn/sn2,sn2/sta,sta/sinc,tg/au,au/af,af/ainc} \draw[arr] (\a)--(\b);
+\foreach \a/\b in {id/dup,u/tri,ta/ex,el/elx,sn/sd,sn2/st,sta/sx,af/afx} \draw[arr] (\a)--(\b);
+\draw[arr] (db.south) |- (inc.west); \draw[arr] (sinc.south)--(inc.north); \draw[arr] (ainc.south) |- (inc.east);
+\node[side,anchor=north west,text width=175mm,fill=white] (rs) at ($(inc.south -| id.west)+(0,-5mm)$) {\textbf{Primary exclusion reasons at title/abstract screening in the database and snowballing streams ($n=333$):} labour-market, organisational or applicant-reaction study without manipulation (108); AI hiring or writing tool without manipulation or defence focus (75); term ambiguity or unrelated domain (64); bias audit without manipulation (42); non-research item, dataset, duplicate version, protocol or registry entry (26); employer-side fraud, i.e.\ fake job postings (15); general method without hiring application (3). In the audit, most excluded records were general prompt-injection security work without a hiring application, r\'esum\'e-building or ATS-optimisation tools, bias audits, and faking research on non-automated assessments.};
+\end{tikzpicture}}
+\caption{PRISMA 2020 flow diagram for the database, citation-snowballing and other-methods streams.}
+\label{fig:prisma}
+\end{sidewaysfigure}

@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise]{cleveref}
+\usepackage{caption}
+\usepackage{rotating}
+\usepackage[section]{placeins}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\renewcommand{\arraystretch}{1.15}
+
+\title{Gaming the Algorithmic Gatekeeper:\\
+\large A Systematic Review of Applicant Manipulation and Defences in AI-Based R\'esum\'e Screening}
+
+\author{%
+Sumit Kumar Mehta\thanks{Corresponding author: \href{mailto:sumitkumar.mehta23@lpu.in}{sumitkumar.mehta23@lpu.in}}, Sushaant Verma, Harshit Mehta,\\ Ankit Kishor, Rohan Kumar, Bittu Kumar\thanks{Emails: sushaant.verma23@lpu.in, harshit.mehta23@lpu.in, ankit231@lpu.in, rohankumar232@lpu.in, bittu.kumar23@lpu.in.}\\[6pt]
+\small School of Computer Science and Engineering, Lovely Professional University, Phagwara, Punjab, India
+}
+\date{}
+
+\begin{document}
+\maketitle
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/background}
+\input{sections/method}
+\input{sections/results}
+\input{sections/defences}
+\input{sections/discussion}
+\input{sections/conclusion}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\appendix
+\input{sections/appendix}
+\end{document}

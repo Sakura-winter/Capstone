@@ -1,0 +1,211 @@
+{
+ "n": 84,
+ "by_cat": {
+  "Instruction injection": 10,
+  "Lexical gaming and ATS adaptation": 4,
+  "AI-assisted authoring and signal dilution": 19,
+  "Assessment-channel manipulation": 31,
+  "Formal and mechanism-design models (cross-cutting lens)": 3,
+  "Fabrication, poisoning and identity fraud": 17
+ },
+ "by_status": {
+  "P": 67,
+  "PP": 9,
+  "G": 8
+ },
+ "recent": 67,
+ "years": [
+  2018,
+  2026
+ ],
+ "q_median": 3,
+ "q_range": [
+  1,
+  5
+ ],
+ "q5": [
+  "zhang2026measuring",
+  "mu2026security",
+  "vaishampayan2025generated",
+  "loizidou2026corpus",
+  "suen2023comparing",
+  "suen2024ai",
+  "wingate2025signals",
+  "hung2026behavioral",
+  "robie2026candidate"
+ ],
+ "q_by_cat": {
+  "Instruction injection": [
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4,
+   5,
+   5
+  ],
+  "Lexical gaming and ATS adaptation": [
+   2,
+   3,
+   4,
+   4
+  ],
+  "AI-assisted authoring and signal dilution": [
+   1,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4,
+   4,
+   4,
+   5,
+   5,
+   5
+  ],
+  "Fabrication, poisoning and identity fraud": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4
+  ],
+  "Assessment-channel manipulation": [
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   5,
+   5,
+   5,
+   5
+  ],
+  "Formal and mechanism-design models (cross-cutting lens)": [
+   1,
+   1,
+   4
+  ]
+ },
+ "matrix": {
+  "Instruction injection": {
+   "Keyword / sparse": 0,
+   "Embedding / learned matcher": 1,
+   "LLM screener": 10,
+   "Human evaluator": 0,
+   "AI-assessed interview / test": 0,
+   "Verification / identity": 0
+  },
+  "Lexical gaming": {
+   "Keyword / sparse": 3,
+   "Embedding / learned matcher": 2,
+   "LLM screener": 1,
+   "Human evaluator": 0,
+   "AI-assessed interview / test": 0,
+   "Verification / identity": 0
+  },
+  "AI-assisted authoring": {
+   "Keyword / sparse": 0,
+   "Embedding / learned matcher": 2,
+   "LLM screener": 4,
+   "Human evaluator": 12,
+   "AI-assessed interview / test": 0,
+   "Verification / identity": 0
+  },
+  "Fabrication \\& identity": {
+   "Keyword / sparse": 0,
+   "Embedding / learned matcher": 1,
+   "LLM screener": 1,
+   "Human evaluator": 0,
+   "AI-assessed interview / test": 0,
+   "Verification / identity": 15
+  },
+  "Assessment-channel manipulation": {
+   "Keyword / sparse": 0,
+   "Embedding / learned matcher": 0,
+   "LLM screener": 0,
+   "Human evaluator": 0,
+   "AI-assessed interview / test": 27,
+   "Verification / identity": 0
+  },
+  "Formal models": {
+   "Keyword / sparse": 0,
+   "Embedding / learned matcher": 0,
+   "LLM screener": 0,
+   "Human evaluator": 0,
+   "AI-assessed interview / test": 0,
+   "Verification / identity": 0
+  }
+ },
+ "per_type": {
+  "Keyword / sparse": 3,
+  "Embedding / learned matcher": 6,
+  "LLM screener": 16,
+  "Human evaluator": 12,
+  "AI-assessed interview / test": 27,
+  "Verification / identity": 15
+ },
+ "unplaced": [
+  "loizidou2026corpus",
+  "lievens2024effects",
+  "cohen2025two",
+  "qian2026screening",
+  "holtrop2025validity",
+  "mirowska2025consideration",
+  "dunlop2026forbid",
+  "ashlagi2026evaluation"
+ ],
+ "coi": [
+  "akdemir2025understanding",
+  "augey2026rapids",
+  "basir2026keyword",
+  "howard2026employer",
+  "santhosh2026truthfulness",
+  "wiles2025algorithmic"
+ ]
+}

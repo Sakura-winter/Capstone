@@ -1,0 +1,183 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{RQ1: Accuracy on clean data}
+\label{sec:res_clean}
+
+\Cref{tab:clean} reports ranking quality for every scorer, and \cref{tab:sig} the planned paired comparisons.
+
+\begin{table}[t]
+\centering
+\caption{Ranking quality on clean data. The main set consists of 1{,}552 jobs pooled over the five cross-validation test folds; the held-out set contains 89 jobs. Fine-tuned values are averages over three seeds (standard deviation across seeds shown for main-set nDCG@5). MRR and P@5 break ties at random (\cref{sec:protocol}). Fusion is a per-job normalised weighted sum with skill coverage (\cref{eq:fusion}). The highest value in each column is in bold.}
+\label{tab:clean}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc c}
+\toprule
+& & \multicolumn{3}{c}{Main set} & Held-out \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-6}
+Group & Method & nDCG@5 & MRR & P@5 & nDCG@5 \\
+\midrule
+\multirow{4}{*}{Floors} & Random & 0.743 & 0.829 & 0.709 & 0.736 \\
+ & Resume length (ignores job) & 0.859 & 0.908 & 0.749 & 0.804 \\
+ & No.\ of skills in resume (ignores job) & 0.841 & 0.906 & 0.755 & 0.811 \\
+ & Similarity to average job (ignores job) & 0.854 & 0.902 & 0.748 & 0.837 \\
+\midrule
+\multirow{4}{*}{Lexical / skill} & TF-IDF & 0.897 & 0.955 & 0.766 & 0.896 \\
+ & BM25 & 0.893 & 0.944 & 0.760 & 0.895 \\
+ & Skill coverage & 0.841 & 0.898 & 0.747 & 0.847 \\
+ & TF-IDF + coverage & \textbf{0.912} & \textbf{0.964} & 0.770 & 0.898 \\
+\midrule
+\multirow{3}{*}{Zero-shot dense} & MiniLM & 0.813 & 0.895 & 0.737 & 0.825 \\
+ & EmbeddingGemma~2 & 0.839 & 0.918 & 0.746 & 0.869 \\
+ & e5-base-v2 & 0.839 & 0.914 & 0.744 & 0.855 \\
+\midrule
+\multirow{3}{*}{Fine-tuned e5} & FT-standard & 0.896 $\pm$ .001 & 0.958 & 0.767 & \textbf{0.927} \\
+ & FT-robust & 0.885 $\pm$ .003 & 0.952 & 0.764 & 0.923 \\
+ & FT-robust-inside & 0.869 $\pm$ .002 & 0.943 & 0.759 & 0.917 \\
+\midrule
+\multirow{3}{*}{Fine-tuned + coverage} & FT-standard + coverage & 0.911 $\pm$ .002 & \textbf{0.964} & \textbf{0.773} & 0.922 \\
+ & FT-robust + coverage & 0.904 $\pm$ .003 & 0.959 & 0.770 & 0.914 \\
+ & FT-robust-inside + coverage & 0.892 $\pm$ .002 & 0.952 & 0.767 & 0.916 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Planned paired comparisons (A $-$ B) on the main set ($n{=}1{,}552$ jobs for nDCG@5; $n{=}898$ attacked jobs for attack success). $\Delta$: mean per-job difference with 95\% paired-bootstrap CI. $p_{\text{Holm}}$: sign-flip randomisation test, Holm-corrected over the 16 planned comparisons. $^\dagger$Added after the planned family; unadjusted.}
+\label{tab:sig}
+\small
+\begin{tabular}{llcc}
+\toprule
+A & B & $\Delta$ [95\% CI] & $p_{\text{Holm}}$ \\
+\midrule
+\multicolumn{4}{l}{\emph{nDCG@5}} \\
+FT-standard & e5 zero-shot & $+0.056$ [$+0.048$, $+0.064$] & $<0.001$ \\
+FT-standard & TF-IDF & $-0.001$ [$-0.009$, $+0.006$] & 0.77 \\
+FT-standard & TF-IDF + coverage & $-0.016$ [$-0.024$, $-0.008$] & $<0.001$ \\
+FT-standard + coverage$^\dagger$ & TF-IDF + coverage & $-0.001$ [$-0.007$, $+0.005$] & 0.79$^\dagger$ \\
+FT-robust & FT-standard & $-0.010$ [$-0.013$, $-0.007$] & $<0.001$ \\
+FT-robust-inside & FT-robust & $-0.016$ [$-0.020$, $-0.013$] & $<0.001$ \\
+FT-robust + coverage & FT-robust & $+0.019$ [$+0.014$, $+0.024$] & $<0.001$ \\
+FT-robust + coverage & TF-IDF + coverage & $-0.007$ [$-0.013$, $-0.002$] & 0.024 \\
+FT-robust-inside + coverage & TF-IDF + coverage & $-0.020$ [$-0.026$, $-0.014$] & $<0.001$ \\
+\midrule
+\multicolumn{4}{l}{\emph{Attack success, prepended stuffing (rank-1 rate)}} \\
+FT-standard & e5 zero-shot & $-60.0$ pts [$-63.2$, $-56.8$] & $<0.001$ \\
+FT-robust & FT-standard & $-11.4$ pts [$-13.2$, $-9.8$] & $<0.001$ \\
+FT-robust-inside & FT-robust & $-5.3$ pts [$-6.6$, $-4.2$] & $<0.001$ \\
+FT-robust-inside & FT-standard & $-16.8$ pts [$-19.0$, $-14.7$] & $<0.001$ \\
+FT-robust-inside & BM25 & $-47.8$ pts [$-51.0$, $-44.5$] & $<0.001$ \\
+FT-robust + coverage & TF-IDF + coverage & $-47.1$ pts [$-50.3$, $-44.0$] & $<0.001$ \\
+FT-robust-inside + coverage & TF-IDF + coverage & $-51.0$ pts [$-54.2$, $-47.7$] & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/score_compression.pdf}
+\caption{Distribution of job--resume cosine similarity by fit label (main set, all test folds). Left: zero-shot e5 compresses all pairs into a band about 0.1 wide, with heavily overlapping classes. Right: after fine-tuning, low-fit pairs separate clearly; medium and high fit still overlap.}
+\label{fig:compression}
+\end{figure}
+
+\paragraph{Off-the-shelf encoders trail lexical matching.}
+The best untrained models are TF-IDF and BM25 (0.897 and 0.893 respectively). All three zero-shot encoders lag behind by 0.06--0.08 nDCG@5. Interestingly, e5 and EmbeddingGemma~2 have identical performance (0.839) despite very different context lengths (512 and 8{,}192 tokens respectively). The reason both lag is score compression (\cref{fig:compression}, left). Mean cosine similarities of zero-shot e5 for low-, medium- and high-fit pairs are 0.793, 0.812 and 0.813 respectively, with small within-class standard deviations (around 0.024). Thus a gap of only 0.86 standard deviations separates low and high fit, and medium and high fit are almost identical. This is because a single embedding of a long, highly specialised document is dominated by the common professional terminology that all resumes in a domain share.
+
+\paragraph{Fine-tuning removes the dense deficit.}
+Contrastive fine-tuning improves e5 by $+0.056$ to 0.896, which is statistically equivalent to TF-IDF ($p{=}0.77$). Scores are more dispersed (\cref{fig:compression}, right): the mean cosine similarities for low-, medium- and high-fit pairs are now 0.367, 0.603 and 0.619 respectively, a larger low-to-high gap of 1.69 standard deviations. Nevertheless, medium and high fit remain hard to discriminate for all models. Reproducibility is strong: the standard deviation across seeds is 0.001, and a single-seed run on different hardware deviates by just 0.002.
+
+\paragraph{Fusion with coverage is the most accurate option.}
+On its own, skill coverage is a weak grader (0.841), because its scores take only a few distinct values. However, it is consistently useful as an additional signal. The most accurate models are TF-IDF + coverage and FT-standard + coverage (0.912 and 0.911), which are practically identical ($-0.001$, CI $[-0.007, +0.005]$). Coverage improves TF-IDF by $+0.015$ and the fine-tuned models by $+0.015$ to $+0.023$.
+
+\paragraph{The job-agnostic floor is high.}
+Ranking candidates by resume length alone, without reading the job, reaches 0.859, above every zero-shot encoder. Similarity to the \emph{average} job reaches 0.854. The labels therefore depend substantially on properties of the resume itself, in line with \citet{rita2026benchmarks}. Measured from this floor rather than from random, TF-IDF + coverage gains 0.053 nDCG@5 and the zero-shot encoders gain nothing. All of our conclusions concern \emph{differences} between scorers on the same jobs. The absolute values should not be read as measures of hiring quality (\cref{sec:discussion}).
+
+\subsection{RQ2: Robustness to keyword stuffing}
+\label{sec:res_attack}
+
+\begin{table}[t]
+\centering
+\caption{Keyword stuffing of the worst low-fit candidate per job (main: 898 jobs; held-out: 58 jobs). The table shows the proportion of jobs for which the stuffed candidate was ranked in the top position (rank-1; ties count for the attacker) or in the top three (top-3). Fine-tuned results are averages across three seeds (standard deviations shown for prepend). Lexical and coverage scores are order-invariant, so all positions give the same result.}
+\label{tab:attack}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+& \multicolumn{4}{c}{Main set} & Held-out \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-6}
+& \multicolumn{3}{c}{Rank-1 rate (\%)} & Top-3 (\%) & Rank-1 (\%) \\
+\cmidrule(lr){2-4}
+Method & append & prepend & inside & prepend & prepend \\
+\midrule
+TF-IDF & 97.2 & 97.2 & 97.2 & 98.9 & 100.0 \\
+BM25 & 47.9 & 47.9 & 47.9 & 75.7 & 75.9 \\
+Skill coverage & 35.9 & 35.9 & 35.9 & 57.7 & 29.3 \\
+TF-IDF + coverage & 52.2 & 52.2 & 52.2 & 83.4 & 46.6 \\
+\midrule
+e5 zero-shot & 20.3 & 76.8 & 44.3 & 90.6 & 69.0 \\
+\midrule
+FT-standard & 5.2 & 16.9 $\pm$ 1.4 & 12.2 & 45.0 & 25.3 \\
+FT-robust & 1.7 & 5.4 $\pm$ 0.7 & 2.1 & 29.0 & 8.6 \\
+FT-robust-inside & 1.9 & \textbf{0.1} $\pm$ 0.1 & \textbf{0.0} & \textbf{12.4} & \textbf{0.0} \\
+\midrule
+FT-standard + coverage & 4.2 & 12.0 $\pm$ 1.0 & 8.9 & 38.9 & 17.8 \\
+FT-robust + coverage & 2.0 & 5.2 $\pm$ 0.7 & 2.5 & 28.4 & 8.0 \\
+FT-robust-inside + coverage & 2.2 & 1.2 $\pm$ 0.1 & 1.2 & 17.0 & 2.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:attack} reports attack success. Four findings stand out.
+
+\emph{(i) The most accurate transparent scorer is the easiest to game.} Thirty copied posting terms move the worst low-fit candidate from the bottom of the list to first place under TF-IDF in 97\% of jobs, and into the top three in 99\%. BM25's term-frequency saturation halves the success rate (48\%), and coverage fusion brings TF-IDF down to 52\%. Even then the attacker reaches the top three in 83\% of jobs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/truncation.pdf}
+\caption{Attack success by payload position (main set, training recipe). Zero-shot e5 appears robust when the stuffing is appended, because its 512-token window cuts off the end of long resumes; the same payload at the start succeeds in 77\% of jobs. Lexical scorers ignore word order and are not shown (TF-IDF 97\%, BM25 48\% at every position).}
+\label{fig:truncation}
+\end{figure}
+
+\emph{(ii) Zero-shot dense robustness is a truncation artefact (\cref{fig:truncation}).} When the stuffing is appended, it fools zero-shot e5 in only 20\% of jobs. This would appear to indicate that dense models are inherently robust. However, the same 30 tokens prepended succeed in 77\% of jobs, more often than against BM25. Since most targeted resumes exceed 512 tokens, the appended content is never even read. Therefore, testing robustness against appended stuffing alone overestimates the true robustness of truncating models about fourfold.
+
+\emph{(iii) Fine-tuning greatly enhances robustness.} Although FT-standard has never seen a stuffed resume, it is fooled in only 17\% of jobs (prepend), compared to 77\% for the same model before fine-tuning. Learning to separate fit levels within a job appears to teach the model that vocabulary overlap is not sufficient evidence of fit.
+
+\emph{(iv) Robust training nearly eliminates rank-1 manipulation, but not top-3 manipulation.} Prepend success is reduced to 5.4\% (FT-robust), and further to 0.1\% when the training stuffing falls within the token window (FT-robust-inside). This demonstrates that the location of the stuffing during training affects robustness. For FT-robust, the appended training stuffing was itself truncated for long resumes, so the model likely encountered fewer effective adversarial examples. Even the most robust model still lets a stuffed candidate into the top three for 12\% of jobs, compared to 45\% for FT-standard. Robust training thus diminishes, but does not eliminate, the benefit of stuffing.
+
+All comparisons in \cref{tab:sig} are significant after Holm correction. The robustness ordering is also maintained on the held-out set, whose jobs and resumes were sourced separately. FT-robust and FT-robust-inside are fooled in 8.6\% and 0\% of jobs, against 25\% for FT-standard and 100\% for TF-IDF, and the differences remain significant (FT-robust vs.\ FT-standard: $-16.7$ pts, $p_{\text{Holm}}{<}0.001$; FT-robust-inside vs.\ FT-standard: $-25.3$ pts, $p_{\text{Holm}}{<}0.001$).
+
+\subsection{Do the defences generalise to unseen attacks?}
+\label{sec:res_unseen}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/unseen_heatmap.pdf}
+\caption{Attack success (rank-1 rate, \%) for the training recipe and four attacks that no model saw in training (main set, 898 jobs; all payloads prepended). Darker cells mean the stuffed worst candidate is ranked first more often. Fine-tuned rows are means over three seeds and five folds. once10: top-10 terms once; top20: top-20 terms once; skills: every lexicon skill in the posting, twice; sentence: top-10 terms in a fluent summary sentence.}
+\label{fig:unseen}
+\end{figure}
+
+\Cref{fig:unseen} repeats the attack with four payloads that no model saw in training. Three findings follow.
+
+\emph{(i) Fine-tuning generalises; robust training mostly does not.} Every fine-tuned encoder (without coverage) is fooled in at most 13\% of jobs under every unseen attack, against 26--79\% for zero-shot e5 and up to 97\% for TF-IDF. FT-standard beats zero-shot e5 by 56--63 points on the once10, top20 and sentence attacks and by 17 points on skill stuffing (all $p<0.001$). The near-immunity of FT-robust-inside, however, is specific to the training recipe: its rank-1 rate rises from 0.1\% to 3--13\%, and on the fluent-sentence attack it is fooled \emph{more} often than FT-standard (12.6\% vs.\ 9.0\%, $+3.6$ pts, $p<0.001$). Robust training still helps against top20, the attack closest to its training recipe ($-5.9$ and $-12.3$ pts for FT-robust and FT-robust-inside vs.\ FT-standard), but changes attack success by at most 2 points under once10 and skill stuffing. The general robustness therefore comes mainly from fine-tuning itself, not from adversarial training.
+
+\emph{(ii) Coverage fusion is the weak point under skill stuffing.} Listing every skill named in the posting gives coverage a perfect score by construction (100\% success). Fusing coverage into a fine-tuned model then imports this weakness: under skill stuffing, FT-standard + coverage is fooled in 19\% of jobs against 9\% for FT-standard alone ($+10.7$ pts, $p<0.001$), and FT-robust-inside + coverage in 38\%. Against the other attacks, coverage fusion usually reduces attack success slightly. The interpretable component that improves accuracy is thus also the easiest one to game with a plain skill list.
+
+\emph{(iii) The ordering is stable on held-out data.} On the held-out set, fine-tuned models are fooled in 4--25\% of jobs under the term-based and sentence attacks, against 55--98\% for TF-IDF, BM25 and zero-shot e5. Coverage fusion again fails under skill stuffing (36--52\%).
+
+\subsection{RQ3: The accuracy--robustness frontier}
+\label{sec:res_frontier}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/frontier.pdf}
+\caption{Clean accuracy (nDCG@5) against attack success (prepended stuffing, rank-1 rate) on the main set. Upper left is better. Fine-tuned points are means over three seeds and five folds.}
+\label{fig:frontier}
+\end{figure}
+
+\Cref{fig:frontier} plots all models on both axes. Lexical models are in the upper right: accurate but easily gamed. Zero-shot dense models are in the lower right and perform worse on both axes. Fine-tuned models and their fusions form a frontier in the upper left, where the trade-off is explicit:
+\begin{itemize}
+  \item \textbf{Equal accuracy but four times greater robustness.} FT-standard + coverage matches TF-IDF + coverage on accuracy (0.911 vs.\ 0.912, $p{=}0.79$) and is fooled in 12\% rather than 52\% of jobs ($-40$ pts, $p{<}0.001$ unadjusted).
+  \item \textbf{Small accuracy cost, ten times more robust.} FT-robust + coverage gives up 0.007 nDCG@5 relative to TF-IDF + coverage ($p_{\text{Holm}}{=}0.024$) and is fooled in 5\% of jobs.
+  \item \textbf{Near-immunity to the training recipe at a visible cost.} FT-robust-inside reduces rank-1 success to 0.1\% but loses 0.027 nDCG@5 relative to FT-standard. Fusion with coverage recovers most of this loss (0.892) and raises success only to 1.2\%.
+\end{itemize}
+Robust training thus has a real but small accuracy cost on clean data, and fusion with an interpretable skill signal recovers much of it. On the held-out set the cost of robust training is not significant (FT-robust vs.\ FT-standard: $-0.004$, $p_{\text{Holm}}{=}0.91$), and all fine-tuned models score above the lexical scorers by about 0.03 nDCG@5. That trend is not significant after correction ($p_{\text{Holm}}{=}0.30$ for FT-standard vs.\ TF-IDF), so we report it as consistent, not established.

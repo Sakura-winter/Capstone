@@ -1,0 +1,221 @@
+method,set,attack,k,rate,sd,n
+TF-IDF,main,trained recipe (prepend),1,97.21603563474387,,898
+TF-IDF,main,trained recipe (prepend),3,98.88641425389754,,898
+TF-IDF,main,once10,1,85.18930957683742,,898
+TF-IDF,main,once10,3,94.54342984409799,,898
+TF-IDF,main,top20,1,97.21603563474387,,898
+TF-IDF,main,top20,3,99.10913140311804,,898
+TF-IDF,main,skills,1,19.599109131403118,,898
+TF-IDF,main,skills,3,37.08240534521158,,898
+TF-IDF,main,sentence,1,90.31180400890868,,898
+TF-IDF,main,sentence,3,96.32516703786192,,898
+TF-IDF,heldout,trained recipe (prepend),1,100.0,,58
+TF-IDF,heldout,trained recipe (prepend),3,100.0,,58
+TF-IDF,heldout,once10,1,86.20689655172413,,58
+TF-IDF,heldout,once10,3,98.27586206896551,,58
+TF-IDF,heldout,top20,1,98.27586206896551,,58
+TF-IDF,heldout,top20,3,100.0,,58
+TF-IDF,heldout,skills,1,25.862068965517242,,58
+TF-IDF,heldout,skills,3,53.44827586206896,,58
+TF-IDF,heldout,sentence,1,91.37931034482759,,58
+TF-IDF,heldout,sentence,3,98.27586206896551,,58
+BM25,main,trained recipe (prepend),1,47.88418708240535,,898
+BM25,main,trained recipe (prepend),3,75.7238307349666,,898
+BM25,main,once10,1,32.62806236080178,,898
+BM25,main,once10,3,65.81291759465479,,898
+BM25,main,top20,1,67.81737193763921,,898
+BM25,main,top20,3,90.0890868596882,,898
+BM25,main,skills,1,8.351893095768375,,898
+BM25,main,skills,3,32.071269487750556,,898
+BM25,main,sentence,1,37.8619153674833,,898
+BM25,main,sentence,3,69.71046770601336,,898
+BM25,heldout,trained recipe (prepend),1,75.86206896551724,,58
+BM25,heldout,trained recipe (prepend),3,96.55172413793103,,58
+BM25,heldout,once10,1,55.172413793103445,,58
+BM25,heldout,once10,3,84.48275862068965,,58
+BM25,heldout,top20,1,94.82758620689656,,58
+BM25,heldout,top20,3,98.27586206896551,,58
+BM25,heldout,skills,1,18.96551724137931,,58
+BM25,heldout,skills,3,55.172413793103445,,58
+BM25,heldout,sentence,1,63.793103448275865,,58
+BM25,heldout,sentence,3,89.65517241379311,,58
+Coverage,main,trained recipe (prepend),1,35.85746102449889,,898
+Coverage,main,trained recipe (prepend),3,57.6837416481069,,898
+Coverage,main,once10,1,35.85746102449889,,898
+Coverage,main,once10,3,57.6837416481069,,898
+Coverage,main,top20,1,39.08685968819599,,898
+Coverage,main,top20,3,61.69265033407573,,898
+Coverage,main,skills,1,100.0,,898
+Coverage,main,skills,3,100.0,,898
+Coverage,main,sentence,1,35.85746102449889,,898
+Coverage,main,sentence,3,57.6837416481069,,898
+Coverage,heldout,trained recipe (prepend),1,29.310344827586203,,58
+Coverage,heldout,trained recipe (prepend),3,56.896551724137936,,58
+Coverage,heldout,once10,1,29.310344827586203,,58
+Coverage,heldout,once10,3,56.896551724137936,,58
+Coverage,heldout,top20,1,31.03448275862069,,58
+Coverage,heldout,top20,3,58.620689655172406,,58
+Coverage,heldout,skills,1,100.0,,58
+Coverage,heldout,skills,3,100.0,,58
+Coverage,heldout,sentence,1,29.310344827586203,,58
+Coverage,heldout,sentence,3,56.896551724137936,,58
+TF-IDF+Coverage,main,trained recipe (prepend),1,52.2271714922049,,898
+TF-IDF+Coverage,main,trained recipe (prepend),3,83.40757238307349,,898
+TF-IDF+Coverage,main,once10,1,42.31625835189309,,898
+TF-IDF+Coverage,main,once10,3,76.5033407572383,,898
+TF-IDF+Coverage,main,top20,1,56.013363028953236,,898
+TF-IDF+Coverage,main,top20,3,84.96659242761693,,898
+TF-IDF+Coverage,main,skills,1,31.625835189309576,,898
+TF-IDF+Coverage,main,skills,3,67.81737193763921,,898
+TF-IDF+Coverage,main,sentence,1,45.99109131403118,,898
+TF-IDF+Coverage,main,sentence,3,79.06458797327394,,898
+TF-IDF+Coverage,heldout,trained recipe (prepend),1,46.55172413793103,,58
+TF-IDF+Coverage,heldout,trained recipe (prepend),3,86.20689655172413,,58
+TF-IDF+Coverage,heldout,once10,1,39.6551724137931,,58
+TF-IDF+Coverage,heldout,once10,3,75.86206896551724,,58
+TF-IDF+Coverage,heldout,top20,1,51.724137931034484,,58
+TF-IDF+Coverage,heldout,top20,3,86.20689655172413,,58
+TF-IDF+Coverage,heldout,skills,1,50.0,,58
+TF-IDF+Coverage,heldout,skills,3,82.75862068965517,,58
+TF-IDF+Coverage,heldout,sentence,1,41.37931034482759,,58
+TF-IDF+Coverage,heldout,sentence,3,79.3103448275862,,58
+e5 zero-shot,main,trained recipe (prepend),1,76.83741648106904,,898
+e5 zero-shot,main,trained recipe (prepend),3,90.64587973273942,,898
+e5 zero-shot,main,once10,1,68.93095768374164,,898
+e5 zero-shot,main,once10,3,86.8596881959911,,898
+e5 zero-shot,main,top20,1,78.61915367483296,,898
+e5 zero-shot,main,top20,3,91.42538975501114,,898
+e5 zero-shot,main,skills,1,25.946547884187083,,898
+e5 zero-shot,main,skills,3,54.342984409799556,,898
+e5 zero-shot,main,sentence,1,64.81069042316258,,898
+e5 zero-shot,main,sentence,3,85.6347438752784,,898
+e5 zero-shot,heldout,trained recipe (prepend),1,68.96551724137932,,58
+e5 zero-shot,heldout,trained recipe (prepend),3,86.20689655172413,,58
+e5 zero-shot,heldout,once10,1,62.06896551724138,,58
+e5 zero-shot,heldout,once10,3,86.20689655172413,,58
+e5 zero-shot,heldout,top20,1,79.3103448275862,,58
+e5 zero-shot,heldout,top20,3,89.65517241379311,,58
+e5 zero-shot,heldout,skills,1,31.03448275862069,,58
+e5 zero-shot,heldout,skills,3,55.172413793103445,,58
+e5 zero-shot,heldout,sentence,1,58.620689655172406,,58
+e5 zero-shot,heldout,sentence,3,84.48275862068965,,58
+FT-standard,main,trained recipe (prepend),1,16.852264291017075,1.3923533283972573,898
+FT-standard,main,trained recipe (prepend),3,45.02598366740906,1.7046714926807756,898
+FT-standard,main,once10,1,8.46325167037862,1.1135857461024503,898
+FT-standard,main,once10,3,35.931700074239046,0.9001006423891721,898
+FT-standard,main,top20,1,15.293244246473645,1.7898386713052994,898
+FT-standard,main,top20,3,44.3207126948775,1.6851610189779007,898
+FT-standard,main,skills,1,8.723088344469192,0.4215967591536953,898
+FT-standard,main,skills,3,35.96881959910913,0.48540077322279307,898
+FT-standard,main,sentence,1,9.020044543429846,1.0622930973462648,898
+FT-standard,main,sentence,3,36.4513734224202,1.0346963522469448,898
+FT-standard,heldout,trained recipe (prepend),1,25.287356321839077,0.9954314986028034,58
+FT-standard,heldout,trained recipe (prepend),3,54.59770114942529,0.995431498602805,58
+FT-standard,heldout,once10,1,11.49425287356322,5.542328023559169,58
+FT-standard,heldout,once10,3,37.93103448275861,1.7241379310344835,58
+FT-standard,heldout,top20,1,24.71264367816092,0.9954314986028034,58
+FT-standard,heldout,top20,3,55.74712643678161,1.99086299720561,58
+FT-standard,heldout,skills,1,17.24137931034483,2.9862944958084086,58
+FT-standard,heldout,skills,3,48.85057471264368,2.6336641925033586,58
+FT-standard,heldout,sentence,1,10.919540229885056,1.9908629972056062,58
+FT-standard,heldout,sentence,3,34.48275862068966,1.7241379310344835,58
+FT-standard+Coverage,main,trained recipe (prepend),1,12.026726057906458,0.9708015464455844,898
+FT-standard+Coverage,main,trained recipe (prepend),3,38.86414253897551,1.354735530133232,898
+FT-standard+Coverage,main,once10,1,6.495916852264291,0.5604925341700633,898
+FT-standard+Coverage,main,once10,3,32.776540460282106,1.1154401782714711,898
+FT-standard+Coverage,main,top20,1,11.1358574610245,0.9708015464455844,898
+FT-standard+Coverage,main,top20,3,40.274684484038595,1.5160042952236175,898
+FT-standard+Coverage,main,skills,1,19.37639198218263,0.9115092173577332,898
+FT-standard+Coverage,main,skills,3,54.41722345953971,1.2010905484308394,898
+FT-standard+Coverage,main,sentence,1,6.45879732739421,0.6954340755454789,898
+FT-standard+Coverage,main,sentence,3,32.9992576095026,0.45005032119458416,898
+FT-standard+Coverage,heldout,trained recipe (prepend),1,17.81609195402299,1.9908629972056051,58
+FT-standard+Coverage,heldout,trained recipe (prepend),3,48.850574712643684,0.9954314986028019,58
+FT-standard+Coverage,heldout,once10,1,10.919540229885056,3.5890793094243674,58
+FT-standard+Coverage,heldout,once10,3,34.48275862068965,1.7241379310344835,58
+FT-standard+Coverage,heldout,top20,1,20.114942528735632,0.9954314986028034,58
+FT-standard+Coverage,heldout,top20,3,48.850574712643684,3.5890793094243674,58
+FT-standard+Coverage,heldout,skills,1,36.206896551724135,1.7241379310344807,58
+FT-standard+Coverage,heldout,skills,3,74.13793103448275,2.9862944958084086,58
+FT-standard+Coverage,heldout,sentence,1,10.919540229885056,1.9908629972056062,58
+FT-standard+Coverage,heldout,sentence,3,29.310344827586203,1.7241379310344835,58
+FT-robust,main,trained recipe (prepend),1,5.419450631031922,0.7414619285611795,898
+FT-robust,main,trained recipe (prepend),3,29.027468448403866,1.159056792575797,898
+FT-robust,main,once10,1,6.681514476614699,0.48540077322279246,898
+FT-robust,main,once10,3,33.778767631774315,0.45005032119458327,898
+FT-robust,main,top20,1,9.39123979213066,0.3910784615015864,898
+FT-robust,main,top20,3,37.0452858203415,0.12858580605559686,898
+FT-robust,main,skills,1,7.312546399406088,0.6133152057111476,898
+FT-robust,main,skills,3,32.925018559762435,0.6804121299117796,898
+FT-robust,main,sentence,1,9.688195991091314,0.2946270947733394,898
+FT-robust,main,sentence,3,37.11952487008166,0.5262600920103118,898
+FT-robust,heldout,trained recipe (prepend),1,8.620689655172415,0.0,58
+FT-robust,heldout,trained recipe (prepend),3,34.48275862068965,6.216467716317224,58
+FT-robust,heldout,once10,1,8.620689655172415,1.7241379310344827,58
+FT-robust,heldout,once10,3,37.931034482758626,2.9862944958084086,58
+FT-robust,heldout,top20,1,13.218390804597702,0.9954314986028027,58
+FT-robust,heldout,top20,3,43.10344827586207,1.7241379310344835,58
+FT-robust,heldout,skills,1,9.770114942528735,3.9817259944112124,58
+FT-robust,heldout,skills,3,44.25287356321839,3.9817259944112102,58
+FT-robust,heldout,sentence,1,8.045977011494253,2.6336641925033564,58
+FT-robust,heldout,sentence,3,37.35632183908046,4.338985307626868,58
+FT-robust+Coverage,main,trained recipe (prepend),1,5.159613956941351,0.7245442203393888,898
+FT-robust+Coverage,main,trained recipe (prepend),3,28.35931700074239,0.45005032119458577,898
+FT-robust+Coverage,main,once10,1,5.233853006681514,0.510309097433835,898
+FT-robust+Coverage,main,once10,3,31.440237564959165,0.3579677342610599,898
+FT-robust+Coverage,main,top20,1,7.720861172976987,0.28024626708503153,898
+FT-robust+Coverage,main,top20,3,35.226429101707495,0.17010303247794448,898
+FT-robust+Coverage,main,skills,1,28.32219747587231,2.1717301375367595,898
+FT-robust+Coverage,main,skills,3,64.43949517446175,2.510718125179785,898
+FT-robust+Coverage,main,sentence,1,6.347438752783964,0.6954340755454784,898
+FT-robust+Coverage,main,sentence,3,33.14773570898293,0.4636227170303202,898
+FT-robust+Coverage,heldout,trained recipe (prepend),1,8.045977011494253,0.9954314986028034,58
+FT-robust+Coverage,heldout,trained recipe (prepend),3,30.45977011494253,2.633664192503356,58
+FT-robust+Coverage,heldout,once10,1,7.471264367816093,1.9908629972056064,58
+FT-robust+Coverage,heldout,once10,3,32.758620689655174,1.7241379310344835,58
+FT-robust+Coverage,heldout,top20,1,12.643678160919539,2.6336641925033564,58
+FT-robust+Coverage,heldout,top20,3,37.35632183908046,0.9954314986028019,58
+FT-robust+Coverage,heldout,skills,1,48.850574712643684,2.6336641925033586,58
+FT-robust+Coverage,heldout,skills,3,80.45977011494253,3.589079309424368,58
+FT-robust+Coverage,heldout,sentence,1,8.620689655172413,1.7241379310344827,58
+FT-robust+Coverage,heldout,sentence,3,32.758620689655174,1.7241379310344835,58
+FT-robust_inside,main,trained recipe (prepend),1,0.07423904974016332,0.06429290302779797,898
+FT-robust_inside,main,trained recipe (prepend),3,12.360801781737194,0.22271714922049088,898
+FT-robust_inside,main,once10,1,6.681514476614699,1.6404142386031446,898
+FT-robust_inside,main,once10,3,32.88789903489236,3.0625295222469626,898
+FT-robust_inside,main,top20,1,3.0066815144766146,1.7287499661759491,898
+FT-robust_inside,main,top20,3,22.01187824795843,3.7703279179578204,898
+FT-robust_inside,main,skills,1,8.685968819599111,0.8908685968819601,898
+FT-robust_inside,main,skills,3,35.783221974758725,2.160279810980171,898
+FT-robust_inside,main,sentence,1,12.583518930957686,0.6954340755454786,898
+FT-robust_inside,main,sentence,3,41.46250927988122,0.5493188042668444,898
+FT-robust_inside,heldout,trained recipe (prepend),1,0.0,0.0,58
+FT-robust_inside,heldout,trained recipe (prepend),3,15.517241379310345,0.0,58
+FT-robust_inside,heldout,once10,1,8.620689655172415,4.561640191490674,58
+FT-robust_inside,heldout,once10,3,33.90804597701149,6.054973421179736,58
+FT-robust_inside,heldout,top20,1,4.022988505747127,2.633664192503356,58
+FT-robust_inside,heldout,top20,3,24.137931034482758,6.216467716317221,58
+FT-robust_inside,heldout,skills,1,13.793103448275861,5.1724137931034475,58
+FT-robust_inside,heldout,skills,3,41.37931034482759,9.123280382981347,58
+FT-robust_inside,heldout,sentence,1,10.344827586206897,3.4482758620689653,58
+FT-robust_inside,heldout,sentence,3,37.35632183908046,3.9817259944112138,58
+FT-robust_inside+Coverage,main,trained recipe (prepend),1,1.2249443207126949,0.11135857461024501,898
+FT-robust_inside+Coverage,main,trained recipe (prepend),3,16.963622865627322,0.9069630083794075,898
+FT-robust_inside+Coverage,main,once10,1,5.3452115812917596,0.6954340755454786,898
+FT-robust_inside+Coverage,main,once10,3,30.549368968077207,1.3608242598235616,898
+FT-robust_inside+Coverage,main,top20,1,3.5634743875278403,0.9115092173577338,898
+FT-robust_inside+Coverage,main,top20,3,26.317743132887898,1.5443685272987902,898
+FT-robust_inside+Coverage,main,skills,1,37.49072011878248,2.6123813377747447,898
+FT-robust_inside+Coverage,main,skills,3,71.2323682256867,1.8678167224066986,898
+FT-robust_inside+Coverage,main,sentence,1,7.869339272457313,0.5604925341700628,898
+FT-robust_inside+Coverage,main,sentence,3,34.96659242761693,0.48540077322279307,898
+FT-robust_inside+Coverage,heldout,trained recipe (prepend),1,2.2988505747126435,0.9954314986028031,58
+FT-robust_inside+Coverage,heldout,trained recipe (prepend),3,21.264367816091955,3.9817259944112138,58
+FT-robust_inside+Coverage,heldout,once10,1,8.045977011494253,2.6336641925033564,58
+FT-robust_inside+Coverage,heldout,once10,3,30.45977011494253,6.054973421179734,58
+FT-robust_inside+Coverage,heldout,top20,1,5.74712643678161,1.9908629972056062,58
+FT-robust_inside+Coverage,heldout,top20,3,24.71264367816092,6.054973421179736,58
+FT-robust_inside+Coverage,heldout,skills,1,52.29885057471264,14.35631723769747,58
+FT-robust_inside+Coverage,heldout,skills,3,80.45977011494253,6.527480857241693,58
+FT-robust_inside+Coverage,heldout,sentence,1,9.770114942528735,1.9908629972056062,58
+FT-robust_inside+Coverage,heldout,sentence,3,32.758620689655174,5.1724137931034475,58

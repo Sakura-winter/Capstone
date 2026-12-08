@@ -1,0 +1,84 @@
+\subsection{Additional baselines and fusion strategies}
+\label{sec:extra}
+To check that the conclusions do not depend on the particular baselines chosen, we evaluate seven further scoring functions on the same 1{,}552 jobs (\cref{tab:extra}).
+\textbf{Random} is the expected score of a uniformly random ordering, estimated from 200 permutations.
+\textbf{BM25} \citep{robertson2009bm25} ($k_1{=}1.2$, $b{=}0.75$) indexes all resumes, with IDF computed over the resume collection, and uses the job description's terms as the query.
+\textbf{Skill coverage only} ranks by $c(R,J)$ alone.
+\textbf{Normalised hybrids} apply per-job min--max scaling to each signal before an equal-weight combination.
+\textbf{RRF} is reciprocal rank fusion with $k{=}60$ \citep{cormack2009rrf}.
+\textbf{Dataset selection cosine} is the embedding similarity the dataset authors used to assemble candidate pools, included as a diagnostic.
+
+\begin{table}[t]
+\centering
+\caption{Extended comparison on the 1{,}552 eligible jobs. $\Delta$ vs.\ TF-IDF is the mean paired nDCG@5 difference with 95\% bootstrap CI; $p_{\text{Holm}}$ is the Holm-corrected Wilcoxon test against TF-IDF over the ten comparisons shown. Methods above the line are new in this section.}
+\label{tab:extra}
+\small
+\begin{tabular}{lcccrc}
+\toprule
+Method & nDCG@5 & MRR & P@5 & $\Delta$ vs.\ TF-IDF [95\% CI] & $p_{\text{Holm}}$ \\
+\midrule
+\textbf{TF-IDF + coverage (normalised, $\alpha{=}0.5$)} & \textbf{0.911} & 0.966 & 0.771 & $+0.015$ [0.010, 0.021] & $<10^{-4}$ \\
+RRF (TF-IDF, Gemma, coverage) & 0.903 & 0.965 & 0.769 & $+0.007$ [0.002, 0.012] & 0.21 \\
+BM25 & 0.894 & 0.944 & 0.760 & $-0.001$ [$-0.007$, 0.005] & 0.37 \\
+Dataset selection cosine & 0.888 & 0.948 & 0.763 & $-0.008$ [$-0.016$, 0.000] & 0.21 \\
+RRF (TF-IDF, Gemma) & 0.883 & 0.959 & 0.763 & $-0.013$ [$-0.018$, $-0.008$] & $<10^{-4}$ \\
+Gemma + coverage (normalised) & 0.876 & 0.943 & 0.760 & $-0.020$ [$-0.028$, $-0.012$] & $<10^{-4}$ \\
+Skill coverage only & 0.841 & \textbf{0.978} & \textbf{0.779} & $-0.055$ [$-0.064$, $-0.046$] & $<10^{-4}$ \\
+Random & 0.744 & 0.828 & 0.710 & -- & -- \\
+\midrule
+TF-IDF & 0.896 & 0.953 & 0.766 & -- & -- \\
+Hybrid (Gemma + coverage, raw) & 0.879 & 0.939 & 0.760 & $-0.017$ [$-0.025$, $-0.008$] & $<10^{-3}$ \\
+EmbeddingGemma~2 & 0.839 & 0.918 & 0.746 & $-0.057$ [$-0.066$, $-0.048$] & $<10^{-4}$ \\
+MiniLM & 0.813 & 0.895 & 0.737 & $-0.083$ [$-0.093$, $-0.073$] & $<10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four findings stand out.
+
+\emph{(i) The random floor is high.} A random ordering already obtains nDCG@5 = 0.744, because candidate lists are short and two thirds of all pairs are at least medium fit. Measured against this floor, TF-IDF captures 0.152 of headroom and EmbeddingGemma~2 only 0.094. The dense model's shortfall is therefore larger than the raw scores suggest: it recovers 62\% of what TF-IDF recovers.
+
+\emph{(ii) BM25 and TF-IDF are equivalent here} ($\Delta={-}0.001$, $p_{\text{Holm}}{=}0.37$). The lexical advantage is not an artefact of a particular weighting scheme.
+
+\emph{(iii) Skill coverage is a strong \emph{relevance} detector but a weak \emph{grader}.} Used alone, it has the best MRR (0.978) and P@5 (0.779) of any method: it reliably puts a medium- or high-fit candidate first. Its nDCG@5 (0.841), however, is close to EmbeddingGemma~2's, because the fraction of matched skills says little about whether a candidate is medium or high fit.
+
+\emph{(iv) The best combination is lexical plus skills, not semantic plus skills.} Combining normalised TF-IDF with normalised skill coverage gives the best result in the study (0.911). This is a significant gain over TF-IDF alone ($+0.015$; 342 wins, 183 losses), achieved with two transparent signals and no neural model. Three-way RRF that also includes EmbeddingGemma~2 is not significantly better than TF-IDF. Swapping TF-IDF for EmbeddingGemma~2 inside the normalised hybrid lowers nDCG@5 to 0.876. In this setting the dense signal adds nothing that the lexical and skill signals do not already provide.
+
+\paragraph{Sensitivity to the mixing weight.}
+\Cref{fig:alpha} sweeps $\alpha$ from 0 to 1 for three combinations. The raw Gemma + coverage hybrid of \cref{eq:hybrid} is flat at 0.879--0.880 for every $\alpha$ between 0.1 and 0.9. Because the Gemma scores vary over a band of about 0.1 while coverage spans $[0,1]$, coverage determines the ordering whenever it varies, and Gemma acts only as a tie-breaker. The nominal weight therefore has almost no effect. After per-job normalisation the weight matters: the Gemma hybrid peaks at small $\alpha$ (0.879 at $\alpha{=}0.1$) and declines steadily as Gemma's share grows. The TF-IDF hybrid is robust, staying above TF-IDF alone (0.896) for every $\alpha\in[0.1,0.9]$ and peaking at 0.911 for $\alpha\in[0.5,0.6]$. The equal-weight setting is thus a reasonable default that requires no tuning on labelled data.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/alpha_sweep.pdf}
+\caption{Mean nDCG@5 as a function of the mixing weight $\alpha$ on the first signal ($\alpha{=}0$: skill coverage only; $\alpha{=}1$: first signal only). The dashed line marks TF-IDF alone.}
+\label{fig:alpha}
+\end{figure}
+
+\subsection{Out-of-distribution check on held-out data}
+\label{sec:heldout}
+The dataset includes a separately collected held-out configuration, \texttt{heldout\_scraped\_2026-10}. Its resumes were posted to Reddit and read by OCR, and its postings were scraped in 2026 from Israeli tech job boards. It spans eight domains, including Quality Assurance and Data Science, which are absent from the main set, and contains no off-domain pairs. Its labels come from the same judge but are unbalanced (300 low, 293 medium, 154 high). It thus differs from the main corpus in resume source, posting source, era and label distribution. We apply every method unchanged: no parameter was tuned on the main set, apart from the fixed $\alpha{=}0.5$ and the skill lexicon. After the same eligibility rule, 89 of 231 jobs remain, with a median of four candidates. The EmbeddingGemma~2 embeddings for this set were computed on CPU with the same model and settings.
+
+\begin{table}[t]
+\centering
+\caption{Held-out set (89 eligible jobs, 747 pairs). $\Delta$ is the paired nDCG@5 difference to TF-IDF with 95\% bootstrap CI and Holm-corrected Wilcoxon $p$ over the six comparisons.}
+\label{tab:heldout}
+\small
+\begin{tabular}{lcccrc}
+\toprule
+Method & nDCG@5 & MRR & P@5 & $\Delta$ vs.\ TF-IDF [95\% CI] & $p_{\text{Holm}}$ \\
+\midrule
+TF-IDF + coverage (normalised) & \textbf{0.898} & 0.934 & 0.709 & $+0.003$ [$-0.014$, 0.020] & 1.00 \\
+TF-IDF & 0.896 & 0.931 & 0.702 & -- & -- \\
+BM25 & 0.895 & 0.934 & 0.697 & $-0.000$ [$-0.022$, 0.022] & 1.00 \\
+Hybrid (Gemma + coverage, raw) & 0.883 & 0.919 & 0.697 & $-0.012$ [$-0.049$, 0.023] & 1.00 \\
+EmbeddingGemma~2 & 0.869 & 0.905 & 0.691 & $-0.027$ [$-0.064$, 0.011] & 0.71 \\
+Skill coverage only & 0.847 & \textbf{0.967} & \textbf{0.718} & $-0.049$ [$-0.083$, $-0.014$] & 0.017 \\
+MiniLM & 0.825 & 0.860 & 0.684 & $-0.071$ [$-0.116$, $-0.029$] & 0.005 \\
+Random & 0.736 & 0.790 & 0.644 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:heldout} shows that the ordering of methods carries over almost exactly. The lexical scorers again lead (0.895--0.898) and are indistinguishable from one another. The Gemma hybrid follows (0.883), then EmbeddingGemma~2 (0.869), skill coverage alone and MiniLM. Skill coverage again has the best MRR and P@5 but a low nDCG. EmbeddingGemma~2 shows the same compression: mean cosines of 0.741, 0.763 and 0.764 for low, medium and high fit, with standard deviations near 0.03.
+
+Two results do not replicate with significance. EmbeddingGemma~2's deficit to TF-IDF is smaller ($-0.027$) and its confidence interval includes zero. The gain of TF-IDF + coverage over TF-IDF shrinks to $+0.003$. With 89 jobs the test has far less power than on the main set (1{,}552 jobs), so these are absences of evidence rather than evidence of equivalence. The direction of every main-set finding is preserved, but the held-out set cannot confirm the smaller effects on its own.

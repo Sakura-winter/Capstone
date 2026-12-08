@@ -1,0 +1,24 @@
+RESUME-JOB MATCHING EXPERIMENT
+
+                Method   nDCG@5      MRR  Precision@5  Evaluated Jobs
+                TF-IDF 0.895699 0.952768     0.765904            1552
+                MiniLM 0.812639 0.894639     0.737425            1552
+      EmbeddingGemma-2 0.838593 0.918427     0.746188            1552
+Gemma + Skill Coverage 0.879076 0.938504     0.759719            1552
+
+{
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "dataset_rows": 16440,
+    "unique_jobs": 3939,
+    "unique_resumes": 16440,
+    "eligible_jobs": 1552,
+    "top_k": 5,
+    "minilm_batch_size": 4,
+    "gemma_batch_size": 1,
+    "relevance_source": "LLM-generated benchmark labels",
+    "hybrid_weights": {
+        "semantic": 0.5,
+        "skill_coverage": 0.5
+    }
+}

@@ -1,0 +1,64 @@
+\section{Background}
+\label{sec:background}
+
+\subsection{Automated screening pipelines}
+We use a simple pipeline model to organise the literature (\cref{fig:pipeline}). An applicant submits a document, usually a PDF or word-processor file. A \emph{parser} extracts its text, and in doing so may also extract content a human would never see, such as white or zero-size text, hidden elements, comments and metadata \citep{barach2026resumeshield}. A \emph{scorer} then compares the extracted text with the job description. We distinguish three scorer families. \emph{Keyword scorers} match terms, as in a classic ATS search. \emph{Embedding and learned matchers} compare dense vector representations or apply recommendation models trained on platform data. \emph{LLM scorers} prompt a generative model with instructions, the job description and the r\'esum\'e, and read back a rating, ranking or explanation. A \emph{human} recruiter usually reviews the shortlist. Later stages, such as AI-assessed video interviews, extend the pipeline beyond the r\'esum\'e. Each stage presents a different attack surface, and manipulations that work against one family of scorer may fail against another.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  stage/.style={draw,rounded corners=3pt,minimum height=11mm,minimum width=24mm,align=center,font=\small,fill=blue!6},
+  att/.style={draw=red!60!black,rounded corners=2pt,align=center,font=\scriptsize,fill=red!6,text width=27mm,minimum height=9mm},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[stage] (app) {Applicant\\[-1pt]\scriptsize(r\'esum\'e, cover letter)};
+\node[stage,right=8mm of app] (parse) {Parser\\[-1pt]\scriptsize(text extraction)};
+\node[stage,right=8mm of parse,minimum width=30mm] (score) {Scorer\\[-1pt]\scriptsize keyword $\cdot$ embedding $\cdot$ LLM};
+\node[stage,right=8mm of score] (human) {Recruiter\\[-1pt]\scriptsize(shortlist review)};
+\node[stage,right=8mm of human] (ass) {Assessment\\[-1pt]\scriptsize(AI-scored interview)};
+\draw[arr] (app)--(parse); \draw[arr] (parse)--(score); \draw[arr] (score)--(human); \draw[arr] (human)--(ass);
+\node[att,above=7mm of app] (a1) {AI-assisted authoring;\\ fabrication \& identity fraud};
+\node[att,above=7mm of parse] (a2) {Concealment: white/tiny text, metadata, zero-width chars};
+\node[att,above=7mm of score] (a3) {Lexical gaming; instruction injection; data poisoning};
+\node[att,above=7mm of human] (a4) {Signal dilution: polished but less informative text};
+\node[att,above=7mm of ass] (a5) {Faking; deceptive impression management; AI assistance};
+\foreach \a/\s in {a1/app,a2/parse,a3/score,a4/human,a5/ass} \draw[-{Stealth[length=1.8mm]},red!60!black] (\a)--(\s);
+\node[font=\scriptsize\itshape,below=3mm of score,text width=80mm,align=center] {Formal models span all stages: applicants adapt to the screener, and the screener can anticipate it.};
+\end{tikzpicture}}
+\caption{Attack surface of an automated screening pipeline, with the manipulation categories of this review placed at the stage they target.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Conceptual lens}
+\label{sec:lens}
+Four bodies of theory explain why screening invites manipulation and what makes it harmful. We use them to organise the synthesis.
+
+\paragraph{Signalling and Goodhart's law.} In signalling theory, an application is informative because producing it is costly in a way that correlates with ability \citep{spence1973job,connelly2011signaling}. Generative AI lowers the cost of a well-written, well-targeted application for everyone, so the signal can lose its separating power without any individual applicant lying. More generally, once a measure becomes a target it tends to stop being a good measure \citep{manheim2018goodhart}. \citet{kleinberg2020classifiers} formalise the distinction that matters here: a decision rule can induce agents to invest in the underlying quality (improvement) or merely in the observed features (gaming).
+
+\paragraph{Applicant faking.} Personnel-selection research has long studied faking in interviews and tests. It distinguishes honest from deceptive impression management \citep{levashina2007measuring} and models faking as the product of capacity, willingness and opportunity, all of which change over a selection process \citep{roulin2016dynamic}. AI tools raise applicants' capacity and opportunity to fake, and AI scoring changes the audience they are trying to impress.
+
+\paragraph{Adversarial machine learning and strategic classification.} Security research treats inputs as potentially adversarial and classifies attacks by the attacker's goal, knowledge and capability \citep{biggio2018wild}. Prompt injection exploits LLM-integrated applications that process untrusted text: instructions embedded in that text can override the developer's instructions \citep{perez2022ignore}, including \emph{indirectly} when the text arrives as data rather than as a user message \citep{greshake2023not,liu2024formalizing}. OWASP lists prompt injection as the top risk for LLM applications \citep{owasp2025llm}. Keyword stuffing has a long history in web spam \citep{gyongyi2005web}, and content owners now manipulate LLM-based search and recommendation in their favour \citep{aggarwal2024geo,kumar2024manipulating}. \emph{Strategic classification} models individuals who alter their features to obtain a favourable decision, and asks how a rule should anticipate this \citep{hardt2016strategic}. It also shows that robustness to gaming can impose costs that fall unevenly across groups \citep{milli2019social,hu2019disparate}. \emph{Performative prediction} generalises the idea to predictions that change the distribution they are applied to \citep{perdomo2020performative}. A r\'esum\'e screened by an LLM is a direct instance: the content owner is the applicant, and the ``ranking'' is a shortlist.
+
+\paragraph{Gaming as contested practice.} Whether an adaptation counts as illegitimate ``gaming'' or as legitimate optimisation is not given by the technique. It is negotiated between the parties \citep{ziewitz2019rethinking}. Tailoring a r\'esum\'e to an ATS is encouraged by career services, while white-text instructions are not. A useful taxonomy must therefore record what makes an adaptation deceptive, not only how it is performed.
+
+\subsection{A dimensional taxonomy}
+\label{sec:taxonomy}
+Following this lens, we describe each manipulation on five dimensions (\cref{tab:taxonomy}): \emph{veracity} (does it misstate the applicant's qualifications?), \emph{audience transparency} (is the content visible to a human reader, or addressed only to the machine?), \emph{mechanism} (what property of the scorer it exploits), \emph{target} (the pipeline stage), and \emph{actor and scale} (an individual applicant, many applicants, or a third party). The five manipulation categories used in the synthesis are regions of this space. Formal models of strategic behaviour are not a separate kind of manipulation. We treat them as a cross-cutting lens and report them separately.
+
+\begin{table}[t]
+\centering
+\caption{Manipulation categories described on five dimensions. ``Varies'' marks dimensions on which studies within a category differ.}
+\label{tab:taxonomy}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.0cm}}
+\toprule
+Category & Veracity & Audience transparency & Mechanism exploited & Target & Actor and scale\\
+\midrule
+Lexical gaming and ATS adaptation & Varies: true terms re-phrased to fabricated keywords & Visible, or hidden (white text) & Term matching, embedding similarity & Scorer & Individual\\
+Instruction injection & Usually no new false claim & Machine-only (concealed) & Instruction--data confusion in LLMs & Parser, LLM scorer & Individual; prevalence-dependent payoff\\
+AI-assisted authoring and signal dilution & Mostly true; can add unintended falsehoods & Visible & Writing-quality cues, LLM self-preference & LLM scorer, human reader & Market-wide\\
+Fabrication, poisoning and identity fraud & False & Visible & Unverified claims; learned models trained on platform data & Applicant data, recommender & Individual or organised third party\\
+Assessment-channel manipulation & Varies: faking to outsourcing answers & Visible behaviour & Self-report, behavioural and test scoring & AI-scored interview or test & Individual\\
+\bottomrule
+\end{tabularx}
+\end{table}

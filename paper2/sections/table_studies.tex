@@ -1,0 +1,105 @@
+\begin{small}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.6cm}cc>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{5.2cm}}
+\caption{Included studies ($n=84$). Status: P = peer-reviewed, PP = preprint or working paper, G = grey literature (technical report, thesis, repository item, conference abstract). Q = evidence-profile score (0--5, \cref{sec:appraisal}). Findings are paraphrased from the studies.}\label{tab:studies}\\
+\toprule
+Study & Status & Q & Target & Design & Main finding\\
+\midrule
+\endfirsthead
+\toprule
+Study & Status & Q & Target & Design & Main finding\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{6}{l}{\textit{Instruction injection}}\\
+\citet{akdemir2025understanding} & P & 3 & LLM feature extractor & Vulnerability analysis + mitigations & Real-world injected resumes inflate extracted qualifications; compares models, prompting and output formats as mitigations.\\
+\citet{aminou2026detecting} & P & 3 & LLM hiring pipeline & Detector & Proposes an embedding-based detector for injected resumes.\\
+\citet{augey2026rapids} & P & 4 & LLM screening (production) & Detector + cascade & Fine-tuned small model + LLM verifier: $\geq$98\% recall at 21--24$\times$ lower latency than a frontier LLM.\\
+\citet{barach2026resumeshield} & PP & 3 & LLM screener & Defence + open benchmark (104 docs) & Channel separation alone removed all measured attack success; filters without it left 16.7\% of attacks effective.\\
+\citet{baxi2026} & P & 3 & LLM ranker & Controlled experiments & Self-promotional injected text lifts rankings when few candidates inject and quality is homogeneous; the gain collapses as injection becomes widespread.\\
+\citet{mu2026security} & P & 5 & LLM screener & Benchmark + defences & Attack success above 80\% for some attack types; training-time defences outperform inference-time mitigations.\\
+\citet{panchal2026secureresume} & PP & 3 & LLM screener & Defence + synthetic benchmark (400 PDFs) & Render-aware parsing detected all 280 concealed payloads it targets with no false positives on 40 clean resumes, but missed off-page and low-contrast text.\\
+\citet{ponce2026injection} & P & 3 & LLM-assisted screening & Experiment, three screening environments & Hidden instructions had limited influence on outcomes; detection became less consistent as governance structures were reduced.\\
+\citet{wirth2026trojan} & PP & 2 & LLM screener (standard vs reasoning) & Red-teaming case study & Reasoning model made simple attacks more persuasive but leaked injection logic into outputs under complex attacks.\\
+\citet{zhang2026measuring} & P & 5 & LLM screening (production) & Measurement study, two vendor datasets (~197k resumes) & About 1\% of resumes contain hidden injections; prevalence rose over 1--2 years; over 90\% use no explicit instruction.\\
+\multicolumn{6}{l}{\textit{Lexical gaming and ATS adaptation}}\\
+\citet{basir2026keyword} & G & 2 & Keyword ATS vs.\ LLM matcher & Synthetic benchmark (400 CVs) & Keyword search shortlisted 60.9\% of cheating CVs, the LLM system none (vendor-authored; conflict of interest stated).\\
+\citet{kumar2026earinet} & P & 4 & Semantic ATS & System + evaluation & Evidence-verified skill scoring designed to penalise keyword-stuffing attempts.\\
+\citet{samadi2021attacks} & P & 3 & Embedding (USE) and TF-IDF rankers & White- and black-box attacks & Inserting selected text items raised resume rankings on average; TF-IDF was more vulnerable than USE.\\
+\citet{zhan2026calibration} & P & 4 & AI-enhanced ATS & Two-year ethnography & Jobseekers perform `calibration labour', restructuring CVs to be machine-legible; the burden falls on marginalised jobseekers.\\
+\multicolumn{6}{l}{\textit{AI-assisted authoring and signal dilution}}\\
+\citet{cowgill2026cheapen} & P & 3 & Human evaluators & Model + experiments & Applicants' ChatGPT access lowered evaluators' (employers' and investors') screening accuracy by 4--9\%, but raised it for senders from non-English-speaking countries.\\
+\citet{cui2025signaling} & PP & 3 & Human employers (platform) & Natural experiment, AI cover-letter tool & Correlation between cover-letter alignment and callbacks fell by 51\% after the tool's introduction.\\
+\citet{du2026llm} & P & 4 & Talent recommendation models & Experiment on six recommenders + mitigation & LLM-refined resumes moved up rankings and lowered recommendation accuracy; an authenticity-aware pipeline reduced both effects.\\
+\citet{ebling2026when} & P & 4 & LLM screener & Multi-model audit (8 writer, 6 evaluator LLMs) & Evaluator acceptance depended on which LLM wrote the cover letter, independent of qualifications; about 2 of 25 qualified candidates were filtered out in the worst pairing.\\
+\citet{elsakran2026falsehoods} & P & 3 & Human / screening & Discourse analysis & Examines unintended falsehoods introduced by ChatGPT-written resumes.\\
+\citet{galdin2025making} & PP & 3 & Human employers (platform) & Structural model, Freelancer.com & LLMs erode the signal value of written proposals; counterfactual implies fewer high-ability hires.\\
+\citet{howard2026employer} & G & 2 & Human recruiters & Factorial experiment (vendor-linked) & Recruiters detected AI cover letters at chance; disclosure triggered a penalty (commercial conflict of interest).\\
+\citet{leininger2026fairness} & PP & 3 & Downstream classifiers & Two-stage audit & LLM-generated German resumes leak gender even after anonymisation.\\
+\citet{loizidou2026corpus} & P & 5 & Detector & Corpus (420 resumes) + baselines & Purpose-trained classifier separated authentic, AI-enhanced and AI-generated resumes (three-class XGBoost F1 0.953); off-the-shelf detectors reached 55.7\% and 25.0\%.\\
+\citet{patel2026comparative} & P & 3 & Automated pipeline + detector & Simulation & Fully synthetic resumes easy to detect (AUROC 0.96); AI-polished ones often undetected and rewarded.\\
+\citet{ronnqvist2026recruiter} & G & 2 & Human recruiters & Blind experiment (thesis) & AI-written cover letters rated higher; recruiters struggled to identify them.\\
+\citet{santhosh2026truthfulness} & P & 1 & ATS / candidate tools & Conceptual framework (perspective) & Proposes truthfulness-constrained candidate AI tools against a hypothesised fabrication--filtration spiral (patent-pending system).\\
+\citet{stoinea2026chatgpt} & P & 4 & Human recruiters (hospitality) & Recruiter perspectives & Recruiters question whether AI-polished applications still reveal the candidate's own voice.\\
+\citet{tian2025assessing} & P & 4 & Human evaluators & Survey experiment (118 raters) & AI-edited cover letters rated best of four authorship types; editing of AI-written letters by non-native writers lowered ratings.\\
+\citet{vaishampayan2025generated} & P & 5 & LLM rater & Observational study (418 resumes) & Two of three LLM raters (GPT-4, Claude, not Gemini) scored LLM-generated resumes higher.\\
+\citet{weiss2022effects} & P & 3 & Human evaluators & Two experiments & Disclosed AI assistance negatively affected perceptions of jobseekers.\\
+\citet{wiles2025algorithmic} & P & 4 & Human employers (platform) & Field experiment, nearly 0.5M jobseekers & Non-generative writing assistance raised hiring by 8\% and wages by 10\%, with no drop in employer satisfaction.\\
+\citet{wingate2025signals} & P & 5 & Human employers & Field tracking study (183 applicants) & Detail, clarity and structure of materials predicted interviews beyond content, features GenAI can easily produce.\\
+\citet{xu2025self} & P & 3 & LLM screener & Resume correspondence experiment & LLMs preferred resumes they generated over human-written ones in 68--92\% of comparisons; self-recognition interventions cut the bias by over 60\%.\\
+\multicolumn{6}{l}{\textit{Fabrication, poisoning and identity fraud}}\\
+\citet{abdelminaam2021hrchat} & P & 2 & Chatbot interview & System & Chatbot interview to expose fake CV skills.\\
+\citet{adhilakshmi2026falsified} & G & 2 & Resume screening & System design & Ensemble NLP/deep-learning design for flagging falsified resumes.\\
+\citet{amsalakshmi2025fraud} & P & 3 & Resume screening & System & NLP cross-validation and anomaly detection to flag fabricated resumes.\\
+\citet{babayev2026uncertainty} & P & 2 & LLM / MCDM screeners & Conceptual classification & Screening methods accept resume claims as given; derives design requirements for claim reliability.\\
+\citet{bableshwar2026identity} & P & 2 & Remote hiring & Design-science framework & Continuous identity-assurance framework against candidate impersonation and credential fraud.\\
+\citet{dharrshan2026originality} & P & 2 & Resume screening & System & Semantic-similarity check that flags duplicated projects listed in resumes.\\
+\citet{dong2025construction} & P & 3 & Credential verification & System design & Blockchain digital resumes with BIM and AI against information falsification and bias in construction hiring.\\
+\citet{effendy2026blockchain} & P & 2 & Credential verification & System design & Permissioned-blockchain verification of academic and work credentials in digital recruitment.\\
+\citet{erceg2026blockchain} & P & 4 & Credential verification & Practitioner survey & HR and IT professionals in Dubai FinTech perceived blockchain verification as reducing fraudulent claims; cost and resistance were barriers.\\
+\citet{khan2026ssi} & P & 2 & Talent-acquisition systems & Conceptual architecture & Self-sovereign identity for credential verification and CV-fraud prevention.\\
+\citet{kumar2022blockchain} & P & 2 & Document verification & System & Federated blockchain hash verification of applicants' documents.\\
+\citet{lozada2026deepfake} & P & 2 & Remote hiring / onboarding & Conceptual analysis & Reviews deepfake-enabled impersonation of job applicants and recommends detection and prevention measures.\\
+\citet{patel2026phantom} & P & 2 & Remote hiring & Conceptual framework & Framework against AI-enabled identity deception in remote hiring.\\
+\citet{raut2026xai} & P & 3 & Document verification & System (OCR + ML + LIME) & Explainable verification of identity documents submitted with job applications.\\
+\citet{ussher2024zero} & P & 2 & ATS & Conceptual & Zero-trust onboarding against deepfake resumes and credential fraud.\\
+\citet{yamashita2024fake} & P & 4 & Learned job recommenders & Data-poisoning attacks (FRANCIS) & Fake resumes skewed job--candidate matching across models, more so with higher poisoning intensity.\\
+\citet{yamashita2025careers} & P & 4 & Detector & Graph-based detector + dataset & Text detectors performed poorly on LLM-generated career trajectories; a structure-aware graph model improved on baselines by 5.8--85.0\%.\\
+\multicolumn{6}{l}{\textit{Assessment-channel manipulation}}\\
+\citet{abrantes2026performing} & PP & 2 & Algorithmic recruitment & Comparative study (simulated data) & Algorithmic mediation intensified surveillance and hidden preparation in impression management.\\
+\citet{canagasuriam2024chatgpt} & P & 4 & Asynchronous video interview & Preregistered experiment (N=245) & ChatGPT-assisted answers scored much higher on performance but received lower honesty ratings.\\
+\citet{dunlop2026forbid} & P & 2 & Selection assessments & Reply / framework & FAIR framework (Forbid, Advise, Insulate, Reimagine) for employer responses.\\
+\citet{feeney2026multimodal} & P & 4 & Unproctored cognitive tests & LLM test-taking + detector & Multimodal LLMs were at ceiling on letter--number series and verbal items, strong on matrix reasoning (77--89\%), weak on 3-D rotation; detection of selective cheating was weak (AUC 0.65).\\
+\citet{gewald2026voice} & P & 3 & Recruiting conversations & Design science artifact & Voice-only NLP artifact to detect untruthful statements in recruiting.\\
+\citet{hickman2024performance} & P & 3 & Unproctored cognitive tests & LLM test-taking study & GPT-4 did well on verbal but poorly on quantitative tests; prompts and temperature mattered little.\\
+\citet{hickman2025base} & P & 3 & Unproctored tests & Reanalysis + commentary & o1 scored at the 95th percentile on a number-series test (GPT-4 below the 20th); reviews countermeasures.\\
+\citet{hickman2025fake} & P & 4 & AI-scored interview & Within-subjects experiment (N=152) & Faking inflated AI interview ratings least (d=0.14), similar to human ratings (d=0.22), and far less than self-reports (d=0.62).\\
+\citet{holtrop2019predicting} & G & 3 & Automated text analysis & Study (N=140; conference abstract) & Text-mining explained little variance in self-reported faking (R$^2$=.17); authors judge it unlikely to detect fakers accurately.\\
+\citet{holtrop2025validity} & P & 2 & Selection assessments & Commentary & GenAI ease of use may weaken diagnostic value; proposes impersonator vs.\ assistant paradigms.\\
+\citet{hung2026behavioral} & P & 5 & AI video assessment & Multimodal model (121 applicants) & Detected four impression-management behaviours with 82--94\% accuracy.\\
+\citet{hypsova2025thermal} & P & 4 & Automated thermal imaging & Within-person experiment (N=27) & Automated thermal imaging found no significant overall effect of faking; rehearsal effects on nasal temperature.\\
+\citet{junicic2024multimodal} & P & 4 & Multimodal ML detector & Experiment (N=102) & Algorithms detected faking above chance but with limited accuracy; usefulness questionable.\\
+\citet{kanala2026confidence} & P & 2 & AI interview & System design & Proposes NLP and audio analysis to separate genuine from feigned confidence in answers.\\
+\citet{langer2020anybody} & P & 4 & Automatically evaluated interview & Experiment (N=124) & Expecting automatic evaluation reduced deceptive impression management but worsened reactions.\\
+\citet{lee2025socially} & P & 4 & AI assessment & Proof of concept (N=91) & Deep learning on nonverbal cues to detect socially desirable responding.\\
+\citet{lievens2024effects} & P & 2 & Selection assessments & Provocation / review & GenAI use may lower, leave or even raise assessment validity depending on the scenario.\\
+\citet{lopez2026behavioveri} & G & 1 & Remote assessment & System & Multimodal behavioural signals to detect external (incl.\ AI) assistance.\\
+\citet{lukacik2024design} & P & 4 & Asynchronous video interview & Three experiments & Design features had limited effects; in Experiment 3 (N=297) a faking warning did not reduce faking.\\
+\citet{mirowska2025consideration} & P & 2 & Selection assessments & Commentary & Unreflective GenAI use may sabotage prediction of performance and future work relationships.\\
+\citet{ng2026applicants} & G & 3 & Asynchronous video interview & Two-part study (N=233; thesis) & 57.5\% used an available chatbot; substitute vs.\ equalizer vs.\ augmenter uses had distinct predictors.\\
+\citet{quinn2026iris} & P & 3 & Video interview & System, proof of concept & Flags deepfake, scripted or AI-assisted participation for human review.\\
+\citet{robie2026candidate} & P & 5 & Pre-hire assessment & Two applicant field studies (N=5,675; 3,356) & Self-reported GenAI use was low but rose from 2024 to 2025; warnings reduced it.\\
+\citet{robie2026forced} & P & 4 & Personality inventories & Experiment (N=219) + LLM responses & Two AI models outscored humans under applicant instructions in all formats; forced-choice did not prevent faking.\\
+\citet{robie2026psychopathy} & P & 4 & Personality tests & LLM test-taking (50 runs/cell) & LLMs faked explicit psychopathy measures at will and evaded implicit honeypot items.\\
+\citet{speer2026open} & P & 3 & NLP-scored personality assessment & Experiments & NLP scores were less fakeable than Likert scores unless trained on human ratings; AI responses usually scored higher, but a custom classifier separated them from human responses with a 1\% false-positive rate.\\
+\citet{suen2023comparing} & P & 5 & AI-assessed video interviews & Field study (144 pairs) & Asynchronous video interviews elicited less deceptive impression management than synchronous ones.\\
+\citet{suen2023revealing} & P & 4 & AI video interview interfaces & Field study & Different AI interfaces raised or lowered honest and deceptive impression management.\\
+\citet{suen2024ai} & P & 5 & AI video assessment & Deep-learning model (N=121) & Models explained 91\%/84\% of variance in honest/deceptive impression management, beating human interviewers.\\
+\citet{twyman2018deception} & P & 2 & Automated job interview & System & Deception detection in online automated job interviews.\\
+\citet{vermilion2026unmasking} & G & 3 & NLP-scored SJT & Dissertation (N$\approx$880 per condition) & Dictionaries and language models to detect agentic and communal impression management in open-ended tests.\\
+\multicolumn{6}{l}{\textit{Formal and mechanism-design models (cross-cutting lens)}}\\
+\citet{ashlagi2026evaluation} & PP & 1 & Employer screening rule & Bayesian market model & As AI makes materials less informative, firms rely on coarse observables, hurting inexperienced but compatible applicants most.\\
+\citet{cohen2025two} & P & 4 & Resume screener & Theory + empirical & A two-ticket scheme (screener re-manipulates each resume) improves accuracy and fairness under unequal LLM access.\\
+\citet{qian2026screening} & PP & 1 & Employer hiring rule & Mechanism design & Dispersed manipulation ability makes optimal hiring ignore reports (strategic feature collapse); a dual-track mechanism recovers value.\\
+\end{longtable}
+\end{small}

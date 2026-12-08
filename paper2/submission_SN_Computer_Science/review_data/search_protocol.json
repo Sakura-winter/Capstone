@@ -1,0 +1,14 @@
+{
+ "date": "2026-11-29",
+ "queries": {
+  "S1": "title.search:(resume OR resumes OR résumé OR résumés OR \"curriculum vitae\" OR CV OR CVs OR \"job applicant\" OR \"job applicants\" OR \"applicant tracking\" OR \"candidate screening\" OR \"hiring\" OR \"personnel selection\" OR \"recruitment screening\") AND (\"prompt injection\" OR \"keyword stuffing\" OR \"hidden text\" OR adversarial OR manipulation OR manipulations OR \"strategic\" OR gaming OR \"AI-generated\" OR \"LLM-generated\" OR \"ChatGPT\" OR \"generative AI\" OR \"large language model\" OR fraud OR faking OR deepfake OR \"impression management\")",
+  "S2": "title.search:(resume OR resumes OR résumé OR résumés OR \"curriculum vitae\" OR CV OR CVs OR \"job applicant\" OR \"job applicants\" OR \"applicant tracking\" OR \"candidate screening\" OR \"hiring\" OR \"personnel selection\" OR \"recruitment screening\"),title_and_abstract.search:(\"prompt injection\" OR \"keyword stuffing\" OR \"hidden text\" OR adversarial OR manipulation OR manipulations OR \"strategic behavior\" OR \"strategic manipulation\" OR gaming OR \"AI-generated\" OR \"LLM-generated\" OR \"AI-written\" OR fraud OR faking OR deepfake OR \"impression management\" OR \"AI-assisted\" OR \"AI assistance\")",
+  "S3": "title.search:(\"cover letter\" OR \"cover letters\" OR \"job application\" OR \"job applications\" OR \"application materials\" OR \"video interview\" OR \"video interviews\" OR \"hiring algorithm\" OR \"algorithmic hiring\" OR \"automated hiring\" OR \"AI hiring\" OR \"AI recruitment\" OR \"e-recruitment\" OR \"talent acquisition\"),title_and_abstract.search:(\"prompt injection\" OR \"keyword stuffing\" OR \"hidden text\" OR adversarial OR manipulation OR \"strategic behavior\" OR \"strategic manipulation\" OR gaming OR \"AI-generated\" OR \"LLM-generated\" OR \"AI-written\" OR ChatGPT OR fraud OR faking OR deepfake OR \"impression management\" OR cheating OR \"AI-assisted\")"
+ },
+ "counts": {
+  "S1": 440,
+  "S2": 769,
+  "S3": 157
+ },
+ "unique": 985
+}

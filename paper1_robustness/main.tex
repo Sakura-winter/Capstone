@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\emergencystretch=1.5em
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise]{cleveref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Accurate, Transparent, or Hard to Game? Lexical, Dense and Fine-Tuned Scoring for Resume--Job Ranking under Keyword Stuffing}
+
+\author{%
+Sumit Kumar Mehta\thanks{Corresponding author: \href{mailto:sumitkumar.mehta23@lpu.in}{sumitkumar.mehta23@lpu.in}}, Sushaant Verma, Harshit Mehta,\\
+Ankit Kishor, Rohan Kumar, Bittu Kumar\\[6pt]
+\small School of Computer Science and Engineering, Lovely Professional University, Phagwara, Punjab, India\\[2pt]
+\small \href{mailto:sumitkumar.mehta23@lpu.in}{sumitkumar.mehta23@lpu.in}, \href{mailto:sushaant.verma23@lpu.in}{sushaant.verma23@lpu.in}, \href{mailto:harshit.mehta23@lpu.in}{harshit.mehta23@lpu.in},\\
+\small \href{mailto:ankit231@lpu.in}{ankit231@lpu.in}, \href{mailto:rohankumar232@lpu.in}{rohankumar232@lpu.in}, \href{mailto:bittu.kumar23@lpu.in}{bittu.kumar23@lpu.in}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/related}
+\input{sections/method}
+\input{sections/attack}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

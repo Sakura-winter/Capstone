@@ -1,0 +1,56 @@
+# ---------- secrets: never commit ----------
+*.pem
+*.key
+.env
+.env.*
+**/credentials*
+**/*secret*
+.aws/
+
+# Human-labelling answer key: must never be shared with annotators
+experiments/human_labels/answer_key_DO_NOT_SHARE.csv
+**/answer_key*
+
+# ---------- large data (re-downloaded automatically from Hugging Face) ----------
+data/real_resume_job_pairs.csv
+results/all_matching_scores.csv
+**/data/hf/
+*.parquet
+
+# ---------- trained models and caches ----------
+**/runs/*/model/
+**/runs/*/checkpoint-*/
+*.safetensors
+*.bin
+*.pt
+*.pkl
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---------- archives (everything inside them is already in the repo) ----------
+*.zip
+*.tar.gz
+paper2/_incoming/
+paper2/submission_SN_Computer_Science/_old_do_not_upload/
+
+# ---------- LaTeX build files ----------
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.blg
+*.bbl
+*.bcf
+*.run.xml
+
+# ---------- OS / editor / personal ----------
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/
+untitled folder/

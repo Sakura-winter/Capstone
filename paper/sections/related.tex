@@ -1,0 +1,17 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Person--job fit.}
+Early neural approaches learned joint representations of resumes and job postings from recruitment records. PJFNN used convolutional encoders \citep{zhu2018pjfnn} and APJFNN added ability-aware attention over requirement and experience sentences \citep{qin2018apjfnn}. These models require large volumes of labelled interactions from a single platform. Industrial work has fine-tuned Siamese Sentence-BERT models on hundreds of thousands of consultant-labelled resume--vacancy pairs and reported clear gains over TF-IDF and frozen BERT features \citep{lavi2021consultantbert}.
+
+\paragraph{Dense retrieval for resume--job matching.}
+ConFit reframed matching as dense retrieval. It paraphrases resume and job sections to augment sparse labels and trains an encoder with in-batch contrastive loss \citep{yu2024confit}. ConFit v2 simplifies the encoder and adds two techniques. Hypothetical Resume Embedding (HyRE) uses an LLM to write a reference resume for each job, and Runner-Up Mining (RUM) supplies hard negatives \citep{yu2025confitv2}. It reports average absolute improvements of 13.8\% in recall and 17.5\% in nDCG over ConFit and prior baselines, including BM25 and a commercial embedding API. Our study is complementary. We hold the encoders fixed (zero-shot) to quantify what an off-the-shelf model delivers \emph{before} the kind of task-specific training that ConFit v2 provides.
+
+\paragraph{Lexical versus dense retrieval.}
+Sentence-BERT made bi-encoder similarity practical \citep{reimers2019sbert}, and dense passage retrieval outperformed BM25 on open-domain question answering when trained in domain \citep{karpukhin2020dpr}. In zero-shot transfer, however, BEIR found BM25 to be a robust baseline that many dense models fail to beat \citep{thakur2021beir}. Compact general-purpose encoders such as MiniLM \citep{wang2020minilm} and EmbeddingGemma \citep{vera2025embeddinggemma} target efficiency, and their behaviour on long, jargon-heavy recruitment documents is not well characterised.
+
+\paragraph{Hybrid scoring.}
+Combining lexical and semantic evidence is common in practice, whether by linear interpolation of scores or by rank-level fusion such as reciprocal rank fusion \citep{cormack2009rrf}. In recruitment, explicit skill matching is attractive because each matched skill can be shown to a recruiter, which makes the score easier to explain. Its quality, however, depends on the coverage of the skill vocabulary, which we examine directly.
+
+\paragraph{LLM-generated relevance labels.}
+LLMs are increasingly used to produce relevance judgments at scale. \citet{thomas2024llmlabels} found that carefully prompted LLM labels can match human labellers in a web-search setting. Studies of LLM-as-a-judge also document systematic biases \citep{zheng2023judging}. When a benchmark's labels come from an LLM, a scoring function that shares the labeller's biases may look better than it is. We return to this issue in \cref{sec:discussion}.

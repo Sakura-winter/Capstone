@@ -1,0 +1,51 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Data}
+We use the \texttt{main} configuration of the public \texttt{anatiagent/resume-posting-pairs} dataset on Hugging Face \citep{anatiagent2026pairs}, which was released from an MSc project on resume screening. It contains 16{,}440 resume--job pairs. Each resume appears exactly once, and the pairs cover 3{,}939 distinct job postings. Resumes come from the Florex resume corpus (Indeed, 2019). Jobs originate from LinkedIn (2024) and Dice.com (2017) and span seven IT domains. Each pair has a cleaned resume text, the full job description, a job-domain tag and a three-level fit label (\emph{low}, \emph{medium}, \emph{high}), which we map to graded relevance $\{0,1,2\}$.
+
+\paragraph{Annotation source.} The fit labels were produced by an LLM judge, \texttt{typesafe/jev-1.13}, using question version \texttt{q1}, not by recruiters. Three aspects of the annotation process are important when analysing our findings.
+(i)~The judge did not view the complete documents. It only examined the job title and the job's qualifications section, and the resume's education and qualifications sections, whereas all scorers in this study access the complete documents.
+(ii)~Only pairs for which the judge's confidence in its assigned label was $\geq0.6$ were kept. Further, resumes had to contain $\geq50$ words and job postings $\geq30$ words of qualification information. This removes ambiguous cases.
+(iii)~For each job, the candidate list was constructed using retrieval baselines. For this purpose the dataset stores an embedding cosine and a skill-coverage score for each resume--job pair, as metadata rather than as labels.
+The released labels are exactly balanced (5{,}480 per level). Typically (15{,}884 pairs; 96.6\%), a resume and job belong to the same domain, and 556 are deliberately off-domain low-fit pairs. We treat the labels as a benchmark signal rather than ground truth (\cref{sec:threats}).
+
+\paragraph{Held-out set.} The release also contains a separately collected configuration (\texttt{heldout\_\allowbreak scraped\_\allowbreak 2026-10}). Its resumes were posted to Reddit and read by OCR, and its postings were scraped in 2026 from Israeli tech job boards. It covers eight domains, two of which (Quality Assurance, Data Science) are absent from the main set, and has unbalanced labels (300 low, 293 medium, 154 high). Labelled by the same judge, it contains 747 pairs, of which 89 jobs are rankable. No model is trained or tuned on it. \Cref{tab:data} gives the domain breakdown.
+
+\begin{table}[t]
+\centering
+\caption{Dataset composition. ``Pairs'' is the total number of resume--job combinations; ``Evaluated jobs'' is the number of jobs satisfying the criteria in \cref{sec:protocol}.}
+\label{tab:data}
+\small
+\begin{tabular}{lrr}
+\toprule
+Job domain & Pairs & Evaluated jobs \\
+\midrule
+Backend developer & 6{,}258 & 591 \\
+System and IT & 2{,}895 & 254 \\
+Frontend developer & 2{,}157 & 214 \\
+Project manager & 1{,}926 & 194 \\
+Database admin & 1{,}302 & 109 \\
+Security and cyber & 1{,}041 & 100 \\
+Networking & 861 & 90 \\
+\midrule
+Total & 16{,}440 & 1{,}552 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation protocol}
+\label{sec:protocol}
+For each job we rank its paired resumes. A job is \emph{rankable} if it has at least two candidates and at least two distinct relevance levels, which leaves 1{,}552 of 3{,}939 jobs (7.2 candidates on average, median 7, range 2--21).
+
+\paragraph{Cross-validation over jobs.} Jobs are assigned to five folds at random (seed 42). For each fold, a model is trained on the pairs of the other four folds and evaluated on the held-out fold, so no job's postings or candidates are seen in training. Because every resume occurs in exactly one pair, no resume is seen in training either. Each fold is trained with three seeds, giving 3 variants $\times$ 5 folds $\times$ 3 seeds $=45$ fine-tuned models. Pooling the five test folds yields one score per job for all 1{,}552 jobs, and we report the mean over seeds (with the standard deviation across seeds). Untrained scorers are evaluated on the same jobs. The held-out set is scored with the fold-0 models.
+
+\paragraph{Metrics.} \textbf{nDCG@5} \citep{jarvelin2002ndcg} uses graded relevance and exponential gain (scikit-learn, which averages over tied scores). \textbf{MRR} is the reciprocal rank of the first candidate with relevance $\geq1$, and \textbf{P@5} the fraction of the top five with relevance $\geq1$. Both treat medium as relevant. For these two we break ties at random and average over 20 tie-breaking orders, because a stable sort would silently use the dataset's row order, which is correlated with the labels for heavily tied scorers such as coverage. \textbf{Attack success} is defined in \cref{sec:attack}.
+
+\paragraph{Floors.} A random ordering gives nDCG@5 0.743. We also report \emph{job-agnostic} baselines that ignore the job entirely: resume length in words, the number of lexicon skills in the resume, and TF-IDF similarity to the centroid of all job descriptions. Any job-aware scorer should clear these by a clear margin.
+
+\subsection{Statistical testing}
+All comparisons are paired at the job level. For each pair of scorers we compute the mean per-job difference, a 95\% percentile confidence interval from paired bootstrap resampling of jobs \citep{efron1993bootstrap}, and a two-sided sign-flip randomisation test \citep{smucker2007significance}. For the fine-tuned models the per-job value is first averaged over the three seeds. $p$-values are Holm-corrected \citep{holm1979} within each set over all 16 planned comparisons (nine on nDCG@5, seven on attack success). One comparison added after the planned family (FT-standard + coverage vs.\ TF-IDF + coverage) is reported unadjusted and marked as such.
+
+\subsection{Implementation}
+Fine-tuning and dense scoring were run on one NVIDIA A10G GPU (24\,GB; AWS g5.xlarge) with Sentence-Transformers. Each training took 7.5--8 minutes. An earlier single-seed run on consumer laptop GPUs (NVIDIA GeForce RTX 3070, 8\,GB, and RTX 4050, 6\,GB) reproduced the seed-1 results to within 0.002 nDCG@5. Lexical scoring, coverage, attacks and statistics use scikit-learn, NumPy and pandas. Code, fold assignments and per-pair scores are available at \url{https://github.com/Sakura-winter/Capstone} (branch \texttt{sumit-features-experiments}, folder \texttt{robustness/}).

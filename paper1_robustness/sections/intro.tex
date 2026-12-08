@@ -1,0 +1,26 @@
+\section{Introduction}
+\label{sec:intro}
+
+Resume and job matching is often the first point of digital recruitment. An applicant tracking system will typically generate a ranked shortlist of people for a role, and recruiters typically then only view those at the top. Therefore the shortlisting process is highly reliant on the scores given by this technology, and hiring is viewed as a high-risk area for AI usage \citep{euaiact2024}. It is thus key to investigate the scoring mechanisms used \citep{raghavan2020hiring}.
+
+There are two main categories of scoring mechanism. \emph{Lexical} (term-matching) ones such as TF-IDF \citep{salton1988term} and BM25 \citep{robertson2009bm25} assess the similarity between a resume and a role by analysing the terms the two documents have in common. \emph{Dense} methods embed both documents with a pretrained transformer and compare the vectors \citep{reimers2019sbert,karpukhin2020dpr}. Dense methods are expected to capture meaning beyond surface vocabulary, and when an encoder is fine-tuned on recruitment data they do outperform BM25 \citep{yu2024confit,yu2025confitv2}. In zero-shot transfer, by contrast, lexical baselines are notoriously hard to beat \citep{thakur2021beir}.
+
+Accuracy on clean data is only half of the question. A resume is written by the person being ranked, and that person has a strong incentive to game the scorer. The best-known tactic is \emph{keyword stuffing}: copying the terms of a posting into a resume, sometimes in hidden text, without the competence those terms describe. A scorer that rewards term overlap is, by construction, exposed to this. Whether dense or fine-tuned scorers are any safer, and what robustness costs in accuracy, has not been measured on public data at corpus scale.
+
+This paper asks three questions on the only public resume--job benchmark with graded fit labels that we are aware of \citep{anatiagent2026pairs,rita2026benchmarks}.
+\begin{description}
+  \item[RQ1 (accuracy).] On clean data, how do lexical, skill-based, zero-shot dense and fine-tuned dense scorers, and fusions of them, compare?
+  \item[RQ2 (robustness).] How often does keyword stuffing move a low-fit candidate to the top under each scorer, and does the answer depend on \emph{where} the stuffing is placed?
+  \item[RQ3 (trade-off).] Can a scorer be both accurate and hard to game, and what does robustness cost?
+\end{description}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \textbf{A controlled accuracy comparison} with 5-fold cross-validation over jobs, three seeds per fold (45 fine-tuned models), random and job-agnostic floors, and paired significance tests. Off-the-shelf encoders trail TF-IDF by 0.06--0.08 nDCG@5 because their scores are compressed into a narrow band. Contrastive fine-tuning removes that deficit, and fusion with explicit skill coverage gives the most accurate scorers (\cref{sec:res_clean}).
+  \item \textbf{A corpus-scale stuffing study covering every scorer.} The two most accurate scorers are equally accurate (0.912 vs.\ 0.911) but differ about fourfold in robustness: 52\% vs.\ 12\% attack success (\cref{sec:res_attack}).
+  \item \textbf{A truncation artefact.} Zero-shot dense models appear robust only because a 512-token window cuts off stuffing appended to long resumes. Robustness must therefore be tested with the payload at several positions.
+  \item \textbf{An accuracy--robustness frontier.} Training on stuffed hard negatives reduces attack success to between 5\% and 0.1\%, at a cost of 0.010--0.027 nDCG@5 that coverage fusion largely recovers (\cref{fig:frontier}). The frontier does not name a single best mechanism; it makes the trade-off explicit, so the choice depends on the deployment. Four attacks unseen in training show that the general robustness comes mainly from fine-tuning itself, and that coverage fusion is exposed to skill-list stuffing (\cref{sec:res_unseen}).
+  \item \textbf{Label validity analysis.} A resume-only baseline (resume length), which ignores the job, attains an nDCG@5 of 0.859. This corroborates concerns that LLM-generated labels partly reward resume characteristics rather than fit \citep{rita2026benchmarks}. We explore the significance of this in relation to all of our findings.
+\end{enumerate}
+
+\Cref{sec:related} reviews related work. \Cref{sec:method} defines the scorers and \cref{sec:attack} the threat model. \Cref{sec:setup} provides information about the data and methodology, \cref{sec:results} presents the findings, \cref{sec:discussion} analyses their consequences and potential threats to validity, and \cref{sec:conclusion} concludes.

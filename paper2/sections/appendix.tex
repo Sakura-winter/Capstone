@@ -1,0 +1,85 @@
+\section{Search Strategy}
+\label{app:queries}
+All OpenAlex queries were run against the works endpoint on 29 November 2026 with the additional filter \texttt{publication\_year:2015-2026}.
+
+\paragraph{S1} (440 records)\\
+{\small\ttfamily\raggedright title.search:(resume OR resumes OR résumé OR résumés OR \texttt{"}curriculum vitae\texttt{"} OR CV OR CVs OR \texttt{"}job applicant\texttt{"} OR \texttt{"}job applicants\texttt{"} OR \texttt{"}applicant tracking\texttt{"} OR \texttt{"}candidate screening\texttt{"} OR \texttt{"}hiring\texttt{"} OR \texttt{"}personnel selection\texttt{"} OR \texttt{"}recruitment screening\texttt{"}) AND (\texttt{"}prompt injection\texttt{"} OR \texttt{"}keyword stuffing\texttt{"} OR \texttt{"}hidden text\texttt{"} OR adversarial OR manipulation OR manipulations OR \texttt{"}strategic\texttt{"} OR gaming OR \texttt{"}AI-generated\texttt{"} OR \texttt{"}LLM-generated\texttt{"} OR \texttt{"}ChatGPT\texttt{"} OR \texttt{"}generative AI\texttt{"} OR \texttt{"}large language model\texttt{"} OR fraud OR faking OR deepfake OR \texttt{"}impression management\texttt{"})\par}
+
+\paragraph{S2} (769 records)\\
+{\small\ttfamily\raggedright title.search:(resume OR resumes OR résumé OR résumés OR \texttt{"}curriculum vitae\texttt{"} OR CV OR CVs OR \texttt{"}job applicant\texttt{"} OR \texttt{"}job applicants\texttt{"} OR \texttt{"}applicant tracking\texttt{"} OR \texttt{"}candidate screening\texttt{"} OR \texttt{"}hiring\texttt{"} OR \texttt{"}personnel selection\texttt{"} OR \texttt{"}recruitment screening\texttt{"}),title\_and\_abstract.search:(\texttt{"}prompt injection\texttt{"} OR \texttt{"}keyword stuffing\texttt{"} OR \texttt{"}hidden text\texttt{"} OR adversarial OR manipulation OR manipulations OR \texttt{"}strategic behavior\texttt{"} OR \texttt{"}strategic manipulation\texttt{"} OR gaming OR \texttt{"}AI-generated\texttt{"} OR \texttt{"}LLM-generated\texttt{"} OR \texttt{"}AI-written\texttt{"} OR fraud OR faking OR deepfake OR \texttt{"}impression management\texttt{"} OR \texttt{"}AI-assisted\texttt{"} OR \texttt{"}AI assistance\texttt{"})\par}
+
+\paragraph{S3} (157 records)\\
+{\small\ttfamily\raggedright title.search:(\texttt{"}cover letter\texttt{"} OR \texttt{"}cover letters\texttt{"} OR \texttt{"}job application\texttt{"} OR \texttt{"}job applications\texttt{"} OR \texttt{"}application materials\texttt{"} OR \texttt{"}video interview\texttt{"} OR \texttt{"}video interviews\texttt{"} OR \texttt{"}hiring algorithm\texttt{"} OR \texttt{"}algorithmic hiring\texttt{"} OR \texttt{"}automated hiring\texttt{"} OR \texttt{"}AI hiring\texttt{"} OR \texttt{"}AI recruitment\texttt{"} OR \texttt{"}e-recruitment\texttt{"} OR \texttt{"}talent acquisition\texttt{"}),title\_and\_abstract.search:(\texttt{"}prompt injection\texttt{"} OR \texttt{"}keyword stuffing\texttt{"} OR \texttt{"}hidden text\texttt{"} OR adversarial OR manipulation OR \texttt{"}strategic behavior\texttt{"} OR \texttt{"}strategic manipulation\texttt{"} OR gaming OR \texttt{"}AI-generated\texttt{"} OR \texttt{"}LLM-generated\texttt{"} OR \texttt{"}AI-written\texttt{"} OR ChatGPT OR fraud OR faking OR deepfake OR \texttt{"}impression management\texttt{"} OR cheating OR \texttt{"}AI-assisted\texttt{"})\par}
+
+\paragraph{arXiv} (48 unique records). The arXiv API was queried with \texttt{ti:\textit{A} AND abs:\textit{B}} for every pair of \textit{A} $\in$ \{resume, r\'esum\'e, hiring, recruitment, ``job applicant'', ``applicant tracking'', ``candidate screening'', ``cover letter''\} and \textit{B} $\in$ \{``prompt injection'', ``keyword stuffing'', adversarial, manipulation, strategic, ``AI-generated'', ``LLM-generated'', gaming, fraud, deepfake, ``hidden text''\}, with up to 100 results per query.
+
+\paragraph{Snowballing.} For each seed study (the database inclusions plus two studies from targeted searches), all works listed in its OpenAlex \texttt{referenced\_works} field and all works returned by the filter \texttt{cites:}\textit{ID} were retrieved.
+
+\paragraph{Automated triage.} A record was retained for title/abstract screening if its title and abstract contained at least one term from each of three groups and no term from an off-topic list. The released script \texttt{triage.py} documents the term groups as regular expressions: (A)~application document or hiring (r\'esum\'e, CV, cover letter, job application, applicant, candidate, hiring, recruitment, personnel selection, employment or video interview, jobseeker, talent acquisition, job platform, job matching or recommendation); (B)~AI or automation (AI, algorithm, automation, machine or deep learning, neural, language model, LLM, ChatGPT, GPT, generative, NLP, embedding, ranking, applicant tracking, classifier, detector, chatbot); (C)~manipulation or generative AI (manipulation, injection, stuffing, hidden, adversarial, attack, gaming, strategic, fraud, fake, faking, deception, cheating, impression management, deepfake, poisoning, AI-generated, LLM-generated, AI-written, AI-assisted, generative AI, ChatGPT, large language model, signal); off-topic (patient, clinical, cardiovascular, tumour, cancer, disease, species, ecology, crop, soil, protein, genome).
+
+\paragraph{Triage audit.} A random sample of 100 triage-excluded records (Python \texttt{random.seed(42)}) was screened against the eligibility criteria. All unscreened records in the retrieval pool were then re-examined with two broader screens: (1)~a phrase probe matching ``prompt injection'', ``keyword stuffing'', r\'esum\'e within 40 characters of a manipulation or AI term, faking or deception within 60 characters of interview, selection or applicant, applicant within 40 characters of ChatGPT, generative AI or cheating, and cover letter within 60 characters of an AI term; and (2)~a co-occurrence screen requiring a hiring term, an AI term, and a manipulation term extended with injection, embellishment, misrepresentation, exaggeration, authenticity, integrity and verification. Of 2{,}258 unscreened records, the screens flagged 215 and 285 records respectively (449 in their union). One flagged record could not be assessed because neither its abstract nor its full text was retrievable (Ingold and Langer, ``Resume = Resume?'', \emph{Computers in Human Behavior} 114, 106573, 2021).
+
+\begin{table}[h]
+\centering
+\caption{Studies excluded at eligibility assessment, with reasons.}
+\label{tab:excluded}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{6.5cm}}
+\toprule
+Study & Reason for exclusion\\
+\midrule
+Aminou et al.\ (2025), `Ignore all and accept my resume' (IRASET) & Describes itself as a review of prompt-injection attacks on r\'esum\'e screening, not a primary study (I3)\\
+Naveen (2025), \emph{AI \& Society} 40(4):2329--2330 & Two-page commentary without a specific framework or defence (I3)\\
+Ponce et al.\ (2024), writing prompts and AI-written r\'esum\'es & Studies how prompts shape generated r\'esum\'es without any evaluation or screening outcome (I2)\\
+Nemirovsky et al.\ (2021), actionable recourse on the Hired platform & Legitimate recourse feedback without a manipulation or defence component (I2)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Included Studies}
+\label{app:studies}
+\input{sections/table_studies}
+
+\section{PRISMA 2020 Checklist}
+\label{app:prisma}
+\begin{small}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{9.8cm}}
+\toprule
+Item & Location in this article\\
+\midrule
+\endfirsthead
+\toprule
+Item & Location in this article\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 Title & Title identifies a systematic review\\
+2 Abstract & Structured abstract (PRISMA for Abstracts items)\\
+3 Rationale & \cref{sec:intro}, \cref{tab:priorreviews}\\
+4 Objectives & RQ1--RQ3, \cref{sec:intro}\\
+5 Eligibility criteria & \cref{sec:method}, Eligibility criteria\\
+6 Information sources & \cref{sec:method}; dates of search: 29 November 2026\\
+7 Search strategy & \cref{app:queries}\\
+8 Selection process & \cref{sec:method}, Selection process; use of automation tools and of an LLM assistant disclosed\\
+9 Data collection process & \cref{sec:method}, Reviewers and use of AI tools\\
+10 Data items & \cref{sec:method}, Data items\\
+11 Study risk of bias assessment & \cref{sec:appraisal}\\
+12 Effect measures & \cref{sec:method}, Synthesis and certainty (authors' own metrics)\\
+13 Synthesis methods & \cref{sec:method}, Synthesis and certainty (SWiM)\\
+14 Reporting bias assessment & Not formally assessed; single-source and vendor evidence flagged (\cref{tab:sof})\\
+15 Certainty assessment & \cref{sec:method}; \cref{tab:sof}\\
+16 Study selection & \cref{fig:prisma}; \cref{tab:excluded}\\
+17 Study characteristics & \cref{tab:studies}, \cref{tab:injection}, \cref{tab:detection}\\
+18 Risk of bias in studies & Q scores in \cref{tab:studies}\\
+19 Results of individual studies & \cref{tab:studies}, \cref{tab:injection}, \cref{tab:detection}\\
+20 Results of syntheses & \cref{sec:results}\\
+21 Reporting biases & Not assessed\\
+22 Certainty of evidence & \cref{tab:sof}\\
+23 Discussion & \cref{sec:discussion}; limitations in \cref{sec:limitations}\\
+24 Registration and protocol & Not registered; no protocol (\cref{sec:method}, Declarations)\\
+25 Support & Declarations (no funding)\\
+26 Competing interests & Declarations\\
+27 Availability of data, code and other materials & Declarations\\
+\end{longtable}
+\end{small}

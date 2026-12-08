@@ -1,0 +1,37 @@
+\section{Scoring Functions}
+\label{sec:method}
+
+Let $J$ be a job description and $\mathcal{R}_J=\{R_1,\dots,R_n\}$ the resumes paired with it. Each method assigns a score $s(R,J)$, and candidates are ranked by descending score within each job.
+
+\subsection{Lexical scorers}
+\textbf{TF-IDF} \citep{salton1988term}. A vectoriser with unigrams and bigrams, sublinear term frequency, English stop-word removal and a 50{,}000-term vocabulary is fitted on the job descriptions, and resumes are projected into the same space. The score is the cosine similarity of the two $\ell_2$-normalised vectors.
+\textbf{BM25} \citep{robertson2009bm25} ($k_1{=}1.2$, $b{=}0.75$) indexes the resumes, with IDF computed over the resume collection, and uses the job description's terms as the query.
+
+\subsection{Skill coverage}
+A lexicon $\mathcal{S}$ of 38 technical skills covers languages, databases, frameworks, cloud and DevOps tools, ML libraries and practice areas (\cref{app:skills}). A skill is detected when its surface form occurs case-insensitively with word boundaries on both sides. With $S_J$ and $S_R$ the skills detected in the job and the resume,
+\begin{equation}
+  c(R,J)=\lvert S_J\cap S_R\rvert/\lvert S_J\rvert \quad\text{if } S_J\neq\emptyset,\qquad c(R,J)=0 \text{ otherwise.}
+\end{equation}
+Coverage is fully interpretable: a recruiter can be shown which required skills were found and which were missing.
+
+\subsection{Zero-shot dense scorers}
+We evaluate three off-the-shelf encoders without any training: \textbf{MiniLM} (\texttt{all-MiniLM-L6-v2}, 384 dimensions, 256-token window; \citealp{wang2020minilm}), \textbf{EmbeddingGemma~2} (\texttt{google/embeddinggemma-2}, text tower only, 768 dimensions, context up to 8{,}192 tokens; \citealp{google2026embeddinggemma2,vera2025embeddinggemma}), and \textbf{e5-base-v2} (768 dimensions, 512-token window; \citealp{wang2022e5}). For e5 we use its recommended \texttt{query:}/\texttt{passage:} prefixes for the job and the resume. In every case the score is the cosine similarity of the two embeddings. The e5 model is also the starting point for fine-tuning, so its zero-shot score is the direct baseline for the effect of training.
+
+\subsection{Fine-tuned dense scorers}
+\label{sec:ft}
+We fine-tune e5-base-v2 as a bi-encoder with a recipe modelled on ConFit~v2 \citep{yu2025confitv2}. Each training example is a triplet (job, high-fit resume, hard negative). The hard negative is a low-fit resume of the \emph{same} job, or, when the job has none, a low-fit resume of another job in the same domain. Training uses the multiple-negatives ranking loss \citep{henderson2017smartreply}, which treats the hard negative and every other resume in the batch as negatives for the job. A no-duplicates batch sampler prevents the same job from appearing twice in a batch, so a candidate is never used as a negative for its own job. We train for 3 epochs with batch size 16, learning rate $2{\times}10^{-5}$, a 512-token window and bf16 precision. Three variants differ only in the hard negative:
+\begin{description}
+  \item[FT-standard:] the hard negative as described.
+  \item[FT-robust:] the hard negative is \emph{stuffed} with the job's ten highest-weighted TF-IDF terms, each repeated three times, appended at the end. The model is thus shown that a low-fit resume stays low-fit after stuffing, a form of adversarial training \citep{madry2018adversarial}.
+  \item[FT-robust-inside:] the same stuffing is inserted at a random word position within the first 200 words, so it always falls inside the encoder's window.
+\end{description}
+For stuffing during training, the TF-IDF vocabulary is fitted on training jobs only.
+
+\subsection{Fusion with skill coverage}
+\label{sec:fusion}
+Raw scores from different scorers live on different scales; for example, cosine similarities vary within a band about 0.1 wide while coverage spans $[0,1]$. We therefore min--max normalise each signal within each job before combining:
+\begin{equation}
+  s_{\text{fus}}(R,J)=w\,\tilde{s}_{1}(R,J)+(1-w)\,\tilde{c}(R,J),
+  \label{eq:fusion}
+\end{equation}
+where $\tilde{\cdot}$ denotes per-job normalisation. For \textbf{TF-IDF + coverage} we fix $w{=}0.5$, which earlier analysis showed to be near-optimal and insensitive. For the fine-tuned models, $w$ is chosen from $\{0.1,\dots,0.9\}$ by \emph{nested} cross-validation: for each test fold it maximises mean nDCG@5 on the other four folds, using the scores of the model trained without the test fold. No weight is tuned on test data. The selected weights were 0.5--0.6 for FT-standard, 0.4--0.6 for FT-robust and 0.1--0.4 for FT-robust-inside.

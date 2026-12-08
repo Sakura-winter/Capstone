@@ -1,0 +1,11 @@
+\section{Conclusion}
+\label{sec:conclusion}
+We evaluated lexical, skill-based, zero-shot dense and fine-tuned dense scorers for resume ranking under both clean conditions and keyword stuffing, using cross-validation over jobs, three seeds and paired significance tests. Pre-trained encoders underperformed TF-IDF on clean data because their scores are compressed into a narrow band. Contrastive fine-tuning addressed this, and combining with explicit skill coverage yielded the most accurate scorers. Under attack, there was a marked change in the ordering of scorers. The most accurate transparent scorer ranked the worst low-fit applicant as the top choice in 97\% of jobs. Although zero-shot encoders appeared robust, this was only because their 512-token window cut off the stuffing. Fine-tuned fusion was as accurate as lexical fusion but was fooled four times less often. Robust training then reduced first-place manipulation to between 5\% and 0.1\%, at a low, quantifiable cost to accuracy, but this extra protection largely disappeared under attacks unseen in training, where fine-tuning alone kept success at or below 13\% and coverage fusion was exposed to skill-list stuffing. Interestingly, a job-agnostic baseline that ignores the job entirely also performed surprisingly well, so care should be taken in interpreting absolute accuracy on this benchmark.
+
+Four areas for further investigation are: training against a diverse mix of stuffing strategies and testing against paraphrased stuffing and hidden instructions aimed at LLM-based screeners; confirming the findings using human- or outcome-labelled data; replacing the hand-built skill lexicon with a standard skills taxonomy; and conducting a fairness review prior to any deployment.
+
+\appendix
+\section{Skill Lexicon}
+\label{app:skills}
+\small
+python, java, javascript, c++, c, sql, postgresql, mysql, mongodb, flask, django, fastapi, react, html, css, node.js, aws, azure, gcp, docker, kubernetes, jenkins, linux, git, github, machine learning, deep learning, natural language processing, tensorflow, pytorch, pandas, numpy, rest api, microservices, devops, ci/cd, data analysis, data engineering.

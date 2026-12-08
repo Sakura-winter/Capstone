@@ -1,0 +1,22 @@
+{
+    "total_rows": 16440,
+    "unique_jobs": 3939,
+    "unique_resumes": 16440,
+    "eligible_jobs": 1552,
+    "high_relevance": 5480,
+    "medium_relevance": 5480,
+    "low_relevance": 5480,
+    "pair_type_distribution": {
+        "same_domain": 15884,
+        "off_domain": 556
+    },
+    "job_domain_distribution": {
+        "Backend developer": 6258,
+        "System and IT": 2895,
+        "Frontend developer": 2157,
+        "Project manager": 1926,
+        "Database Admin": 1302,
+        "Security and Cyber": 1041,
+        "Networking": 861
+    }
+}

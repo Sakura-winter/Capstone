@@ -1,0 +1,168 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Overall ranking quality}
+\Cref{tab:main} reports the main results. TF-IDF is the strongest method on all three metrics (nDCG@5 0.896, MRR 0.953, P@5 0.766). Among these four, the skill-aware hybrid is second (0.879), followed by EmbeddingGemma~2 (0.839) and MiniLM (0.813). The ordering is the same under the lenient metrics (MRR, P@5), although the gaps are smaller there: telling \emph{medium} from \emph{high} candidates is where the dense models lose most.
+
+\begin{table}[t]
+\centering
+\caption{Ranking quality over 1{,}552 eligible jobs (mean over jobs). Best value per column in bold. nDCG@5 uses graded relevance; MRR and P@5 treat medium and high as relevant.}
+\label{tab:main}
+\small
+\begin{tabular}{lccc}
+\toprule
+Method & nDCG@5 & MRR & P@5 \\
+\midrule
+TF-IDF & \textbf{0.896} & \textbf{0.953} & \textbf{0.766} \\
+MiniLM (all-MiniLM-L6-v2) & 0.813 & 0.895 & 0.737 \\
+EmbeddingGemma~2 & 0.839 & 0.918 & 0.746 \\
+Hybrid (Gemma + skill coverage, $\alpha{=}0.5$) & 0.879 & 0.939 & 0.760 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:sig} shows that every pairwise difference is significant. The paired bootstrap intervals exclude zero, and all Holm-corrected Wilcoxon $p$-values are below $10^{-3}$. The effect sizes, however, vary widely. TF-IDF's advantage over MiniLM ($d_z{=}0.41$) and EmbeddingGemma~2 ($d_z{=}0.31$) is small to medium, whereas its advantage over the hybrid is small in practical terms ($+0.017$ nDCG, $d_z{=}0.10$): TF-IDF wins on 550 jobs and loses on 436. The two embedding models differ by only $0.026$ ($d_z{=}0.13$).
+
+\begin{table}[t]
+\centering
+\caption{Paired job-level comparisons of nDCG@5 ($n{=}1{,}552$). $\Delta$ is the mean difference (A$-$B) with a 95\% paired-bootstrap CI (5{,}000 resamples). W/T/L: jobs where A beats, ties or loses to B. $p_{\text{Holm}}$: Holm-corrected two-sided Wilcoxon signed-rank test. $d_z$: paired effect size.}
+\label{tab:sig}
+\small
+\begin{tabular}{llcccc}
+\toprule
+A & B & $\Delta$ [95\% CI] & W / T / L & $p_{\text{Holm}}$ & $d_z$ \\
+\midrule
+TF-IDF & MiniLM & $+0.083$ [0.073, 0.093] & 800 / 430 / 322 & $<10^{-50}$ & 0.41 \\
+TF-IDF & EmbeddingGemma~2 & $+0.057$ [0.048, 0.066] & 722 / 505 / 325 & $<10^{-30}$ & 0.31 \\
+TF-IDF & Hybrid & $+0.017$ [0.008, 0.025] & 550 / 566 / 436 & $1.4{\times}10^{-4}$ & 0.10 \\
+Hybrid & EmbeddingGemma~2 & $+0.040$ [0.033, 0.048] & 489 / 876 / 187 & $<10^{-27}$ & 0.27 \\
+Hybrid & MiniLM & $+0.066$ [0.056, 0.077] & 761 / 437 / 354 & $<10^{-30}$ & 0.32 \\
+EmbeddingGemma~2 & MiniLM & $+0.026$ [0.016, 0.036] & 636 / 443 / 473 & $2.3{\times}10^{-7}$ & 0.13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Performance across domains and list lengths}
+TF-IDF has the highest mean nDCG@5 in six of the seven domains (\cref{fig:domain}). The exception is Backend development, the largest domain, where the hybrid edges ahead (0.883 vs.\ 0.875). Its gains over EmbeddingGemma~2 are largest in Backend, Frontend and System/IT, the domains whose postings name concrete technologies. They are smallest in Networking, where the hybrid is marginally \emph{below} EmbeddingGemma~2, and in Project management. These are the domains whose vocabulary the skill lexicon barely covers: the hybrid has exactly the same nDCG@5 as EmbeddingGemma~2 for 81\% of Networking jobs and 83\% of Project-manager jobs, against 42\% of Backend jobs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/domain_ndcg.pdf}
+\caption{Mean nDCG@5 by job domain (number of evaluated jobs in parentheses).}
+\label{fig:domain}
+\end{figure}
+
+All methods degrade as candidate lists get longer, but the dense models degrade fastest (\cref{tab:length}). For jobs with two or three candidates, the gap between TF-IDF and EmbeddingGemma~2 is 0.025. For jobs with eleven or more candidates it grows to 0.079. Short lists inflate nDCG for every method, because there are few possible orderings. Benchmarks dominated by short candidate lists will therefore understate the differences between methods.
+
+\begin{table}[t]
+\centering
+\caption{Mean nDCG@5 by number of candidates per job.}
+\label{tab:length}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Candidates & 2--3 & 4--5 & 6--10 & 11--21 \\
+Jobs & 405 & 253 & 475 & 419 \\
+\midrule
+TF-IDF & 0.944 & 0.927 & 0.881 & 0.846 \\
+MiniLM & 0.911 & 0.859 & 0.778 & 0.729 \\
+EmbeddingGemma~2 & 0.919 & 0.885 & 0.808 & 0.767 \\
+Hybrid & 0.936 & 0.912 & 0.849 & 0.838 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why the dense models underperform: score compression}
+\Cref{fig:scores} plots each method's raw score by relevance level. The scales differ, so the relevant quantity is how far apart the classes are relative to their spread. EmbeddingGemma~2 assigns cosine similarities in a narrow band: the means are 0.748 (low), 0.783 (medium) and 0.786 (high), with standard deviations near 0.04. The low--high separation is therefore 0.037, less than one within-class standard deviation, and medium and high are practically indistinguishable (difference 0.003). MiniLM shows the same pattern at a larger scale, with means of 0.441, 0.530 and 0.529, so medium and high are on average not separated at all. TF-IDF scores are small in absolute terms (0.053, 0.083, 0.089), but their low--high separation is 1.4 times the within-class standard deviation of the low class.
+
+Two factors plausibly cause the compression. First, resumes and job descriptions in a single technical domain share a great deal of generic professional language (``team'', ``develop'', ``experience'', ``requirements''). Mean-pooled sentence embeddings absorb this shared register, which pulls all pairs towards a common similarity. Second, MiniLM truncates its input at 256 word-pieces. Resumes in this corpus average 945 words (median 692) and job descriptions 469 words, so MiniLM sees roughly the first fifth to quarter of a typical resume and misses the skills and certification sections that often appear late. EmbeddingGemma~2 supports contexts of up to 8{,}192 tokens \citep{google2026embeddinggemma2} and therefore sees nearly all of each document. Its compression cannot be blamed on truncation, which points to the first factor: a single pooled vector for a long document is dominated by generic content. TF-IDF, in contrast, scores the whole document and down-weights the shared generic vocabulary through IDF.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/score_dist.pdf}
+\caption{Score by relevance level (mean $\pm$ one standard deviation over 5{,}480 pairs per level). Note the different $y$-axis scales.}
+\label{fig:scores}
+\end{figure}
+
+\subsection{Anatomy of the skill-aware hybrid}
+Adding skill coverage improves EmbeddingGemma~2 by 0.040 nDCG@5, closing 71\% of its gap to TF-IDF (\cref{tab:sig}). \Cref{fig:diff} shows the per-job differences: the hybrid helps on 489 jobs, hurts on 187, and leaves nDCG@5 \emph{unchanged} on 876 jobs (56\%).
+
+Splitting the evaluation along this line is revealing (\cref{tab:split}). On the 876 jobs where the hybrid and EmbeddingGemma~2 obtain identical nDCG@5, skill coverage does not change the ranking quality. For 348 of these jobs (22\% of all eligible jobs) the description contains no lexicon skill at all, so $S_J=\emptyset$. For a further 158, every candidate has the same coverage. In the rest, coverage varies but leaves the graded order unchanged. On the remaining 676 jobs, the hybrid raises nDCG@5 from 0.758 to 0.851, an improvement of 0.093, and is statistically indistinguishable from TF-IDF (0.859; Wilcoxon $p{=}0.47$, uncorrected). In other words, \emph{when the skill lexicon fires, explicit skill matching recovers essentially all of the lexical advantage while remaining interpretable}. The hybrid's remaining deficit comes almost entirely from jobs that fall outside its 38-term lexicon.
+
+\begin{table}[t]
+\centering
+\caption{Mean nDCG@5 on jobs where the hybrid ranking coincides with EmbeddingGemma~2 (skill coverage inactive) and where it differs (skill coverage active).}
+\label{tab:split}
+\small
+\begin{tabular}{lcc}
+\toprule
+ & Coverage inactive & Coverage active \\
+Jobs & 876 & 676 \\
+\midrule
+TF-IDF & 0.924 & 0.859 \\
+MiniLM & 0.863 & 0.748 \\
+EmbeddingGemma~2 & 0.901 & 0.758 \\
+Hybrid & 0.901 & 0.851 \\
+\midrule
+Hybrid $-$ TF-IDF & $-0.024$ ($p{<}10^{-5}$) & $-0.008$ ($p{=}0.47$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The split also shows that the ``coverage-active'' jobs are the harder ones for every method (TF-IDF drops from 0.924 to 0.859). These are typically longer candidate lists for skill-dense technical postings, where fine-grained distinctions matter most, which is exactly where an explicit skill signal adds value.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/per_job_diff.pdf}
+\caption{Distribution of per-job nDCG@5 differences for the hybrid. The spike at zero in the left panel consists of the jobs where skill coverage leaves the EmbeddingGemma~2 ranking unchanged.}
+\label{fig:diff}
+\end{figure}
+
+\input{sections/results_extra}
+
+\subsection{Robustness to keyword stuffing}
+\label{sec:stuffing}
+A practical concern for any automated screener is \emph{keyword stuffing}: appending job-description terms to a resume without the underlying competence. We probe this with a controlled benchmark of 32 short resume--job pairs (4 jobs $\times$ 8 resumes) with hand-assigned relevance labels. To each resume we append every alphabetic job-description token three times, and we re-score it against a vocabulary fitted once on the original texts.
+
+\Cref{tab:stuffing} summarises the change in score. Stuffing pushes the word-overlap baseline to 100 for every resume, and raises TF-IDF similarity of \emph{irrelevant} resumes by 88.8 points on average, to 84--95 out of 100. This makes them indistinguishable from genuinely qualified candidates. Dense scoring is also vulnerable: MiniLM similarity of irrelevant resumes rises by 56.9 points. It is, however, the least affected of the three, and the only one whose score for already-relevant resumes sometimes \emph{falls} after stuffing, for example when a strong resume is diluted by repetition. No zero-shot text-similarity score in this probe is robust to adversarial padding. The lexical advantage observed in \cref{tab:main} is thus partly an advantage on \emph{non-adversarial} text, and deployments must add separate safeguards such as repetition penalties, section-aware parsing and verification of claimed skills.
+
+\begin{table}[t]
+\centering
+\caption{Mean score change (0--100 scale) after keyword stuffing on the 32-pair controlled benchmark, by relevance label.}
+\label{tab:stuffing}
+\small
+\begin{tabular}{lccc}
+\toprule
+Relevance & Word overlap & TF-IDF & MiniLM \\
+\midrule
+Low (0) & $+100.0$ & $+88.8$ & $+56.9$ \\
+Medium (1) & $+64.2$ & $+60.0$ & $+28.5$ \\
+High (2) & $+35.5$ & $+52.2$ & $+18.8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Corpus-scale stuffing.}
+To measure the effect on real rankings, we repeat the attack on the full corpus for the lexical and skill-based scorers, which are cheap to re-score. For every eligible job with at least three candidates and at least one low-fit candidate (898 jobs), we take the low-fit candidate that TF-IDF ranks lowest. We append to its resume either (a)~the job description's ten highest-weighted TF-IDF terms or (b)~the job's lexicon skills (731 jobs with $S_J\neq\emptyset$), each repeated three times. We then re-rank that job's list.
+
+\begin{table}[t]
+\centering
+\caption{Corpus-scale keyword stuffing of the worst-ranked low-fit candidate per job. ``Rank 1'' and ``Top 3'' give the share of jobs in which the stuffed candidate reaches that position (ties count in the candidate's favour).}
+\label{tab:stuff_corpus}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Stuffed text & Scorer & Rank 1 before & Rank 1 after & Top 3 after & Median rank before $\rightarrow$ after \\
+\midrule
+\multirow{3}{*}{Top-10 job terms ($n{=}898$)} & TF-IDF & 1.6\% & 98.6\% & 99.4\% & 7 $\rightarrow$ 1 \\
+ & TF-IDF + coverage & 1.1\% & 54.9\% & 85.6\% & 7 $\rightarrow$ 1 \\
+ & Coverage only & 31.4\% & 35.7\% & 58.2\% & 3 $\rightarrow$ 3 \\
+\midrule
+\multirow{3}{*}{Lexicon skills ($n{=}731$)} & TF-IDF & 1.8\% & 5.6\% & 26.0\% & 8 $\rightarrow$ 6 \\
+ & TF-IDF + coverage & 1.2\% & 21.1\% & 62.9\% & 7 $\rightarrow$ 3 \\
+ & Coverage only & 15.7\% & 100\% & 100\% & 4 $\rightarrow$ 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:stuff_corpus} shows that the attack is devastating in practice. Thirty appended terms drawn from the posting (ten terms, each repeated three times) move a low-fit candidate from a median rank of 7 to first place under TF-IDF in 98.6\% of jobs. Appending the lexicon skills puts the candidate at, or tied for, first place under skill coverage in every job. Each signal is most vulnerable to the attack that targets it. Their combination, the most accurate scorer in \cref{tab:extra}, is partly protected because each attack inflates only one of its two components, but a stuffed low-fit candidate still reaches the top three in 63--86\% of jobs. Accuracy on honest text and robustness to manipulation are thus separate properties, and the lexical methods that win on the former are the easiest to game. The controlled probe suggests that dense scoring is less affected, but we could not afford to re-encode the corpus with the dense models; measuring this at scale is left for future work.

@@ -1,0 +1,11 @@
+\section{Conclusion}
+\label{sec:conclusion}
+We compared sparse, dense and skill-aware scoring for zero-shot resume ranking over 1{,}552 jobs with graded LLM-generated fit labels. TF-IDF and BM25 were the strongest single scorers (nDCG@5 0.896 and 0.894). Two off-the-shelf sentence encoders trailed them significantly (0.839 and 0.813), largely because their similarity scores are compressed into a narrow band that barely separates fit levels. Explicit skill coverage proved to be a precise relevance detector but a poor grader. Added to EmbeddingGemma~2 it recovered 71\% of the gap to TF-IDF. Added to TF-IDF after per-job normalisation it produced the best ranking in the study (0.911) from two fully interpretable signals. On an independently collected held-out set, the ordering of methods was preserved, though its smaller size left only the larger gaps significant. The same transparency is a liability under manipulation: thirty appended posting terms move a low-fit candidate to the top of a TF-IDF ranking in almost every job.
+
+These findings suggest four directions: replacing the hand-built lexicon with a standard skill taxonomy; adding stuffing defences such as term-frequency caps and claim verification to lexical scorers; fine-tuning the encoder on in-domain pairs in the style of ConFit v2 to address score compression; and validating the conclusions against human recruiter judgments and fairness audits before any deployment.
+
+\appendix
+\section{Skill Lexicon}
+\label{app:skills}
+\small
+python, java, javascript, c++, c, sql, postgresql, mysql, mongodb, flask, django, fastapi, react, html, css, node.js, aws, azure, gcp, docker, kubernetes, jenkins, linux, git, github, machine learning, deep learning, natural language processing, tensorflow, pytorch, pandas, numpy, rest api, microservices, devops, ci/cd, data analysis, data engineering.

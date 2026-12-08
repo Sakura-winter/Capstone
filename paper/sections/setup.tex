@@ -1,0 +1,49 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Data}
+We use the \texttt{main} configuration of the public \texttt{anatiagent/resume-posting-pairs} dataset on Hugging Face \citep{anatiagent2026pairs}, which was released from an MSc project on resume screening. It contains 16{,}440 resume--job pairs. Each resume appears exactly once, and the pairs cover 3{,}939 distinct job postings. Resumes come from the Florex resume corpus (Indeed, 2019). Postings are IT vacancies from LinkedIn (2024) and Dice.com (2017) across seven domains. Each pair has a cleaned resume text, the full job description, a job-domain tag and a three-level fit label (\emph{low}, \emph{medium}, \emph{high}), which we map to graded relevance $\{0,1,2\}$.
+
+\paragraph{Label provenance.} The fit labels were produced by an LLM judge, \texttt{typesafe/jev-1.13}, using question version \texttt{q1}, not by recruiters. Three properties of the labelling process matter for interpreting our results.
+(i)~The judge did not read the full documents. It saw the job title and qualifications section, and the resume's education and qualifications sections, whereas all scoring functions in this study receive the full texts.
+(ii)~Pairs were retained only if the judge's probability for its chosen label was at least 0.6, and only if the resume had at least 50 words and the posting at least 30 words of qualifications. This filters out ambiguous cases.
+(iii)~The candidate pool for each job was assembled with retrieval baselines; the dataset records an embedding cosine and a skill-coverage score per pair for this purpose, kept as metadata rather than labels.
+The released labels are exactly balanced (5{,}480 per level). Most pairs (15{,}884; 96.6\%) match a resume to a job in the same domain, and 556 are deliberately off-domain low-fit pairs. We treat the labels as a benchmark signal rather than ground truth (\cref{sec:threats}). \Cref{tab:data} gives the domain breakdown.
+
+\begin{table}[t]
+\centering
+\caption{Dataset composition. ``Pairs'' counts all resume--job pairs; ``Evaluated jobs'' counts jobs that meet the eligibility rule in \cref{sec:protocol}.}
+\label{tab:data}
+\small
+\begin{tabular}{lrr}
+\toprule
+Job domain & Pairs & Evaluated jobs \\
+\midrule
+Backend developer & 6{,}258 & 591 \\
+System and IT & 2{,}895 & 254 \\
+Frontend developer & 2{,}157 & 214 \\
+Project manager & 1{,}926 & 194 \\
+Database admin & 1{,}302 & 109 \\
+Security and cyber & 1{,}041 & 100 \\
+Networking & 861 & 90 \\
+\midrule
+Total & 16{,}440 & 1{,}552 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Evaluation protocol}
+\label{sec:protocol}
+We evaluate the \emph{resume-ranking} task: for each job, rank its paired resumes. A job is eligible if it has at least two candidates and at least two distinct relevance levels, since a ranking with a single relevance level carries no signal. This leaves 1{,}552 of 3{,}939 jobs. The remaining jobs have a single candidate or uniform labels. Eligible jobs have 7.2 candidates on average (median 7, range 2--21).
+
+We report three metrics, each averaged over jobs.
+\textbf{nDCG@5} \citep{jarvelin2002ndcg} uses the graded labels with the standard exponential gain as implemented in scikit-learn.
+\textbf{MRR} is the reciprocal rank of the first candidate with relevance $\geq 1$.
+\textbf{Precision@5} is the fraction of the top five with relevance $\geq 1$.
+Because more than half of the eligible jobs have five or fewer candidates, nDCG@5 is close to full-list nDCG for most jobs. MRR and Precision@5 treat \emph{medium} as relevant, so they are more lenient than nDCG.
+
+\subsection{Statistical testing}
+All comparisons are paired at the job level. For each pair of methods we compute the mean per-job nDCG@5 difference and a 95\% percentile confidence interval from 5{,}000 paired bootstrap resamples of jobs \citep{efron1993bootstrap}. We also apply a two-sided Wilcoxon signed-rank test \citep{wilcoxon1945,smucker2007significance}, correct the six pairwise $p$-values with Holm's procedure \citep{holm1979}, and report the paired effect size $d_z$ (mean difference divided by the standard deviation of differences) together with win/tie/loss counts.
+
+\subsection{Implementation}
+Embeddings were computed with Sentence-Transformers on an NVIDIA RTX~4050 Laptop GPU (6\,GB). TF-IDF, skill extraction and all evaluation use scikit-learn, NumPy and pandas. The additional baselines (\cref{sec:extra}) and the held-out evaluation (\cref{sec:heldout}) were computed on CPU from the public dataset release; recomputing TF-IDF from that release reproduces the main-set result to within 0.0003 nDCG@5, and the recomputed skill coverage matches the original exactly. The scoring pipeline is deterministic: no sampling or fine-tuning is involved. The bootstrap uses a fixed seed (42). Code and per-pair scores are available in the project repository \todo{add public repository URL}.

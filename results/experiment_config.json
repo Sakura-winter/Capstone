@@ -1,0 +1,16 @@
+{
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "dataset_rows": 16440,
+    "unique_jobs": 3939,
+    "unique_resumes": 16440,
+    "eligible_jobs": 1552,
+    "top_k": 5,
+    "minilm_batch_size": 4,
+    "gemma_batch_size": 1,
+    "relevance_source": "LLM-generated benchmark labels",
+    "hybrid_weights": {
+        "semantic": 0.5,
+        "skill_coverage": 0.5
+    }
+}
