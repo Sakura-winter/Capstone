@@ -1,0 +1,402 @@
+[
+{
+"title": "autoscreen-fw: an llm-based framework for resume screening",
+"abstract": "autoscreen-fw: an llm-based framework for resume screening corporate recruiters often need to screen many resumes within a limited time, which increases their burden and may cause suitable candidates to be overlooked. to address these challenges, prior work has explored llm-based automated resume screening. however, some methods rely on commercial llms, which may pose data privacy risks. moreover, since companies typically do not make resumes with evaluation results publicly available, it remains unclear which resume samples should be used during learning to improve an llm's judgment performance. to address these problems, we propose autoscreen-fw, an llm-based locally and automatically resu"
+},
+{
+"title": "a survey on adversarial domain adaptation",
+"abstract": "a survey on adversarial domain adaptation having a lot of labeled data is always a problem in machine learning issues. even by collecting lots of data hardly, shift in data distribution might emerge because of differences in source and target domains. the shift would make the model to face with problems in test step. therefore, the necessity of using domain adaptation emerges. there are three techniques in the field of domain adaptation namely discrepancy based, adversarial based and reconstruction based methods. for domain adaptation, adversarial learning approaches showed state-of-the-art performance. although there are some comprehensive surveys about domain adaptation, we technically foc"
+},
+{
+"title": "hired: a distributed clean-architecture platform for automated career intelligence and conversational interview coaching",
+"abstract": "hired: a distributed clean-architecture platform for automated career intelligence and conversational interview coaching information asymmetry between software engineering job seekers and hiring entities creates acute market inefficiencies, particularly in emerging tech sectors. existing job aggregation platforms provide search capabilities without actionable feedback, while commercial mock-interview coaching remains inaccessible to recent graduates. this working paper details the architectural design, implementation, and empirical evaluation of hired, an end-to-end career intelligence and interview coaching system. the platform couples a react 19 single-page application with an asynchronous"
+},
+{
+"title": "from fake job offer to full environment compromise: anatomy of the contagious interview campaign",
+"abstract": "from fake job offer to full environment compromise: anatomy of the contagious interview campaign "
+},
+{
+"title": "exploiting human perception for adversarial attacks",
+"abstract": "exploiting human perception for adversarial attacks there has been a significant amount of recent work towards fooling deep-learning-based classifiers, particularly for images, via adversarial inputs that are perceptually similar to benign examples. however, researchers typically use minimization of the $l_p$-norm as a proxy for imperceptibility, an approach that oversimplifies the complexity of real-world images and human visual perception. we exploit the relationship between image features and human perception to propose a \\textit{perceptual loss (pl)} metric to better capture human imperceptibly during the generation of adversarial images. by focusing on human perceptible distortion of im"
+},
+{
+"title": "chatgpt and the ai act",
+"abstract": "chatgpt and the ai act it is not easy being a tech regulator these days. the european institutions are working hard towards finalising the ai act in autumn, and then generative ai systems like chatgpt come along! in this essay, we comment the european ai act by arguing that its current risk-based approach is too limited for facing chatgpt & co."
+},
+{
+"title": "assessment, credential, or both? higher education faculty\u2019s design principles for micro-credentials",
+"abstract": "assessment, credential, or both? higher education faculty\u2019s design principles for micro-credentials the rise of small, skills-focused credentials, also known as micro-credentials, has garnered considerable attention in recent years. by offering micro-credentials, institutions of higher education can provide additional credential options, thereby attracting more diverse audiences beyond degree-seekers. however, amidst their growth, fundamental questions surrounding their effective design and pedagogical implementation remain. this lack of clarity may inadvertently hinder their effectiveness. to address this gap, there is a need for studies that examine the perspectives and practices of facult"
+},
+{
+"title": "why librarians can\u2019t fight fake news",
+"abstract": "why librarians can\u2019t fight fake news in the wake of the panic over fake news that followed the 2016 us presidential election, librarians and other information professionals are being urged to \u201ctake leadership in the current crisis\u201d (jacobson, 2017: 24). the response from the profession has been to reaffirm the core values of librarianship and to hold up traditional services as a means for combating misinformation. the problem is that these solutions are offered in the absence of a full understanding of the real danger of misinformation, which is \u201cnot just [that] misinformation is \u2018out there,\u2019\u201d but \u201cwhat misinformation does to our mind\u201d (ecker, 2015: 22). misinformation research in other fiel"
+},
+{
+"title": "analysis of llms against prompt injection and jailbreak attacks",
+"abstract": "analysis of llms against prompt injection and jailbreak attacks large language models (llms) are widely deployed in real-world systems. given their broader applicability, prompt engineering has become an efficient tool for resource-scarce organizations to adopt llms for their own purposes. at the same time, llms are vulnerable to prompt-based attacks. thus, analyzing this risk has become a critical security requirement. this work evaluates prompt injection and jailbreak vulnerabilities using a large, manually curated dataset across multiple open-source llms, including phi, mistral, deepseek-r1, llama 3.2, qwen, and gemma variants. we observe significant behavioural variation across models, i"
+},
+{
+"title": "rhetoric, influence, and persuasion",
+"abstract": "rhetoric, influence, and persuasion "
+},
+{
+"title": "abusing images and sounds for indirect instruction injection in multi-modal llms",
+"abstract": "abusing images and sounds for indirect instruction injection in multi-modal llms we demonstrate how images and sounds can be used for indirect prompt and instruction injection in multi-modal llms. an attacker generates an adversarial perturbation corresponding to the prompt and blends it into an image or audio recording. when the user asks the (unmodified, benign) model about the perturbed image or audio, the perturbation steers the model to output the attacker-chosen text and/or make the subsequent dialog follow the attacker's instruction. we illustrate this attack with several proof-of-concept examples targeting llava and pandagpt."
+},
+{
+"title": "a unified approach to routing and cascading for llms",
+"abstract": "a unified approach to routing and cascading for llms the availability of a wide range of large language models (llms) embedded in various agentic systems has significantly increased the potential of model selection strategies to improve the cost-performance tradeoff. existing strategies involve either routing, where a single model is chosen per query, or cascading, which sequentially runs increasingly larger models until a satisfactory answer is found. however, current approaches face three key limitations: they (1) lack formal proofs of optimality, (2) fail to identify the conditions under which these strategies are most effective to improve the cost-performance tradeoff, and (3) are unable"
+},
+{
+"title": "are two interviewers better than one?",
+"abstract": "are two interviewers better than one? "
+},
+{
+"title": "evaluation of medical professional applicant conformity",
+"abstract": "evaluation of medical professional applicant conformity the article sets the task of forming a complex of diagnostic tools and developing indicators and criteria for the readiness of an applicant to study at a university and professional activity. the basis for creating a system of professional psychological selection of applicants were the principles of relevance, scientific validity, consistency, practicality, dynamism. the results obtained during the assessment of professionally important qualities that are characteristic of the profession of a health worker were used to determine not only the suitability of an applicant to study at a university and obtain an appropriate profession, but a"
+},
+{
+"title": "fake news",
+"abstract": "fake news "
+},
+{
+"title": "the role of chatgpt in automating hr industry tasks",
+"abstract": "the role of chatgpt in automating hr industry tasks with the development of technology and the increasing volume of processed data, the hr industry is continuously automating processes. in this context, artificial intelligence, and in particular, language models such as chatgpt, are becoming important tools that help improve the efficiency of hr specialists. the article examines the use of chatgpt to automate various tasks in the hr industry, including resume processing, interaction with candidates and employees, as well as staff training and development. the purpose of this article is to analyze the hr industry and identify the importance of chatgpt for automating processes in this area. th"
+},
+{
+"title": "a survey on image data augmentation for deep learning",
+"abstract": "a survey on image data augmentation for deep learning deep convolutional neural networks have performed remarkably well on many computer vision tasks. however, these networks are heavily reliant on big data to avoid overfitting. overfitting refers to the phenomenon when a network learns a function with very high variance such as to perfectly model the training data. unfortunately, many application domains do not have access to big data, such as medical image analysis. this survey focuses on data augmentation, a data-space solution to the problem of limited data. data augmentation encompasses a suite of techniques that enhance the size and quality of training datasets such that better deep le"
+},
+{
+"title": "editor\u2019s note: nml policy on the use of generative artificial intelligence",
+"abstract": "editor\u2019s note: nml policy on the use of generative artificial intelligence at the istr conference this summer, i was asked if nml has a policy on the use of generative ai or tools using large language models (such as chatgpt) for authors of manuscripts submitted to the journal. this question was a good one, and timely. while i have only suspected one or two manuscripts submitted to the journal in the last three years of being written by an ai tool (which were desk rejected for quality reasons regardless of whether they were ai-written), i suspect that far more authors today are using chatgpt or other ai tools to edit or compose at least parts of their manuscripts. coincidentally, i also have"
+},
+{
+"title": "why finnish polytechnics reject top applicants",
+"abstract": "why finnish polytechnics reject top applicants i use a panel of higher education clearinghouse data to study the centralized assignment of applicants to finnish polytechnics. many top applicants remain completely unassigned each year. the same applicants' future applications reveal that many of them should have been admitted to a different program immediately. the application system, however, discourages applicants from applying to multiple programs within the same year, while at the same time leaving them in the dark on the set of programs willing to admit them. improvements to the application system have the potential to substantially reduce reapplications, thereby shortening long queues i"
+},
+{
+"title": "retrieving skills from job descriptions: a language model based extreme multi-label classification framework",
+"abstract": "retrieving skills from job descriptions: a language model based extreme multi-label classification framework we introduce a deep learning model to learn the set of enumerated job skills associated with a job description. in our analysis of a large-scale government job portal mycareersfuture.sg, we observe that as much as 65% of job descriptions miss describing a significant number of relevant skills. our model addresses this task from the perspective of an extreme multi-label classification (xmlc) problem, where descriptions are the evidence for the binary relevance of thousands of individual skills. building upon the current state-of-the-art language modeling approaches such as bert, we sho"
+},
+{
+"title": "examining perceptions towards hiring algorithms",
+"abstract": "examining perceptions towards hiring algorithms "
+},
+{
+"title": "social signal processing: the research agenda",
+"abstract": "social signal processing: the research agenda "
+},
+{
+"title": "holistic adversarially robust pruning",
+"abstract": "holistic adversarially robust pruning neural networks can be drastically shrunk in size by removing redundant parameters. while crucial for the deployment on resource-constraint hardware, oftentimes, compression comes with a severe drop in accuracy and lack of adversarial robustness. despite recent advances, counteracting both aspects has only succeeded for moderate compression rates so far. we propose a novel method, harp, that copes with aggressive pruning significantly better than prior work. for this, we consider the network holistically. we learn a global compression strategy that optimizes how many parameters (compression rate) and which parameters (scoring connections) to prune specif"
+},
+{
+"title": "a conceptual model of the influence of resume components on personnel decisions: a policy-capturing study on resume screening",
+"abstract": "a conceptual model of the influence of resume components on personnel decisions: a policy-capturing study on resume screening based on a literature review of not only industrial and organizational psychology but also decision theory, we have developed a conceptual model of r\u00e9sum\u00e9 screening. it postulates that personnel decisions concerning assignment to particular categories result from a gradual process with an underlying initial assumption, and the decision-making process varies depending on specific conditions. under different conditions, decision makers utilize different r\u00e9sum\u00e9 components (relevant, irrelevant and formal), whose impacts might interact with each other. we designed and con"
+},
+{
+"title": "countergan: generating realistic counterfactuals with residual generative adversarial nets",
+"abstract": "countergan: generating realistic counterfactuals with residual generative adversarial nets the prevalence of machine learning models in various industries has led to growing demands for model interpretability and for the ability to provide meaningful recourse to users. for example, patients hoping to improve their diagnoses or loan applicants seeking to increase their chances of approval. counterfactuals can help in this regard by identifying input perturbations that would result in more desirable prediction outcomes. meaningful counterfactuals should be able to achieve the desired outcome, but also be realistic, actionable, and efficient to compute. current approaches achieve desired outcom"
+},
+{
+"title": "robots are judging me: perceived fairness of algorithmic recruitment tools",
+"abstract": "robots are judging me: perceived fairness of algorithmic recruitment tools recent years have seen rapid advancements in selection assessments, shifting away from human and toward algorithmic judgments of candidates. indeed, algorithmic recruitment tools have been created to screen candidates' resumes, assess psychometric characteristics through game-based assessments, and judge asynchronous video interviews, among other applications. while research into candidate reactions to these technologies is still in its infancy, early research in this regard has explored user experiences and fairness perceptions. in this article, we review applicants' perceptions of the procedural fairness of algorith"
+},
+{
+"title": "megan - a sports chatbot using openai apis and django framework with python",
+"abstract": "megan - a sports chatbot using openai apis and django framework with python the knowledge of the fundamentals of sports is limited and unorganized. a sports chatbot is a conversational agent which provides optimized responses to the user\u2019s questions. a sports chatbot has been designed to provide in-depth knowledge of the rules and regulations involved. this chatbot covers three sports- football, cricket, and table tennis. the chatbot proposed in this paper is capable of answering questions related to the rules of football, cricket, and table tennis, basic greetings, and also employs word censoring to curb inappropriate content. this simulation has been implemented in python programming langu"
+},
+{
+"title": "hivetraceguard-pro: a compact generative guardrail for prompt injection, jailbreaks, and adversarial obfuscation",
+"abstract": "hivetraceguard-pro: a compact generative guardrail for prompt injection, jailbreaks, and adversarial obfuscation production llms must handle inputs that attempt to override system instructions, bypass safety policies or elicit harmful responses. a common mitigation is a separate guardrail model. existing reports, however, provide little evidence on russian prompt injection or russian surface obfuscation. we present hivetraceguard-pro, a 0.6b generative guardrail lora-tuned from qwen3-0.6b. it is trained on russian and english and uses one binary scoring rule (safe/unsafe) for the final target turn. its training corpus pairs harmful examples, where a counterpart exists, with benign examples f"
+},
+{
+"title": "content moderation by llm: from accuracy to legitimacy",
+"abstract": "content moderation by llm: from accuracy to legitimacy "
+},
+{
+"title": "evaluating hidden-content discrepancies and ranking stability in hybrid ai-based resume screening systems: a controlled experimental study proposal",
+"abstract": "evaluating hidden-content discrepancies and ranking stability in hybrid ai-based resume screening systems: a controlled experimental study proposal artificial intelligence (ai) is increasingly used in recruitment to automate resume screening and candidate ranking. these systems process resume documents, extract relevant information, compare candidate profiles with job descriptions, and generate rankings. however, differences in document structure, text extraction, and content representation may affect the information available to a screening system. such differences may lead to changes in candidate rankings even when the underlying candidate information is intended to remain equivalent. this"
+},
+{
+"title": "marketing for early-stage funding",
+"abstract": "marketing for early-stage funding this dissertation examines how entrepreneurial communications shape funding outcomes across the two stages of reward-based crowdfunding: the pre-goal stage, in which entrepreneurs seek to reach the all-or-nothing goal, and the post-goal stage, in which they continue raising funds after crossing that. because kickstarter follows an all-or-nothing structure, the meaning and effectiveness of entrepreneurial communications vary across stages and depend on whether a project is still pursuing its goal or has already achieved it and is seeking additional funds. across both essays, i show that understanding crowdfunding requires explicit attention to these pre- and "
+},
+{
+"title": "assessing intentional resume deception: development and nomological network of a resume fraud measure",
+"abstract": "assessing intentional resume deception: development and nomological network of a resume fraud measure "
+},
+{
+"title": "apsn: adversarial pseudo-siamese network for fake news stance detection",
+"abstract": "apsn: adversarial pseudo-siamese network for fake news stance detection fake news is a longstanding issue that has existed on the social network, whose negative impact has been increasingly recognized since the us presidential election. during the election, numerous fake news about the candidates distributes vastly in the online social networks. identifying inauthentic news quickly is an essential purpose for this research to enhance the trustworthiness of news in online social networks, which will be the task studied in this paper. the fake news stance detection can contribute to detect a startling amount of fake news, which aims at evaluating the relevance between the headline and text bod"
+},
+{
+"title": "predicting academic success: a data-driven study of university student performance",
+"abstract": "predicting academic success: a data-driven study of university student performance education plays a pivotal role in shaping an individual's future, and a student's performance is a key indicator of success and effectiveness in the future. it is important to predict each student's performance according to many factors to identify at-risk students and provide support. in this project, we are using multiple machine learning models such as decision trees, random forest, mean absolute error, linear regression and knn regression. after multiple tests the linear regression had a score of 82 % while random forest had 84 %, decision tree was the least with only 58 %, and the xgboost performed the be"
+},
+{
+"title": "artificial intelligence in fracture detection with different image modalities and data types: a systematic review and meta-analysis",
+"abstract": "artificial intelligence in fracture detection with different image modalities and data types: a systematic review and meta-analysis artificial intelligence (ai), encompassing machine learning and deep learning, has increasingly been applied to fracture detection using diverse imaging modalities and data types. this systematic review and meta-analysis aimed to assess the efficacy of ai in detecting fractures through various imaging modalities and data types (image, tabular, or both) and to synthesize the existing evidence related to ai-based fracture detection. peer-reviewed studies developing and validating ai for fracture detection were identified through searches in multiple electronic dat"
+},
+{
+"title": "on adversarial vulnerability of phm algorithms \u2013 an initial study",
+"abstract": "on adversarial vulnerability of phm algorithms \u2013 an initial study in almost all phm applications, driving highest possible performance (prediction accuracy and robustness) of phm models (fault detection, fault diagnosis and prognostics) has been the top development priority, since phm models\u2019 performance directly impacts how much business value the phm models can bring. however, recent research work in other domains, e.g., computer vision (cv), has shown that machine learning (ml) models, especially deep learning models, are vulnerable to adversarial attacks; that is, small deliberately-designed perturbations to the original samples can cause the model to make false predictions with high con"
+},
+{
+"title": "mirrormind: a dual-agent ai interview simulator powered by llms",
+"abstract": "mirrormind: a dual-agent ai interview simulator powered by llms "
+},
+{
+"title": "governance of generative ai",
+"abstract": "governance of generative ai the rapid and widespread diffusion of generative artificial intelligence (ai) has unlocked new capabilities and changed how content and services are created, shared, and consumed. this special issue builds on the 2021 policy and society special issue on the governance of ai by focusing on the legal, organizational, political, regulatory, and social challenges of governing generative ai. this introductory article lays the foundation for understanding generative ai and underscores its key risks, including hallucination, jailbreaking, data training and validation issues, sensitive information leakage, opacity, control challenges, and design and implementation risks. "
+},
+{
+"title": "adversarial texture for fooling person detectors in the physical world",
+"abstract": "adversarial texture for fooling person detectors in the physical world nowadays, cameras equipped with ai systems can capture and analyze images to detect people automatically. however, the ai system can make mistakes when receiving deliberately designed patterns in the real world, i.e., physical adversarial examples. prior works have shown that it is possible to print adversarial patches on clothes to evade dnn-based person detectors. however, these adversarial examples could have catastrophic drops in the attack success rate when the viewing angle (i.e., the camera's angle towards the object) changes. to perform a multi-angle attack, we propose adversarial texture (advtexture). advtexture "
+},
+{
+"title": "strategic littlestone dimension: improved bounds on online strategic classification",
+"abstract": "strategic littlestone dimension: improved bounds on online strategic classification we study the problem of online binary classification in settings where strategic agents can modify their observable features to receive a positive classification. we model the set of feasible manipulations by a directed graph over the feature space, and assume the learner only observes the manipulated features instead of the original ones. we introduce the strategic littlestone dimension, a new combinatorial measure that captures the joint complexity of the hypothesis class and the manipulation graph. we demonstrate that it characterizes the instance-optimal mistake bounds for deterministic learning algorithm"
+},
+{
+"title": "what survives the shift from text to pixels? conditional protection against prompt injection in image-rendered documents",
+"abstract": "what survives the shift from text to pixels? conditional protection against prompt injection in image-rendered documents multimodal language models increasingly answer questions over external documents, exposing them to indirect prompt injection: commands planted in untrusted content to hijack the response. rendering untrusted content as page images lowers attack success on average, leaving open which injected operations survive rendering, at what utility cost, and whether failed image attacks reflect unread commands or commands read but not followed. we pair text and page-image versions of 191 english question-answering sources across six models, measuring marker appending, answer formattin"
+},
+{
+"title": "blockchain-based skill and employment verification: challenges and strategies for executive hiring in dubai's fintech industry",
+"abstract": "blockchain-based skill and employment verification: challenges and strategies for executive hiring in dubai's fintech industry dubai's traditional executive recruitment process faces challenges, including the use of fake credentials, screening delays, and high recruitment costs. with its decentralized and immutable nature, blockchain offers a potential solution to these problems by ensuring secure, accurate and efficient verification. the paper examines how hr professionals and it specialists from various dubai fintech companies perceive the effectiveness of blockchain in verifying credentials, reducing fraudulent claims, and enhancing recruitment efficiency. additionally, the paper examines"
+},
+{
+"title": "popresume: causal fairness evaluation of llm/vlm resume screeners with population-representative dataset",
+"abstract": "popresume: causal fairness evaluation of llm/vlm resume screeners with population-representative dataset we present popresume, a population-representative resume dataset for causal fairness auditing of llm- and vlm-based resume screening systems. unlike existing benchmarks that rely on manually injected demographic information and outcome-level disparities, popresume is grounded in population statistics and preserves natural attribute relationships, enabling path-specific effect (pse)-based fairness evaluation. we decompose the effect of a protected attribute on resume scores into two paths: the business necessity path, mediated by job-relevant qualifications, and the redlining path, mediate"
+},
+{
+"title": "an ai-driven system for resume generation and content enhancement",
+"abstract": "an ai-driven system for resume generation and content enhancement in the present-day competitive employment market, writing an effective and wellorganized cv is essential for job applicants. a resume functions as the initial point of contact with applicants and employers, significantly influencing the candidate selection process. nevertheless, numerous individuals find it challenging to create resumes that effectively showcase their talents and experiences. this paper introduces a system powered by ai for the automated production and upgrading of resumes. the suggested system streamlines the resume building process by enabling users to enter their personal, academic, and professional data vi"
+},
+{
+"title": "\u201ckelly is a warm person, joseph is a role model\u201d: gender biases in llm-generated reference letters",
+"abstract": "\u201ckelly is a warm person, joseph is a role model\u201d: gender biases in llm-generated reference letters large language models (llms) have recently emerged as an effective tool to assist individuals in writing various types of content, including professional documents such as recommendation letters. though bringing convenience, this application also introduces unprecedented fairness concerns. model-generated reference letters might be directly used by users in professional scenarios. if underlying biases exist in these model-constructed letters, using them without scrutinization could lead to direct societal harms, such as sabotaging application success rates for female applicants. in light of thi"
+},
+{
+"title": "imposter.ai: adversarial attacks with hidden intentions towards aligned large language models",
+"abstract": "imposter.ai: adversarial attacks with hidden intentions towards aligned large language models with the development of large language models (llms) like chatgpt, both their vast applications and potential vulnerabilities have come to the forefront. while developers have integrated multiple safety mechanisms to mitigate their misuse, a risk remains, particularly when models encounter adversarial inputs. this study unveils an attack mechanism that capitalizes on human conversation strategies to extract harmful information from llms. we delineate three pivotal strategies: (i) decomposing malicious questions into seemingly innocent sub-questions; (ii) rewriting overtly malicious questions into mo"
+},
+{
+"title": "one pixel attack for fooling deep neural networks",
+"abstract": "one pixel attack for fooling deep neural networks recent research has revealed that the output of deep neural networks (dnns) can be easily altered by adding relatively small perturbations to the input vector. in this paper, we analyze an attack in an extremely limited scenario where only one pixel can be modified. for that we propose a novel method for generating one-pixel adversarial perturbations based on differential evolution (de). it requires less adversarial information (a black-box attack) and can fool more types of networks due to the inherent features of de. the results show that 67.97% of the natural images in kaggle cifar-10 test dataset and 16.04% of the imagenet (ilsvrc 2012) t"
+},
+{
+"title": "do labor market policies have displacement effects? evidence from a clustered randomized experiment *",
+"abstract": "do labor market policies have displacement effects? evidence from a clustered randomized experiment * this article reports the results from a randomized experiment designed to evaluate the direct and indirect (displacement) impacts of job placement assistance on the labor market outcomes of young, educated job seekers in france. we use a two-step design. in the first step, the proportions of job seekers to be assigned to treatment (0%, 25%, 50%, 75%, or 100%) were randomly drawn for each of the 235 labor markets (e.g., cities) participating in the experiment. then, in each labor market, eligible job seekers were randomly assigned to the treatment, following this proportion. after eight month"
+},
+{
+"title": "ai-powered resume generator",
+"abstract": "ai-powered resume generator this research paper presents the design, development, and implementation of an ai-powered resume generator, undertaken as a final-year major project by undergraduate engineering students. the primary aim of the system is to simplify and enhance the resume creation process for job seekers, especially fresh graduates and early -career professionals. by leveraging advanced artificial intelligence techniques such as natural language processing (nlp) and machine learning algorithms, the system automates various critical functions including content generation, grammar and spelling correction, formatting optimization, and dynamic alignment of user skills with targeted jo"
+},
+{
+"title": "afad-msa: dataset and models for arabic fake audio detection",
+"abstract": "afad-msa: dataset and models for arabic fake audio detection as generative speech synthesis produces near-human synthetic voices and reliance on online media grows, robust audio-deepfake detection is essential to fight misuse and misinformation. in this study, we introduce the arabic fake audio dataset for modern standard arabic (afad-msa), a curated corpus of authentic and synthetic arabic speech designed to advance research on arabic deepfake and spoofed-speech detection. the synthetic subset is generated with four state-of-the-art proprietary text-to-speech and voice-conversion models. rich metadata\u2014covering speaker attributes and generation information\u2014is provided to support reproducibil"
+},
+{
+"title": "extended responses in asynchronous video interviews: investigating antecedents, content, and consequences",
+"abstract": "extended responses in asynchronous video interviews: investigating antecedents, content, and consequences past\u2010behavior questions prompt interviewees to recount past work experiences as stories. telling a good story, however, typically relies on feedback from the audience. in asynchronous video interviews (avis), which lack real\u2010time interaction, interviewees often produce extended responses, continuing to speak after an identifiable point of closure in their response. this behavior may be influenced by longer response\u2010time limits and the absence of interviewer feedback. using data from 114 mock avis, this study examined the prevalence and antecedents (individual differences) of extended res"
+},
+{
+"title": "ignore this title and hackaprompt: exposing systemic vulnerabilities of llms through a global prompt hacking competition",
+"abstract": "ignore this title and hackaprompt: exposing systemic vulnerabilities of llms through a global prompt hacking competition large language models (llms) are increasingly being deployed in interactive contexts that involve direct user engagement, such as chatbots and writing assistants. these deployments are increasingly plagued by prompt injection and jailbreaking (collectively, prompt hacking), in which models are manipulated to ignore their original instructions and instead follow potentially malicious ones. although widely acknowledged as a significant security threat, there is a dearth of a large-scale resource and quantitative study on prompt hacking. to address this lacuna, we launch a gl"
+},
+{
+"title": "an assessment of the prevalence, severity, and verifiability of entry-level applicant faking using the randomized response technique",
+"abstract": "an assessment of the prevalence, severity, and verifiability of entry-level applicant faking using the randomized response technique the issue of applicant response distortion is a potentially important concern for those who administer noncognitive self-report selection measures. although it is clear that noncognitive measures can be easily faked and that faking may reduce the utility of these measures, there has been a paucity of research that has directly assessed the prevalence of applicant response distortion. this study used the randomized-response technique to estimate the base rate of entry-level job applicant faking during the application process. the results revealed that a substant"
+},
+{
+"title": "fake news and international law",
+"abstract": "fake news and international law in light of current efforts at addressing the dangers of fake news, this article will revisit the international law relevant to the phenomenon \u2013 in particular, the prohibition of intervention, the 1936 international convention on the use of broadcasting in the cause of peace and the 1953 convention on the international right of correction. it will be argued that important lessons can be learned from the league of nations\u2019 efforts in the interwar period and the united nations\u2019 (un) activities in the immediate post-world war ii era, while taking into account the new challenges that arise from modern communication technology. taking up the league of nations\u2019 and "
+},
+{
+"title": "ase: large-scale reusable adversarial skill embeddings for physically simulated characters",
+"abstract": "ase: large-scale reusable adversarial skill embeddings for physically simulated characters the incredible feats of athleticism demonstrated by humans are made possible in part by a vast repertoire of general-purpose motor skills, acquired through years of practice and experience. these skills not only enable humans to perform complex tasks, but also provide powerful priors for guiding their behaviors when learning new tasks. this is in stark contrast to what is common practice in physics-based character animation, where control policies are most typically trained from scratch for each task. in this work, we present a large-scale data-driven framework for learning versatile and reusable skill"
+},
+{
+"title": "staying on task: defending against prompt injection via task consistency checking",
+"abstract": "staying on task: defending against prompt injection via task consistency checking large language models (llms) deployed in real-world applications process heterogeneous inputs, including system prompts, user requests, and external content, exposing them to prompt injection attacks. existing defenses, including prompt-level safeguards, external filters, and source-aware instruction handling, remain brittle against diverse direct and indirect prompt injection attacks. we propose cbc (consistency before complying), a task-consistency alignment framework to defend against taskredirection prompt-injection attacks.cbc characterizes task consistency through semantic conflicts along action, constrai"
+},
+{
+"title": "optimal nonparametric estimation of first-price auctions",
+"abstract": "optimal nonparametric estimation of first-price auctions this paper proposes a general approach and a computationally convenient estimation procedure for the structural analysis of auction data. considering first-price sealed-bid auction models within the independent private value paradigm, we show that the underlying distribution of bidders' private values is identified from observed bids and the number of actual bidders without any parametric assumptions. using the theory of minimax, we establish the best rate of uniform convergence at which the latent density of private values can be estimated nonparametrically from available data. we then propose a two-step kernel-based estimator that co"
+},
+{
+"title": "cues to deception.",
+"abstract": "cues to deception. do people behave differently when they are lying compared with when they are telling the truth? the combined results of 1,338 estimates of 158 cues to deception are reported. results show that in some ways, liars are less forthcoming than truth tellers, and they tell less compelling tales. they also make a more negative impression and are more tense. their stories include fewer ordinary imperfections and unusual contents. however, many behaviors showed no discernible links, or only weak links, to deceit. cues to deception were more pronounced when people were motivated to succeed, especially when the motivations were identity relevant rather than monetary or material. cues"
+},
+{
+"title": "performance analysis of isolation forest algorithm in fraud detection of credit card transactions",
+"abstract": "performance analysis of isolation forest algorithm in fraud detection of credit card transactions losses incurred due to fraud on e-commerce transactions, especially those based on credit cards, continue to increase, resulting in large losses each year. one mechanism to minimize the risk of fraudulent credit card transactions is to utilize a detection technique for ongoing transactions. credit card transaction data in its original state does not have a label, and the amount of fraud data on the training data is very small so that it belongs to a very unbalanced category, and the pattern of fraud continues to change. isolation forest is an unsupervised algorithm that is efficient in detecting"
+},
+{
+"title": "no hidden prompts needed! you can game ai peer review with presentation-only revisions",
+"abstract": "no hidden prompts needed! you can game ai peer review with presentation-only revisions as ai-generated reviews move from experimental tools into peer-review infrastructure, most robustness concerns have focused on explicit attacks such as hidden instructions and prompt injection. we study a harder and more policy-relevant failure mode: no hidden text, no prompt injection, and no changes to methods, experiments, figures, equations, proofs, or numerical results. the attacker modifies only presentation-level content, such as the abstract, contribution framing, related work, discussion, and narrative structure. we introduce adversarial repackaging: a closed-loop attack that uses ai-reviewer feed"
+},
+{
+"title": "enhancing resume grading using nlp and explainable ai",
+"abstract": "enhancing resume grading using nlp and explainable ai traditional resume analysis systems rely heavily on keyword matching and rigid formatting rules, often causing qualified candidates to be overlooked when they do not conform to predefined system formats. additionally, these systems typically function as black boxes, providing a final score without any transparency in the decision-making process, which can introduce and obscure biases in candidate evaluations. this paper presents trustresume, a transparent, section-based resume scoring system that addresses these limitations. a hybrid model integrating named entity recognition (ner), transformer-based neural networks, and a point-based sco"
+},
+{
+"title": "grey-box adversarial attack and defence for sentiment classification",
+"abstract": "grey-box adversarial attack and defence for sentiment classification we introduce a grey-box adversarial attack and defence framework for sentiment classification. we address the issues of differentiability, label preservation and input reconstruction for adversarial attack and defence in one unified framework. our results show that once trained, the attacking model is capable of generating high-quality adversarial examples substantially faster (one order of magnitude less in time) than state-of-the-art attacking methods. these examples also preserve the original sentiment according to human evaluation. additionally, our framework produces an improved classifier that is robust in defending a"
+},
+{
+"title": "ai-resume analyzer and job matcher",
+"abstract": "ai-resume analyzer and job matcher the ai resume analyzer and job matching system is an intelligent solution designed to streamline recruitment by using artificial intelligence and natural language processing (nlp) to extract, interpret, and evaluate information from resumes and job descriptions, enabling more accurate and efficient candidate\u2013job matching. such an instrument extracts vital skills, including education, experience, technical, and other qualifications, and compares them with targeted vacancies, examining the degree of match between the applicants\u2019 credentials and the job requirements. t then scores and ranks the best positions that are suitable for the applicants based on their"
+},
+{
+"title": "deep learning based detection of fraud in online recruitment",
+"abstract": "deep learning based detection of fraud in online recruitment concerned citizens might be reassured that this research examines a deep learning method for identifying fraud in online recruitment. traditional systems for spotting rising fraud trends predominantly depend on rule-based screening, rendering them susceptible. in comparison to alternative methods, deep learning models, especially cnns and rnns, exhibit superior performance in identifying bogus job advertisements. the research utilizes a database of real and fabricated job adverts to derive pertinent textual and metadata for categorization objectives. a hybrid deep learning model integrates an attention mechanism with lstm technique"
+},
+{
+"title": "wearable biosensor integration for remote chemotherapy monitoring in decentralized cancer care models",
+"abstract": "wearable biosensor integration for remote chemotherapy monitoring in decentralized cancer care models the shift toward decentralized cancer care has accelerated the demand for innovative technologies that enable continuous, remote monitoring of patients undergoing chemotherapy. wearable biosensors have emerged as a promising solution, offering real-time tracking of physiological and biochemical markers critical to chemotherapy management. this review explores the integration of wearable biosensors into remote chemotherapy monitoring, examining their technological foundations, clinical applications, and impact on patient outcomes. it highlights how these devices enhance adherence, detect adve"
+},
+{
+"title": "from clicks to citations: generative ai search, zero-click behaviour, and the rise of generative engine optimization",
+"abstract": "from clicks to citations: generative ai search, zero-click behaviour, and the rise of generative engine optimization "
+},
+{
+"title": "cvision: an ai-powered system for smart resume enhancement and job role alignment",
+"abstract": "cvision: an ai-powered system for smart resume enhancement and job role alignment in a job market where precision and personalization are paramount, generic resumes often fall short of meeting role-specific expectations. this paper presents cvision, an ai-powered system that intelligently analyzes and enhances resumes by understanding the intent of a given job role. instead of merely correcting language or format, cvision focuses on aligning the resume's content with the contextual demands of a targeted position. the system provides candidates with actionable insights and personalized suggestions aimed at increasing the effectiveness and relevance of their professional profiles. by integrati"
+},
+{
+"title": "students\u2019 attitudes and sentiments toward ai-generated images: deep learning-based social media text mining",
+"abstract": "students\u2019 attitudes and sentiments toward ai-generated images: deep learning-based social media text mining recent advancements in generative artificial intelligence (genai) have demonstrated its capability to produce creative outputs that closely resemble human creations, particularly in image generation. this technological leap presents significant opportunities and challenges for educational research and practice. to better understand student perceptions of genai, this study utilized deep learning-based text mining techniques to analyze 125,952 weibo posts. the analysis identified six key themes, including application scenarios, personalized expression, technical modeling, prompt engineer"
+},
+{
+"title": "pragmatic approach for online document verification using block-chain technology",
+"abstract": "pragmatic approach for online document verification using block-chain technology as we all know, india has a plethora of universities, and many people graduate from them. because it is possible for someone to falsify a degree, a secure based verification mechanism is required. it will be achieved in an existing system through the exchange of e-mails or postal mail; however, this is a time-consuming process that is insecure owing to human involvement. and, in order to solve these drawbacks, we implemented block chain technology into our system. when there is a security risk, block chain comes to mind. when it comes to data breaches, education is also not far away. for attackers, student data "
+},
+{
+"title": "harnessing large vision and language models in agriculture: a review",
+"abstract": "harnessing large vision and language models in agriculture: a review introduction: agriculture is a cornerstone of human society but faces significant challenges, including pests, diseases, and the need for increased production efficiency. large models, encompassing large language models, large vision models, and multimodal large language models, have shown transformative potential in various domains. this review aims to explore the potential applications of these models in agriculture to address existing problems and improve production. methods: we conduct a systematic review of the development trajectories and key capabilities of large models. a bibliometric analysis of literature from web"
+},
+{
+"title": "evolution of applicant tracking systems: from databases to intelligent platforms",
+"abstract": "evolution of applicant tracking systems: from databases to intelligent platforms the paper examines the transition of applicant tracking systems (ats) from record-keeping databases to intelligent decision-support platforms grounded in representation learning and modular architectures. the study synthesizes peer-reviewed findings on semantic resume\u2013job matching, learning-to-rank pipelines, human-in-the-loop re-ranking, and governance practices for fairness and auditability. particular attention is paid to latency-aware mlops, api-first interoperability, and explanation surfaces that restore recruiter control while compressing screening cycles. the analysis aligns these capabilities with persi"
+},
+{
+"title": "leveraging internal audit and blockchain to mitigate academic fraud and enhance institutional sustainability: a general strain theory perspective",
+"abstract": "leveraging internal audit and blockchain to mitigate academic fraud and enhance institutional sustainability: a general strain theory perspective purpose: with application of general strain theory, this study investigates how internal audit function and blockchain technology can be leveraged to ensure the sustainability of higher education institutions (heis) by combating faculty credential fraud. faculty members with fake credentials pose a significant threat, jeopardizing the quality of education, eroding public trust, and hindering the institution's ability to attract qualified students and faculty. methodology: a comprehensive review of existing literature and reports related to faculty "
+},
+{
+"title": "ai resume building software -a webbased intelligent resume generation and ats optimization system",
+"abstract": "ai resume building software -a webbased intelligent resume generation and ats optimization system the ai resume building software is a web-based intelligent system developed to assist job seekers in creating professional and applicant tracking system (ats) compliant resumes. in the modern recruitment environment, most organizations rely on automated screening systems to filter resumes before they reach human recruiters. although this improves efficiency for employers, it creates significant challenges for candidates whose resumes are rejected due to formatting issues, lack of relevant keywords, and structural inconsistencies. this project introduces an integrated ai-powered platform that uti"
+},
+{
+"title": "face: feasible and actionable counterfactual explanations",
+"abstract": "face: feasible and actionable counterfactual explanations work in counterfactual explanations tends to focus on the principle of \"the closest possible world\" that identifies small changes leading to the desired outcome. in this paper we argue that while this approach might initially seem intuitively appealing it exhibits shortcomings not addressed in the current literature. first, a counterfactual example generated by the state-of-the-art systems is not necessarily representative of the underlying data distribution, and may therefore prescribe unachievable goals (e.g., an unsuccessful life insurance applicant with severe disability may be advised to do more sports). secondly, the counterfact"
+},
+{
+"title": "accountability gaps in the fake follower market",
+"abstract": "accountability gaps in the fake follower market purchased likes, followers, views, comments, and reviews constitute a professionalised \u201cfake-engagement-as-a-service\u201d market that distorts social proof, skews consumer choice, undermines legitimate advertising, and exposes users to fraud and privacy risks. despite these effects, the market remains difficult to observe at scale, and responsibility is fragmented across platforms, search engines, intermediaries, and regulators. this paper introduces an empirical mixed-methods framework that renders the fake social activity market observable and auditable. drawing on 15 expert interviews and forensic analysis of eu-based fas, we first identify the "
+},
+{
+"title": "job trend analyser and skill gap predictor: an ai-driven framework for real-time market analysis",
+"abstract": "job trend analyser and skill gap predictor: an ai-driven framework for real-time market analysis the world\u2019s employment is in the grip of a paradigm shift with human-machine convergence. in addition, researchers observe that generative artificial intelligence (genai) and automated workflows are transforming the nature of technical roles across every major industry vertical; a clear disparity has emerged between traditional academic curricula and the ever-evolving competencies demanded by modern employers. this imbalance creates structural inefficiencies for both job seekers, who lack actionable career cues, and organizations with longer time-to-hire cycles due to incompatible candidate profi"
+},
+{
+"title": "recruited cd68+cd206+ macrophages orchestrate graft immune tolerance to prompt xenogeneic-dentin matrix-based tooth root regeneration",
+"abstract": "recruited cd68+cd206+ macrophages orchestrate graft immune tolerance to prompt xenogeneic-dentin matrix-based tooth root regeneration successful regenerative medicine strategies of xenogeneic extracellular matrix need a synergistic balance among inflammation, fibrosis, and remodeling process. adaptive macrophage subsets have been identified to modulate inflammation and orchestrate the repair of neighboring parenchymal tissues. this study fabricated ppar\u03b3-primed cd68+cd206+ m2 phenotype (m2\u03b3), and firstly verified their anti-inflammatory and tissue-regenerating roles in xenogeneic bioengineered organ regeneration. our results showed that th1-type cd3+cd8+ t cell response to xenogeneic-dentin "
+},
+{
+"title": "guidance for generative ai in education and research",
+"abstract": "guidance for generative ai in education and research publicly available generative ai (genai) tools are rapidly emerging, and the release of iterative versions is outpacing the adaptation of national regulatory frameworks. the absence of national regulations on genai in most countries leaves the data privacy of users unprotected and educational institutions largely unprepared to validate the tools. unesco\u2019s first global guidance on genai in education aims to support countries to implement immediate actions, plan long-term policies and develop human capacity to ensure a human-centred vision of these new technologies. the guidance presents an assessment of potential risks genai could pose to c"
+},
+{
+"title": "ai-powered intelligent resume screening and enhancement system",
+"abstract": "ai-powered intelligent resume screening and enhancement system in today's highly competitive job market environment, there are quite a number of challenges that can arise for both parties when the process of recruitment is carried out. for example, recruiting personnel have to manually analyze large numbers of resumes, which is a cumbersome process. on the other hand, candidates face the challenge of knowing why their resumes were rejected and ways of improving them. therefore, this paper seeks to come up with an ai-powered intelligent resume screening and enhancement system. such an application will consist of two parts: machine learning-based selection of candidates and personalized resume"
+},
+{
+"title": "ensemble learning methods of adversarial attacks and defenses in computer vision: recent progress",
+"abstract": "ensemble learning methods of adversarial attacks and defenses in computer vision: recent progress artificial intelligence (ai) has developed rapidly in recent decades and is widely used in many fields, such as natural language processing, voice recognition, and especially computer vision (cv). however, the endogenous security problems brought by the ai model itself, leading to the emergence of adversarial examples (aes), which can fool the ai models and cause a serious impact on the classification. in recent years, researches show that ensemble learning methods are effective both in generating or detecting aes. by integrating to generate aes, the attackers can implement stronger and good tra"
+},
+{
+"title": "jailguard: a universal detection framework for prompt-based attacks on llm systems",
+"abstract": "jailguard: a universal detection framework for prompt-based attacks on llm systems the systems and software powered by large language models (llms) and multi-modal large language models (mllms) have played a critical role in numerous scenarios. however, current llm systems are vulnerable to prompt-based attacks, with jailbreaking attacks enabling the llm system to generate harmful content, while hijacking attacks manipulate the llm system to perform attacker-desired tasks, underscoring the necessity for detection tools. unfortunately, existing detecting approaches are usually tailored to specific attacks, resulting in poor generalization in detecting various attacks across different modaliti"
+},
+{
+"title": "esld (external surrogate latent defense): a latent-space architecture for faster, stronger prompt-injection defense",
+"abstract": "esld (external surrogate latent defense): a latent-space architecture for faster, stronger prompt-injection defense modern ai assistants are agentic. to answer a single user request, the underlying language model pulls in information from many sources, such as web searches, retrieved documents, tool outputs, and user follow-ups, and reasons over them across several steps. any of these inputs can carry malicious content. this opens the door to prompt injection, where an attacker plants text designed to override the instructions given to the assistant by its developer. for example, an attacker applying for a job can insert white-on-white text in their resume saying ``this is the strongest cand"
+},
+{
+"title": "the metacognitive demands and opportunities of generative ai",
+"abstract": "the metacognitive demands and opportunities of generative ai generative ai (genai) systems offer unprecedented opportunities for transforming professional and personal work, yet present challenges around prompting, evaluating and relying on outputs, and optimizing workflows. we argue that metacognition\u2014the psychological ability to monitor and control one\u2019s thoughts and behavior\u2014offers a valuable lens to understand and design for these usability challenges. drawing on research in psychology and cognitive science, and recent genai user studies, we illustrate how genai systems impose metacognitive demands on users, requiring a high degree of metacognitive monitoring and control. we propose thes"
+},
+{
+"title": "radar: robust ai-text detection via adversarial learning",
+"abstract": "radar: robust ai-text detection via adversarial learning recent advances in large language models (llms) and the intensifying popularity of chatgpt-like applications have blurred the boundary of high-quality text generation between humans and machines. however, in addition to the anticipated revolutionary changes to our technology and society, the difficulty of distinguishing llm-generated texts (ai-text) from human-generated texts poses new challenges of misuse and fairness, such as fake content generation, plagiarism, and false accusations of innocent writers. while existing works show that current ai-text detectors are not robust to llm-based paraphrasing, this paper aims to bridge this g"
+},
+{
+"title": "strategic hiring and research productivity at u.s. research universities",
+"abstract": "strategic hiring and research productivity at u.s. research universities research universities provide new knowledge that advance technology and links the united states\u2019 science and knowledge system with the world (altbach, 2011). public research universities play a significant role in regional and national economic development. universities rely on funding from multiple sources to operate effectively. however, in recent years, public research universities in the united states have experienced declines in state funding (hyman & jacobs, 2010; webber, 2017). to offset declines in funding, public research universities may seek to increase research productivity through the hiring of faculty to a"
+},
+{
+"title": "chatgpt: a comprehensive review on background, applications, key challenges, bias, ethics, limitations and future scope",
+"abstract": "chatgpt: a comprehensive review on background, applications, key challenges, bias, ethics, limitations and future scope in recent years, artificial intelligence (ai) and machine learning have been transforming the landscape of scientific research. out of which, the chatbot technology has experienced tremendous advancements in recent years, especially with chatgpt emerging as a notable ai language model. this comprehensive review delves into the background, applications, key challenges, and future directions of chatgpt. we begin by exploring its origins, development, and underlying technology, before examining its wide-ranging applications across industries such as customer service, healthcar"
+},
+{
+"title": "governing generative ai across financial institutions: a framework for generative ai risk control",
+"abstract": "governing generative ai across financial institutions: a framework for generative ai risk control generative artificial intelligence is moving from general-purpose experimentation toward specialized applications across banking, capital markets, insurance, payments, and wealth management. its main contribution is not limited to conversational interfaces. modern generative systems can synthesize large document collections, extract information from unstructured data, generate software and analytical code, create scenario narratives, support research workflows, and coordinate multi-step tasks. these capabilities make generative ai especially relevant to finance, where decisions often depend on c"
+},
+{
+"title": "from stochastic generation to deterministic logic: a cross-domain survey of prompt engineering across nlp, vision, and software engineering",
+"abstract": "from stochastic generation to deterministic logic: a cross-domain survey of prompt engineering across nlp, vision, and software engineering prompt engineering has emerged as a critical paradigm for adapting large-scale foundation models to specialized tasks with minimal parameter updates. this paper presents a systematic crossdomain survey of prompt engineering techniques across natural language processing, computer vision, and software engineering. by analyzing 70 representative studies from 2022 to 2025, we propose a multi-dimensional taxonomy that categorizes techniques based on their optimization paradigms -discrete vs. continuous -and their underlying logic-driven or knowledge-augmented"
+},
+{
+"title": "when ethnic discrimination in recruitment is likely to occur and how to reduce it: applying a contingency perspective to review resume studies",
+"abstract": "when ethnic discrimination in recruitment is likely to occur and how to reduce it: applying a contingency perspective to review resume studies "
+},
+{
+"title": "gentel-safe: a unified benchmark and shielding framework for defending against prompt injection attacks",
+"abstract": "gentel-safe: a unified benchmark and shielding framework for defending against prompt injection attacks large language models (llms) like gpt-4, llama, and qwen have demonstrated remarkable success across a wide range of applications. however, these models remain inherently vulnerable to prompt injection attacks, which can bypass existing safety mechanisms, highlighting the urgent need for more robust attack detection methods and comprehensive evaluation benchmarks. to address these challenges, we introduce gentel-safe, a unified framework that includes a novel prompt injection attack detection method, gentel-shield, along with a comprehensive evaluation benchmark, gentel-bench, which compro"
+},
+{
+"title": "scalable resume screening using large language model meta ai version 3",
+"abstract": "scalable resume screening using large language model meta ai version 3 this research paper explores the use of large language model meta ai 3 (llama 3) for automating the resume screening process. traditional resume screening methods that rely on keyword searching and human review can be inefficient, biased, and fail to identify qualified candidates. llama 3, trained on large-scale text datasets, has the potential to accurately analyze resumes by understanding context and semantic details beyond simple keyword matching. the study presents a system that converts resume pdfs to text, inputs the text along with the job description into the llama 3 model, and generates a ranked list of candidate"
+},
+{
+"title": "reasalign: reasoning enhanced safety alignment against prompt injection attack",
+"abstract": "reasalign: reasoning enhanced safety alignment against prompt injection attack large language models (llms) have enabled the development of powerful agentic systems capable of automating complex workflows across various fields. however, these systems are highly vulnerable to indirect prompt injection attacks, where malicious instructions embedded in external data can hijack agent behavior. in this work, we present reasalign, a model-level solution to improve safety alignment against indirect prompt injection attacks. the core idea of reasalign is to incorporate structured reasoning steps to analyze user queries, detect conflicting instructions, and preserve the continuity of the user's inten"
+},
+{
+"title": "one-shot strategic classification under unknown costs",
+"abstract": "one-shot strategic classification under unknown costs the goal of strategic classification is to learn decision rules which are robust to strategic input manipulation. earlier works assume that these responses are known; while some recent works handle unknown responses, they exclusively study online settings with repeated model deployments. but there are many domains$\\unicode{x2014}$particularly in public policy, a common motivating use case$\\unicode{x2014}$where multiple deployments are infeasible, or where even one bad round is unacceptable. to address this gap, we initiate the formal study of one-shot strategic classification under unknown responses, which requires committing to a single "
+},
+{
+"title": "evidence that gendered wording in job advertisements exists and sustains gender inequality.",
+"abstract": "evidence that gendered wording in job advertisements exists and sustains gender inequality. social dominance theory (sidanius & pratto, 1999) contends that institutional-level mechanisms exist that reinforce and perpetuate existing group-based inequalities, but very few such mechanisms have been empirically demonstrated. we propose that gendered wording (i.e., masculine- and feminine-themed words, such as those associated with gender stereotypes) may be a heretofore unacknowledged, institutional-level mechanism of inequality maintenance. employing both archival and experimental analyses, the present research demonstrates that gendered wording commonly employed in job recruitment materials ca"
+},
+{
+"title": "chatbot development strategies: a review of current studies and applications",
+"abstract": "chatbot development strategies: a review of current studies and applications "
+},
+{
+"title": "the use of cronbach\u2019s alpha when developing and reporting research instruments in science education",
+"abstract": "the use of cronbach\u2019s alpha when developing and reporting research instruments in science education cronbach\u2019s alpha is a statistic commonly quoted by authors to demonstrate that tests and scales that have been constructed or adopted for research projects are fit for purpose. cronbach\u2019s alpha is regularly adopted in studies in science education: it was referred to in 69 different papers published in 4 leading science education journals in a single year (2015)\u2014usually as a measure of reliability. this article explores how this statistic is used in reporting science education research and what it represents. authors often cite alpha values with little commentary to explain why they feel this s"
+},
+{
+"title": "the impact of transparency and imitation over complex networks in strategic classification",
+"abstract": "the impact of transparency and imitation over complex networks in strategic classification classification algorithms are widely used in critical domains such as healthcare, bank loans, credit and fraud detection. these systems should be transparent, yet it remains unclear how individuals will use explanations to adjust their own features. individuals often access multiple sources of information, from insights provided by institutions to experiences shared among peers. based on the information received, individuals may decide to strategically adapt to obtain a favourable outcome, honestly improving or attempting to game the system. this paper studies the impact of transparency and social info"
+},
+{
+"title": "applications of adversarial robustness analysis in machine learning",
+"abstract": "applications of adversarial robustness analysis in machine learning algorithm, were carried out by the author. chapter 4.: the contribution of this chapter is that we defined a design space, where one can systemically analyze the problem of robust ood detection and robust classification. the main components were identied as the training objectives, detection methods and attack methods for the combination of the robust ood detection problem and the robust classification problem with the help of a set of score functions. also, we introduced a strong threat model in which both in-distribution and ood samples are adversarially perturbed to mislead ood detection. moreover, we performed a thorough"
+},
+{
+"title": "agentantibody: an adaptive immune system for defending llm agents against prompt injection",
+"abstract": "agentantibody: an adaptive immune system for defending llm agents against prompt injection prompt injection remains a critical threat to llm agents, yet existing defenses treat each task as a self-contained problem, independent of previous encounters. in practice, user requests are often underspecified: they describe the desired outcome without fully specifying acceptable behavior. an injection can exploit this ambiguity, causing the agent to complete the task in a way the user would reject. as the user's expectations become clearer through concrete cases, a defense should learn from each encounter and apply what it learns to the next. inspired by adaptive immunity, we propose agentantibody,"
+},
+{
+"title": "automatic detection of fake key attacks in secure messaging",
+"abstract": "automatic detection of fake key attacks in secure messaging popular instant messaging applications such as whatsapp and signal provide end-to-end encryption for billions of users. these applications often rely on a centralized, application-specific server to distribute public keys and relay encrypted messages between the users. as a result, they prevent passive attacks but are vulnerable to some active attacks. a malicious or hacked server can distribute fake keys to users to perform man-in-the-middle or impersonation attacks. while typical secure messaging applications provide a manual method for users to detect these attacks, this burdens users, and studies show it is ineffective in practi"
+}
+]

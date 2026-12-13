@@ -1,0 +1,33 @@
+resume_id,job_id,resume_text,job_text,relevance_label,semantic_score,skill_coverage_score,hybrid_score
+R01,J1,Python SQL Flask REST APIs backend development,Python SQL Flask backend API development,2,96.88612222671509,100.0,98.44306111335754
+R02,J1,Python SQL Django REST API development,Python SQL Flask backend API development,2,77.6975691318512,50.0,63.8487845659256
+R03,J1,Python SQL programming coursework,Python SQL Flask backend API development,1,57.77623653411865,50.0,53.888118267059326
+R04,J1,React CSS HTML frontend components,Python SQL Flask backend API development,0,5.158777162432671,0.0,2.5793885812163353
+R05,J1,Java Spring Boot REST APIs,Python SQL Flask backend API development,1,14.896708726882935,25.0,19.948354363441467
+R06,J1,Python Python SQL SQL Flask Flask REST APIs,Python SQL Flask backend API development,1,89.05641436576843,100.0,94.52820718288422
+R07,J1,Excel accounting financial reporting,Python SQL Flask backend API development,0,8.203762024641037,0.0,4.1018810123205185
+R08,J1,C++ algorithms data structures,Python SQL Flask backend API development,0,-4.566673934459686,0.0,-2.283336967229843
+R09,J2,AWS Docker Linux CI CD cloud infrastructure,AWS Docker Linux cloud infrastructure,2,81.8507969379425,100.0,90.92539846897125
+R10,J2,AWS EC2 S3 IAM VPC deployment,AWS Docker Linux cloud infrastructure,2,42.05652475357056,33.33333333333333,37.69492904345194
+R11,J2,Linux Bash scripting server administration,AWS Docker Linux cloud infrastructure,1,22.11117148399353,33.33333333333333,27.72225240866343
+R12,J2,Digital marketing SEO social media,AWS Docker Linux cloud infrastructure,0,4.078933596611023,0.0,2.0394667983055115
+R13,J2,Docker Kubernetes Jenkins deployment pipelines,AWS Docker Linux cloud infrastructure,1,49.33539927005768,33.33333333333333,41.3343663016955
+R14,J2,AWS AWS Docker Docker Linux Linux,AWS Docker Linux cloud infrastructure,1,81.83532357215881,100.0,90.9176617860794
+R15,J2,Python pandas data visualization,AWS Docker Linux cloud infrastructure,0,10.439656674861908,0.0,5.219828337430954
+R16,J2,HTML CSS JavaScript React UI development,AWS Docker Linux cloud infrastructure,0,11.308352649211884,0.0,5.654176324605942
+R17,J3,PostgreSQL SQL database queries joins,SQL PostgreSQL database management,2,56.441450119018555,100.0,78.22072505950928
+R18,J3,SQL MySQL database design query optimization,SQL PostgreSQL database management,2,27.61898636817932,50.0,38.80949318408966
+R19,J3,PostgreSQL indexes joins transactions,SQL PostgreSQL database management,2,39.74783718585968,50.0,44.87391859292984
+R20,J3,Java Android mobile application development,SQL PostgreSQL database management,0,6.953626126050949,0.0,3.4768130630254745
+R21,J3,Python pandas data cleaning,SQL PostgreSQL database management,1,16.113707423210144,0.0,8.056853711605072
+R22,J3,SQL SQL PostgreSQL PostgreSQL database queries,SQL PostgreSQL database management,1,73.9620566368103,100.0,86.98102831840515
+R23,J3,AWS Docker Linux infrastructure,SQL PostgreSQL database management,0,13.09230774641037,0.0,6.546153873205185
+R24,J3,Excel bookkeeping financial analysis,SQL PostgreSQL database management,0,21.811683475971222,0.0,10.905841737985611
+R25,J4,Python pandas data cleaning visualization,Python data analysis pandas,2,64.2897367477417,100.0,82.14486837387085
+R26,J4,Python NumPy pandas exploratory data analysis,Python data analysis pandas,2,78.6995530128479,100.0,89.34977650642395
+R27,J4,SQL Excel business reporting dashboards,Python data analysis pandas,1,18.300116062164307,0.0,9.150058031082153
+R28,J4,Kubernetes Docker Jenkins deployment pipelines,Python data analysis pandas,0,-1.1671984568238258,0.0,-0.5835992284119129
+R29,J4,Python statistics data cleaning charts,Python data analysis pandas,2,46.39003872871399,50.0,48.195019364356995
+R30,J4,Python Python pandas pandas data analysis,Python data analysis pandas,1,96.86025381088257,100.0,98.43012690544128
+R31,J4,Java Spring Boot microservices,Python data analysis pandas,0,-3.289361670613289,0.0,-1.6446808353066444
+R32,J4,Photoshop graphic design branding,Python data analysis pandas,0,-3.2262563705444336,0.0,-1.6131281852722168

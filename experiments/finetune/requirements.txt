@@ -1,0 +1,8 @@
+sentence-transformers>=5.0
+transformers
+accelerate>=1.1.0
+datasets
+huggingface_hub
+scikit-learn
+pandas
+scipy

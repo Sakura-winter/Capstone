@@ -1,0 +1,122 @@
+{
+"panchal2026secureresume": [
+"pool.json",
+true
+],
+"babayev2026uncertainty": [
+"pool.json",
+true
+],
+"dharrshan2026originality": [
+"pool.json",
+true
+],
+"xu2025self": [
+"pool.json",
+true
+],
+"dong2025construction": [
+"pool.json",
+true
+],
+"zhan2026calibration": [
+"pool.json",
+true
+],
+"adhilakshmi2026falsified": [
+"pool.json",
+true
+],
+"bableshwar2026identity": [
+"pool.json",
+false
+],
+"yamashita2024fake": [
+"pool.json",
+false
+],
+"yamashita2025careers": [
+"pool.json",
+true
+],
+"lozada2026deepfake": [
+"pool.json",
+true
+],
+"santhosh2026truthfulness": [
+"pool.json",
+true
+],
+"abrantes2026performing": [
+"pool.json",
+true
+],
+"vermilion2026unmasking": [
+"pool.json",
+true
+],
+"hickman2025fake": [
+"pool.json",
+true
+],
+"holtrop2019predicting": [
+"pool.json",
+true
+],
+"hypsova2025thermal": [
+"pool.json",
+true
+],
+"kanala2026confidence": [
+"pool.json",
+true
+],
+"junicic2024multimodal": [
+"pool.json",
+false
+],
+"robie2026forced": [
+"pool.json",
+true
+],
+"robie2026psychopathy": [
+"pool.json",
+true
+],
+"speer2026open": [
+"pool.json",
+true
+],
+"robie2026candidate": [
+"pool.json",
+true
+],
+"du2026llm": [
+"snowball.json",
+true
+],
+"ashlagi2026evaluation": [
+"snowball.json",
+true
+],
+"ebling2026when": [
+"snowball.json",
+true
+],
+"hickman2024performance": [
+"snowball.json",
+true
+],
+"hickman2025base": [
+"snowball.json",
+true
+],
+"feeney2026multimodal": [
+"snowball.json",
+true
+],
+"effendy2026blockchain": [
+"snowball.json",
+true
+]
+}
