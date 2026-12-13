@@ -37,9 +37,9 @@ git diff --stat experiments/accuracy.py experiments/test_embeddinggemma.py \
 
 ## 4. Stage, commit and push
 ```bash
-git add .gitignore README.md PUSH_CHECKLIST.md robustness paper1_robustness
+git add .gitignore README.md PUSH_CHECKLIST.md robustness
 git add experiments results data/benchmark.csv src requirements.txt   # earlier pilot work
-git add paper paper2                                                  # older Paper 1 draft + Paper 2
+git add paper/analysis paper2/review_data paper2/submission_SN_Computer_Science/Paper2_reference_verification.csv  # retained supporting data
 git status                                  # read the list once more before committing
 git commit -m "Add robustness experiments, results and Paper 1 source"
 git push -u origin sumit-features-experiments
@@ -47,10 +47,10 @@ git push -u origin sumit-features-experiments
 
 ## 5. Before sharing the link
 - [ ] **Visibility.** Keep the repository **private** until a paper is submitted. For SIGIR (double-blind) do **not** put the GitHub link in the submitted paper. Use an anonymous mirror (e.g. anonymous.4open.science) and add the real link only in the camera-ready version.
-- [ ] **Paper TODO.** Replace the red `\todo{add public repository URL}` in `paper1_robustness/sections/setup.tex` with the (anonymous) link.
+- [ ] **Manuscripts.** Paper source files and compiled PDFs are intentionally excluded from this branch; supporting data and experiment outputs remain.
 - [ ] **License.** Add a `LICENSE` file. MIT is the usual choice for research code. The dataset keeps its own Hugging Face license, so do not relicense it.
 - [ ] **Co-authors.** Tell the five co-authors that the repo exists and agree on who can push.
-- [ ] **Paper 2.** `paper2/` includes the SN Computer Science submission files. If the journal asks for code/data availability, link to `paper2/review_data/`.
+- [ ] **Paper 2.** The review data remains in `paper2/review_data/`. If the journal asks for code/data availability, link there.
 
 ## 6. Coming next (not yet in the repo)
 - Defence experiments: skill-in-context coverage and stuffing filter (CPU).

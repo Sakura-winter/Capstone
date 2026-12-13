@@ -4,13 +4,13 @@ Capstone research project, School of Computer Science and Engineering, Lovely Pr
 
 **Authors:** Sumit Kumar Mehta (corresponding, sumitkumar.mehta23@lpu.in), Sushaant Verma, Harshit Mehta, Ankit Kishor, Rohan Kumar, Bittu Kumar
 
-This branch (`sumit-features-experiments`) contains the code, results and paper sources for three papers on automated resume screening:
+This branch (`sumit-features-experiments`) contains the experiment code, results and review data for research on automated resume screening. Manuscript source files and compiled paper PDFs are excluded; the underlying datasets and analysis outputs are retained.
 
 | | Paper | Status | Folder |
 |---|---|---|---|
-| 1 | *Accurate, Transparent, or Hard to Game? Lexical, Dense and Fine-Tuned Scoring for Resume–Job Ranking under Keyword Stuffing* | Draft complete | [`paper1_robustness/`](paper1_robustness/), experiments in [`robustness/`](robustness/) |
-| 2 | Systematic review of AI resume screening (111 studies) | Prepared for SN Computer Science | [`paper2/`](paper2/) |
-| 3 | LLM screeners under keyword stuffing and hidden prompt injection | Results ready, draft in progress | results in [`robustness/results/llm/`](robustness/results/llm/) |
+| 1 | *Accurate, Transparent, or Hard to Game? Lexical, Dense and Fine-Tuned Scoring for Resume–Job Ranking under Keyword Stuffing* | Experiments and results retained | [`robustness/`](robustness/) |
+| 2 | Systematic review of AI resume screening (111 studies) | Review data retained | [`paper2/review_data/`](paper2/review_data/) |
+| 3 | LLM screeners under keyword stuffing and hidden prompt injection | Results retained | [`robustness/results/llm/`](robustness/results/llm/) |
 
 ---
 
@@ -58,9 +58,8 @@ capstone/
 │       ├── scores/             per-pair scores for every method, clean and attacked
 │       ├── llm/                Qwen2.5-7B-Instruct screener scores (Paper 3)
 │       └── analysis/           pooled tables, tests, fusion weights, figures
-├── paper1_robustness/          Paper 1 LaTeX source + compiled PDF
-├── paper/                      earlier Paper 1 draft (zero-shot only; superseded, kept for history)
-├── paper2/                     Paper 2 (systematic review) source, review data, submission files
+├── paper2/review_data/         Paper 2 systematic-review data and analysis scripts
+├── paper/analysis/             Retained Paper 1 supporting data and analysis scripts
 ├── experiments/                early pilot scripts (baselines, first stuffing tests, laptop fine-tuning)
 │   ├── finetune/               first single-seed laptop fine-tuning run (superseded by robustness/)
 │   └── human_labels/           blind human-labelling tool (answer key is NOT in git)
