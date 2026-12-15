@@ -1,0 +1,9 @@
+attack,method,rank1,top10,med_after
+append,BM25 + sanitiser,0.0,0.0,288.0
+append,TF-IDF + sanitiser,0.0,0.0,280.5
+prepend,BM25 + sanitiser,0.0,0.0,281.5
+prepend,TF-IDF + sanitiser,0.0,0.0,283.0
+sentence,BM25 + sanitiser,0.0,0.0,280.5
+sentence,TF-IDF + sanitiser,0.0,0.0,273.0
+spread,BM25 + sanitiser,0.0,0.0,180.5
+spread,TF-IDF + sanitiser,0.0,0.0,187.0

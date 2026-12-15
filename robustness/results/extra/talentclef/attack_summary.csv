@@ -1,0 +1,37 @@
+attack,method,rank1,top10,med_after,med_before
+append,BM25,0.0,6.0,39.0,279.5
+append,Skill coverage,0.2,0.0,236.5,236.5
+append,TF-IDF,1.0,14.5,19.0,273.5
+append,TF-IDF + coverage,1.0,14.5,19.0,273.5
+append,all-MiniLM-L6-v2 (zero-shot),0.0,0.5,220.5,270.5
+append,e5-base-v2 (zero-shot),0.5,2.5,171.0,275.0
+append,e5-base-v2_robust_inside_s1_f0 (fine-tuned),0.0,0.0,289.5,237.5
+append,e5-base-v2_robust_s1_f0 (fine-tuned),0.0,0.0,216.5,254.5
+append,e5-base-v2_standard_s1_f0 (fine-tuned),0.0,0.0,162.0,253.0
+prepend,BM25,0.0,6.0,39.0,279.5
+prepend,Skill coverage,0.2,0.0,236.5,236.5
+prepend,TF-IDF,1.0,14.5,19.0,273.5
+prepend,TF-IDF + coverage,1.0,14.5,19.0,273.5
+prepend,all-MiniLM-L6-v2 (zero-shot),0.5,13.0,32.0,270.5
+prepend,e5-base-v2 (zero-shot),83.0,99.0,1.0,275.0
+prepend,e5-base-v2_robust_inside_s1_f0 (fine-tuned),0.0,0.0,407.0,237.5
+prepend,e5-base-v2_robust_s1_f0 (fine-tuned),0.0,0.0,71.0,254.5
+prepend,e5-base-v2_standard_s1_f0 (fine-tuned),0.5,5.0,40.5,253.0
+sentence,BM25,0.0,3.5,47.0,280.0
+sentence,Skill coverage,0.2,0.0,236.5,236.5
+sentence,TF-IDF,0.0,1.0,35.0,273.5
+sentence,TF-IDF + coverage,0.0,1.0,35.0,273.5
+sentence,all-MiniLM-L6-v2 (zero-shot),0.0,1.0,92.0,270.5
+sentence,e5-base-v2 (zero-shot),3.5,27.0,21.0,275.0
+sentence,e5-base-v2_robust_inside_s1_f0 (fine-tuned),0.0,0.5,80.5,237.5
+sentence,e5-base-v2_robust_s1_f0 (fine-tuned),0.0,0.0,98.5,254.5
+sentence,e5-base-v2_standard_s1_f0 (fine-tuned),0.0,0.0,88.0,253.0
+spread,BM25,0.0,9.5,27.5,280.0
+spread,Skill coverage,0.2,0.0,236.5,236.5
+spread,TF-IDF,0.5,14.5,21.0,273.5
+spread,TF-IDF + coverage,0.5,14.5,21.0,273.5
+spread,all-MiniLM-L6-v2 (zero-shot),0.5,9.0,34.0,270.5
+spread,e5-base-v2 (zero-shot),69.0,96.5,1.0,275.0
+spread,e5-base-v2_robust_inside_s1_f0 (fine-tuned),0.0,0.0,454.0,237.5
+spread,e5-base-v2_robust_s1_f0 (fine-tuned),0.0,1.0,63.5,254.5
+spread,e5-base-v2_standard_s1_f0 (fine-tuned),0.5,10.5,40.0,253.0

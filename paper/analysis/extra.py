@@ -1,7 +1,7 @@
 import lib, numpy as np, pandas as pd, itertools, json
 from scipy import stats
 from sklearn.feature_extraction.text import CountVectorizer
-df=lib.load('/home/claude/data_dl/pair_dataset_resume_posting1110.csv')
+import os; df=lib.load(os.path.join(os.environ.get('DATA_DIR','data/hf'),'pair_dataset_resume_posting1110.csv'))
 s=pd.read_csv('/mnt/user-data/uploads/capstone/paper/analysis/scores_compact.csv',dtype={'job_id':str,'resume_id':str})
 df=df.merge(s[['pair_id','tfidf_score','minilm_score','gemma_score','skill_coverage_extracted','hybrid_score']],on='pair_id',how='left')
 assert df.gemma_score.notna().all()

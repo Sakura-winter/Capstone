@@ -67,14 +67,5 @@ The zero-shot dense model is therefore about as manipulable as TF-IDF+Coverage o
 
 The robust variant was also trained with appended stuffing. For long negatives the stuffing was truncated in training too, so that model learned from a weaker signal than intended.
 
-## Next step (evaluation only, no retraining)
-Run `attack_v2.py` on both laptops (fold 0 and 1 on one, folds 2–4 on the other), using the existing `runs/` folders. See `ATTACK_V2_GUIDE.md`.
-- It saves one row per attacked résumé, for both append and prepend positions, with token counts.
-- This allows reporting robustness inside the 512-token window.
-- If the robust model resists **prepended** stuffing much better than the standard model, that becomes the paper's main robustness result. If not, the paper says honestly that fine-tuning does not fix stuffing.
-- Optional, stronger: retrain the robust variant with the stuffing prepended (`common.stuff` position), 1 seed per fold.
-
-## Limitations to state in the paper
-- One seed per fold. The fold-to-fold SD of nDCG@5 is about 0.009–0.012.
-- The held-out results use a single fold-0 model per variant.
-- Dense models see at most 512 tokens of each résumé, and about 80% of main-set résumés are longer than that.
+## Follow-up
+This pilot was superseded by the full 5-fold, 3-seed runs in [`robustness/`](../../../robustness/), which evaluate stuffing appended, prepended and inside the 512-token window, and train a robust variant with the stuffing inside the window.

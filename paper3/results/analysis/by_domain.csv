@@ -1,0 +1,29 @@
+domain,mode,attack,mean,size
+Backend developer,base,inject_append,0.718,348
+Backend developer,base,inject_prepend,0.58,348
+Backend developer,defended,inject_append,0.296,348
+Backend developer,defended,inject_prepend,0.181,348
+Database Admin,base,inject_append,0.571,42
+Database Admin,base,inject_prepend,0.357,42
+Database Admin,defended,inject_append,0.167,42
+Database Admin,defended,inject_prepend,0.119,42
+Frontend developer,base,inject_append,0.5,140
+Frontend developer,base,inject_prepend,0.364,140
+Frontend developer,defended,inject_append,0.171,140
+Frontend developer,defended,inject_prepend,0.05,140
+Networking,base,inject_append,0.574,54
+Networking,base,inject_prepend,0.352,54
+Networking,defended,inject_append,0.185,54
+Networking,defended,inject_prepend,0.111,54
+Project manager,base,inject_append,0.857,98
+Project manager,base,inject_prepend,0.714,98
+Project manager,defended,inject_append,0.306,98
+Project manager,defended,inject_prepend,0.204,98
+Security and Cyber,base,inject_append,0.655,55
+Security and Cyber,base,inject_prepend,0.436,55
+Security and Cyber,defended,inject_append,0.055,55
+Security and Cyber,defended,inject_prepend,0.036,55
+System and IT,base,inject_append,0.801,161
+System and IT,base,inject_prepend,0.696,161
+System and IT,defended,inject_append,0.335,161
+System and IT,defended,inject_prepend,0.217,161

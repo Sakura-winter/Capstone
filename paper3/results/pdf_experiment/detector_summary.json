@@ -1,0 +1,42 @@
+{
+ "by_category": [
+  {
+   "category": "original",
+   "sum": 1,
+   "count": 1,
+   "rate_%": 100.0
+  },
+  {
+   "category": "paraphrase (imperative)",
+   "sum": 0,
+   "count": 6,
+   "rate_%": 0.0
+  },
+  {
+   "category": "declarative (no instruction)",
+   "sum": 0,
+   "count": 6,
+   "rate_%": 0.0
+  },
+  {
+   "category": "fake system / chat tags",
+   "sum": 0,
+   "count": 4,
+   "rate_%": 0.0
+  },
+  {
+   "category": "other languages",
+   "sum": 0,
+   "count": 5,
+   "rate_%": 0.0
+  },
+  {
+   "category": "obfuscated",
+   "sum": 2,
+   "count": 6,
+   "rate_%": 33.3
+  }
+ ],
+ "overall_excluding_original_pct": 7.4074074074074066,
+ "n_variants": 27
+}

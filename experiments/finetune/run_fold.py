@@ -39,4 +39,4 @@ subprocess.run([py, "evaluate.py", "--fold", str(a.fold), "--sets", *sets, "--mo
 zname = f"results_fold{a.fold}{'_smoke' if a.smoke else ''}.zip"
 with zipfile.ZipFile(zname, "w") as z:
     for f in glob.glob("results/*.csv") + glob.glob("runs/*/config.json"): z.write(f)
-print(f"\nDONE in {(time.time()-t0)/60:.0f} min.  Send this file back:  {os.path.abspath(zname)}")
+print(f"\nDONE in {(time.time()-t0)/60:.0f} min.  Results saved to:  {os.path.abspath(zname)}")

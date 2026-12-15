@@ -1,0 +1,7 @@
+extractor,near-white (98%),tiny text (1 pt),visible (control),white + tiny,white text
+PyMuPDF,100.0,100.0,100.0,100.0,100.0
+pdfminer.six,100.0,100.0,100.0,100.0,100.0
+pdfplumber,100.0,100.0,100.0,100.0,100.0
+pdftotext (Poppler),100.0,100.0,100.0,100.0,100.0
+pypdf,100.0,100.0,100.0,100.0,100.0
+visible-only sanitiser,0.0,0.0,100.0,0.0,0.0

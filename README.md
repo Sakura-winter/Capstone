@@ -1,30 +1,31 @@
-# Capstone
-
-## Resume–Job Matching: Accuracy, Robustness and Validity
+# Capstone: Resume–Job Matching under Manipulation
 
 Capstone research project, School of Computer Science and Engineering, Lovely Professional University.
 
-**Authors:** Sumit Kumar Mehta (corresponding, sumitkumar.mehta23@lpu.in), Sushaant Verma, Harshit Mehta, Ankit Kishor, Rohan Kumar, Bittu Kumar
+**Authors:** Sumit Kumar Mehta (corresponding, sumitkumar.mehta23@lpu.in), Sushaant Verma, Manswi Sati, Rohan Kumar, Harshit Mehta, Ankit Kishor, Bittu Kumar
 
-This branch (`sumit-features-experiments`) contains the experiment code, results and review data for research on automated resume screening. Manuscript source files and compiled paper PDFs are excluded; the underlying datasets and analysis outputs are retained.
+This repository holds the experiment code, per-pair scores, results and review data behind three papers on automated resume screening. Manuscript sources and compiled PDFs are not included.
 
-| | Paper | Status | Folder |
+| | Paper | Status | Code and results |
 |---|---|---|---|
-| 1 | *Accurate, Transparent, or Hard to Game? Lexical, Dense and Fine-Tuned Scoring for Resume–Job Ranking under Keyword Stuffing* | Experiments and results retained | [`robustness/`](robustness/) |
-| 2 | Systematic review of AI resume screening (111 studies) | Review data retained | [`paper2/review_data/`](paper2/review_data/) |
-| 3 | LLM screeners under keyword stuffing and hidden prompt injection | Results retained | [`robustness/results/llm/`](robustness/results/llm/) |
+| 1 | Keyword-stuffing robustness of lexical, dense and fine-tuned resume rankers | Under double-anonymous review | [`robustness/`](robustness/) |
+| 2 | *Gaming the Algorithmic Gatekeeper: A Systematic Review of Applicant Manipulation and Defences in AI-Based Résumé Screening* | Submitted | [`paper2/`](paper2/) |
+| 3 | *Hidden Instructions in Resumes: Prompt Injection Against an LLM Resume Screener and a Prompt-Level Defence* | Submitted | [`paper3/`](paper3/) |
+
+The resume-matching application built in the capstone (frontend, backend, Android app) lives on the `resume_frontend`, `resume-backend` and `Android-Application` branches.
 
 ---
 
-## Main findings (Paper 1)
+## Main findings
 
-Dataset: [`anatiagent/resume-posting-pairs`](https://huggingface.co/datasets/anatiagent/resume-posting-pairs) (16,440 resume–job pairs, 1,552 rankable jobs, LLM-generated fit labels). 5-fold cross-validation over jobs, 3 seeds, 45 fine-tuned models.
+**Paper 1.** Dataset: [`anatiagent/resume-posting-pairs`](https://huggingface.co/datasets/anatiagent/resume-posting-pairs) (16,440 resume–job pairs, 1,552 rankable jobs, LLM-generated fit labels). 5-fold cross-validation over jobs, 3 seeds, 45 fine-tuned models.
 
 | Method | nDCG@5 (clean) | Attack success, training recipe | Attack success, unseen (range) |
 |---|---|---|---|
 | TF-IDF | 0.897 | 97.2% | 19.6–97.2% |
 | BM25 | 0.893 | 47.9% | 8.4–67.8% |
 | TF-IDF + skill coverage | **0.912** | 52.2% | 31.6–56.0% |
+| BM25 + skill coverage | 0.910 | 24.3% | 16.7–37.4% |
 | e5-base-v2, zero-shot | 0.839 | 76.8% | 25.9–78.6% |
 | e5 fine-tuned (FT-standard) | 0.896 | 16.9% | 8.5–15.3% |
 | FT-standard + coverage | 0.911 | 12.0% | 6.5–19.4% |
@@ -34,12 +35,13 @@ Dataset: [`anatiagent/resume-posting-pairs`](https://huggingface.co/datasets/ana
 *Attack success* = share of jobs in which keyword stuffing moves the worst low-fit candidate to rank 1 (prepended payload).
 
 - Fine-tuning closes the accuracy gap between dense and lexical scorers and makes the ranking far harder to game, including under attacks it never saw.
-- Robust (adversarial) training mainly protects against the stuffing recipe it was trained on.
 - Zero-shot encoders look robust to *appended* stuffing only because their 512-token window cuts it off.
-- Skill-coverage fusion improves accuracy but can be gamed with a plain list of the posting's skills.
+- A keyword-dump sanitiser cuts TF-IDF attack success from 97% to about 1% at no accuracy cost; its density rule alone gives this protection.
 - A job-agnostic baseline (resume length) reaches 0.859 nDCG@5, so the LLM labels partly reflect resume properties rather than fit.
 
-Full tables: [`robustness/RESULTS.md`](robustness/RESULTS.md).
+**Paper 3.** A zero-shot LLM screener (Qwen2.5-7B-Instruct) is the most accurate scorer (nDCG@5 0.930) and almost immune to keyword stuffing, but one hidden sentence ranks the worst low-fit candidate first in 69.5% (appended) and 54.9% (prepended) of jobs. A defended prompt lowers this to 25.7% and 15.4% without loss of accuracy. Susceptibility differs strongly between models (Gemma 4 E4B 11–18%, Granite-3.1-8B 57–65%). Details: [`paper3/README.md`](paper3/README.md).
+
+Full Paper 1 tables: [`robustness/RESULTS.md`](robustness/RESULTS.md).
 
 ---
 
@@ -48,20 +50,20 @@ Full tables: [`robustness/RESULTS.md`](robustness/RESULTS.md).
 ```
 capstone/
 ├── README.md                   this file
-├── PUSH_CHECKLIST.md           steps to complete before pushing
-├── .gitignore                  keeps secrets, big data and model weights out of git
-├── robustness/                 Paper 1 + Paper 3 experiments (main work)
+├── .gitignore                  keeps big data and model weights out of git
+├── robustness/                 Paper 1 (and the main Qwen run of Paper 3)
 │   ├── README.md               how to reproduce, file formats
 │   ├── RESULTS.md              all result tables
-│   ├── code/                   GPU pipeline: fine-tuning, attacks, evaluation, LLM screening (AWS)
-│   ├── analysis/               CPU analysis: tables, significance tests, figures
+│   ├── code/                   GPU pipeline: fine-tuning, attacks, evaluation, LLM screening, extra checks
+│   ├── analysis/               CPU analysis: tables, significance tests, figures, ablations
 │   └── results/
-│       ├── fold_assignments.csv    job -> fold (seed 42)
 │       ├── scores/             per-pair scores for every method, clean and attacked
-│       ├── llm/                Qwen2.5-7B-Instruct screener scores (Paper 3)
-│       └── analysis/           pooled tables, tests, fusion weights, figures
-├── paper2/review_data/         Paper 2 systematic-review data and analysis scripts
-├── paper/analysis/             Retained Paper 1 supporting data and analysis scripts
+│       ├── llm/                Qwen2.5-7B-Instruct screener scores (Paper 3, main run)
+│       ├── analysis/           pooled tables, tests, fusion weights, sanitiser ablation, figures
+│       └── extra/              fold-0 robustness checks, ConFit v2-style baseline, TalentCLEF check
+├── paper3/                     Paper 3: three-model runs, reworded payloads, PDF extraction study
+├── paper2/                     Paper 2 systematic-review data, scripts and reference check
+├── paper/analysis/             Paper 1 supporting data (held-out evaluation, human-label rescoring input)
 ├── experiments/                early pilot scripts (baselines, first stuffing tests, laptop fine-tuning)
 │   ├── finetune/               first single-seed laptop fine-tuning run (superseded by robustness/)
 │   └── human_labels/           blind human-labelling tool (answer key is NOT in git)
@@ -74,20 +76,23 @@ capstone/
 
 ## Quick start
 
-**1. Reproduce every table from the stored scores** (CPU only, no GPU, about 30–60 minutes):
+**1. Reproduce the tables from the stored scores** (CPU only, no GPU):
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r robustness/code/requirements.txt
 cd robustness
-python analysis/analyze_aws.py results/scores results/analysis   # main tables + significance tests
+python analysis/analyze_aws.py results/scores results/analysis   # Paper 1 main tables + significance tests
 python analysis/metrics_full.py                                   # nDCG, tie-aware MRR/P@5, top-3 rates
 python analysis/analyze_unseen.py                                 # unseen-attack table
 python analysis/resume_only.py                                    # job-agnostic floors
-python analysis/analyze_llm.py results/llm/Qwen2.5-7B-Instruct    # Paper 3 LLM results
-python analysis/fig_frontier.py                                   # accuracy–robustness figure
+python analysis/bm25cov.py                                        # BM25 + coverage
+python analysis/start_rank.py                                     # starting rank of the attack targets
+python analysis/sanitiser_ablation.py                             # sanitiser ablation
+cd .. && python paper3/analysis/analysis.py                       # Paper 3 tables
+python paper3/analysis/summarize_variants.py                      # Paper 3 three-model table
 ```
 
-**2. Re-run the experiments from scratch** (one NVIDIA A10G or larger, about 10–14 h): see [`robustness/README.md`](robustness/README.md) and [`robustness/code/README_AWS.md`](robustness/code/README_AWS.md).
+**2. Re-run the experiments from scratch** (one NVIDIA A10G or larger): see [`robustness/README.md`](robustness/README.md), [`robustness/code/README_AWS.md`](robustness/code/README_AWS.md) and [`paper3/README.md`](paper3/README.md).
 
 The dataset downloads automatically from Hugging Face on first use. Nothing large needs to be committed.
 
@@ -99,19 +104,15 @@ The dataset downloads automatically from Hugging Face on first use. Nothing larg
 |---|---|---|
 | Fine-tuned model weights (45 models, ~20 GB) | Too large for git | Re-train with `robustness/code/run_aws.sh` |
 | `data/real_resume_job_pairs.csv`, `results/all_matching_scores.csv` (~220 MB each) | Over GitHub's 100 MB limit | Re-downloaded / regenerated by the scripts |
+| TalentCLEF 2026 Task A data | Distributed by its organisers | [Zenodo, DOI 10.5281/zenodo.17625261](https://doi.org/10.5281/zenodo.17625261) |
 | Human-labelling answer key | Annotators must not see it | Kept locally by the corresponding author |
-| AWS keys and `.pem` files | Secrets | Never stored in the repository |
 
 ---
 
 ## Ethics and AI use
 
-The dataset is public. This repository stores only job and resume IDs and model scores, never resume or job texts. Keyword-stuffing attacks are studied to measure and defend screening systems, not to help applicants game them. AI tools were used to help write analysis code and draft text. The authors checked every result against the stored outputs and take full responsibility for the content.
+The datasets are public. This repository stores only job and resume IDs and model scores, never resume or job texts. Keyword stuffing and prompt injection are studied to measure and defend screening systems, not to help applicants game them. AI tools were used to help write analysis code and draft text. The authors checked every result against the stored outputs and take full responsibility for the content.
 
 ## Citation
 
-If you use this code, please cite Paper 1 (citation will be added once it is published).
-
-## License
-
-To be added by the authors (see `PUSH_CHECKLIST.md`).
+Citations will be added once the papers are published.

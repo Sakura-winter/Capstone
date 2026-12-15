@@ -1,6 +1,6 @@
 # Robustness experiments (Paper 1 and Paper 3)
 
-This folder holds everything needed to reproduce Paper 1 (`../paper1_robustness/`) and the LLM results for Paper 3.
+This folder holds everything needed to reproduce Paper 1 and the main Qwen2.5-7B-Instruct run of Paper 3 (the rest of Paper 3 is in [`../paper3/`](../paper3/)).
 
 ```
 robustness/
@@ -10,6 +10,10 @@ robustness/
 │   ├── evaluate_v3.py    scores every method on its test fold (+ held-out), clean and stuffed
 │   ├── evaluate_unseen.py  four attacks never seen in training (once10, top20, skills, sentence)
 │   ├── llm_screen.py     Qwen2.5-7B-Instruct as a screener (Paper 3), resumable
+│   ├── p1_extra.py       fold-0 robustness checks: own-worst target, related-term stuffing, starting ranks
+│   ├── confit_lite.py    ConFit v2-style baseline (hypothetical resumes + runner-up hard negatives)
+│   ├── run_tc.sh, run_confit.sh   GPU runs for the extra checks (fold 0, seed 1)
+│   ├── tc_eval/talentclef_eval.py TalentCLEF 2026 Task A check (data from Zenodo, see main README)
 │   ├── run_aws.sh        full pipeline: setup → train (45 models) → eval → llm; stops the machine at the end
 │   ├── run_unseen.sh     unseen-attack evaluation (~15 min after training)
 │   ├── smoke_test.sh     5-minute end-to-end check before the long run
@@ -22,12 +26,16 @@ robustness/
 │   ├── analyze_unseen.py rank-1/top-3 under unseen attacks, per-job results
 │   ├── resume_only.py    job-agnostic floors (resume length, skill count, centroid similarity)
 │   ├── analyze_llm.py    Paper 3 LLM screener tables
-│   └── fig_frontier.py   accuracy–robustness figure
+│   ├── fig_frontier.py   accuracy–robustness figure
+│   ├── bm25cov.py        BM25 + coverage fusion (accuracy, attacks, MRR/P@5, top-3)
+│   ├── start_rank.py     starting rank of the attack targets under every scorer
+│   └── sanitiser_ablation.py  which part of the sanitiser does the work
 ├── results/
 │   ├── fold_assignments.csv
 │   ├── scores/           see "File formats" below
 │   ├── llm/Qwen2.5-7B-Instruct/   96 resumable chunks
-│   └── analysis/         generated tables (CSV) and figures
+│   ├── analysis/         generated tables (CSV) and figures, incl. ablation_*.csv
+│   └── extra/            fold0_checks/, confit_style/, talentclef/ (outputs of the extra GPU runs)
 └── RESULTS.md            all result tables in one place
 ```
 
@@ -69,7 +77,6 @@ bash code/smoke_test.sh     # ~5 min sanity check
 bash code/run_aws.sh        # ~10–14 h: 45 trainings, evaluation, LLM screening; resumable
 bash code/run_unseen.sh     # ~15 min: unseen attacks
 ```
-Cost: about USD 1 per hour on an on-demand AWS g5.xlarge (us-east-1) at the time of our run; check current pricing.
 
 ## File formats
 

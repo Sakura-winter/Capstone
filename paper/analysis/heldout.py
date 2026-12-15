@@ -1,7 +1,7 @@
 import lib, numpy as np, pandas as pd, torch, time
 from sentence_transformers import SentenceTransformer
 torch.set_num_threads(2)
-h=lib.load('/home/claude/data_dl/heldout_scraped/2026-10/pair_dataset_resume_first_jev-1.13_q1_cap10_minp0.6_rw50_pw30_unbalanced.csv')
+import os; h=lib.load(os.path.join(os.environ.get('DATA_DIR','data/hf'),'heldout_scraped/2026-10/pair_dataset_resume_first_jev-1.13_q1_cap10_minp0.6_rw50_pw30_unbalanced.csv'))
 h['tfidf_score']=lib.tfidf(h); h['cov']=lib.coverage(h)
 R=h.resume_text_clean.astype(str).tolist(); J=h.job_description.astype(str).tolist()
 uj=list(dict.fromkeys(J)); 

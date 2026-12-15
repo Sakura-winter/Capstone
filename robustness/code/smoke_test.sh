@@ -36,4 +36,4 @@ if a:
     d=pd.concat(pd.read_csv(x) for x in a); print("   LLM mean score under attack:", d.groupby('attack').score.mean().round(2).to_dict())
 PY
 nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv
-if [ $ok = 1 ]; then echo "SMOKE TEST PASSED - send this whole output to Claude"; else echo "SMOKE TEST HAD FAILURES - send this whole output to Claude"; fi
+if [ $ok = 1 ]; then echo "SMOKE TEST PASSED"; else echo "SMOKE TEST HAD FAILURES - check the output above"; fi
