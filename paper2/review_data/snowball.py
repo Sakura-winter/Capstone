@@ -1,4 +1,4 @@
-import json, urllib.request, urllib.parse, time, re
+import json, os, urllib.request, urllib.parse, time, re
 def get(url):
     for t in range(8):
         try: return json.load(urllib.request.urlopen(url,timeout=90))
@@ -13,7 +13,7 @@ def slim(w):
     return {"id":w["id"],"doi":w.get("doi"),"title":w.get("title") or "","year":w.get("publication_year"),"venue":src.get("display_name"),
             "type":w.get("type"),"cites":w.get("cited_by_count"),"authors":[a["author"]["display_name"] for a in w.get("authorships",[])],"abstract":abstract(w)}
 # OpenAlex ids of included studies: resolve by DOI
-bib=open('/home/claude/paper2/references.bib').read()
+bib=open(os.environ.get('REFERENCES_BIB','references.bib')).read()   # the review's BibTeX file
 exec(open('included.py').read())
 keys=[s[0] for s in S]
 dois={}

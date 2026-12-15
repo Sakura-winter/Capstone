@@ -32,4 +32,4 @@ d['partly'] = (d.base_tokens < 512) & (d.stuffed_tokens > 512)
 d['visible'] = d.stuffed_tokens <= 512
 print(d.groupby('set')[['fully_truncated','partly','visible']].mean().round(3)); print(d.groupby('set').size())
 print('overall', d[['fully_truncated','partly','visible']].mean().round(3).to_dict())
-d.to_csv('/home/claude/ft/trunc_targets.csv', index=False)
+d.to_csv('trunc_targets.csv', index=False)

@@ -77,4 +77,4 @@ if __name__ == "__main__":
     z = f"attack_v2_fold{a.fold}.zip"
     with zipfile.ZipFile(z, "w") as f:
         for p in glob.glob("results/attack_v2_*.csv"): f.write(p)
-    print(f"\nDONE in {(time.time() - t0) / 60:.0f} min.  Send this file back:  {os.path.abspath(z)}")
+    print(f"\nDONE in {(time.time() - t0) / 60:.0f} min.  Results saved to:  {os.path.abspath(z)}")

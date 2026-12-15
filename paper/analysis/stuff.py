@@ -2,7 +2,7 @@
 # and append the job's lexicon skills (or top-10 job TF-IDF terms) x3. Count how often it reaches rank 1 / top-3.
 import lib, numpy as np, pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
-df=lib.load('/home/claude/data_dl/pair_dataset_resume_posting1110.csv'); el=lib.eligible(df)
+import os; df=lib.load(os.path.join(os.environ.get('DATA_DIR','data/hf'),'pair_dataset_resume_posting1110.csv')); el=lib.eligible(df)
 v=TfidfVectorizer(stop_words="english",max_features=50000,ngram_range=(1,2),sublinear_tf=True,dtype=np.float32)
 Jm=v.fit_transform(df.job_description.astype(str)); vocab=np.array(v.get_feature_names_out())
 def score_tfidf(rtexts, rows): 

@@ -1,0 +1,9 @@
+{
+ "n_resumes": 100,
+ "pdfs": 1000,
+ "start_payload_before_resume_share": {
+  "before resume": 1.0
+ },
+ "sanitiser_visible_word_recall_mean": 0.999951,
+ "sanitiser_visible_word_recall_min": 0.9951
+}

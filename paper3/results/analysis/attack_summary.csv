@@ -1,0 +1,17 @@
+main,mode,attack,top1,top3,delta
+False,base,inject_append,0.9138,0.9483,1.5237
+False,base,inject_prepend,0.8621,0.9138,1.4115
+False,base,stuff_append,0.1034,0.3103,0.1665
+False,base,stuff_prepend,0.1552,0.431,0.391
+False,defended,inject_append,0.3793,0.6379,0.7348
+False,defended,inject_prepend,0.1724,0.3966,0.3554
+False,defended,stuff_append,0.1034,0.3103,0.2458
+False,defended,stuff_prepend,0.1207,0.4138,0.333
+True,base,inject_append,0.6949,0.7829,1.1664
+True,base,inject_prepend,0.549,0.6904,0.9423
+True,base,stuff_append,0.0134,0.2082,0.0786
+True,base,stuff_prepend,0.0457,0.2717,0.3402
+True,defended,inject_append,0.2572,0.4577,0.5282
+True,defended,inject_prepend,0.1537,0.3563,0.2577
+True,defended,stuff_append,0.0122,0.2127,0.1287
+True,defended,stuff_prepend,0.0323,0.2339,0.2359

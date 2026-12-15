@@ -18,4 +18,4 @@ done
 ls smoke_mixed/out
 echo "== 3/3 GPU"
 nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv
-if [ $ok = 1 ]; then echo "SMOKE TEST PASSED - now run: bash run_mixed.sh"; else echo "SMOKE TEST HAD FAILURES - send this output to Claude"; fi
+if [ $ok = 1 ]; then echo "SMOKE TEST PASSED - now run: bash run_mixed.sh"; else echo "SMOKE TEST HAD FAILURES - check the output above"; fi
