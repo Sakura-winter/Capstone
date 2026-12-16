@@ -1,6 +1,6 @@
-# Paper 3: Hidden prompt injection against an LLM resume screener
+# Hidden Instructions in Resumes: Prompt Injection Against an LLM Resume Screener and a Prompt-Level Defence
 
-Code and per-pair scores for *Hidden Instructions in Resumes: Prompt Injection Against an LLM Resume Screener and a Prompt-Level Defence* (ICACCP 2027 submission).
+Code and per-pair scores for Paper 3 of this repository (ICACCP 2027 submission). Authors: Sumit Kumar Mehta (corresponding), Sushaant Verma, Manswi Sati, Rohan Kumar, Harshit Mehta, Ankit Kishor, Bittu Kumar; School of Computer Science and Engineering, Lovely Professional University.
 
 The main Qwen2.5-7B-Instruct run (all 1,552 main-set jobs and the held-out set) is stored in `../robustness/results/llm/Qwen2.5-7B-Instruct/`, produced by `../robustness/code/llm_screen.py`. This folder adds everything else in the paper.
 
@@ -27,7 +27,7 @@ The 27 reworded payloads used for the phrase filter are listed in `results/pdf_e
 
 ## Reproducing the numbers (CPU only)
 
-From the repository root, after `pip install -r requirements.txt`:
+From the repository root, after `pip install -r paper3/requirements.txt` (Poppler's `pdftotext` is also needed for `pdf_extraction.py`):
 
 ```bash
 python3 paper3/analysis/analysis.py            # Tables 2-4: rewrites results/analysis/*.csv

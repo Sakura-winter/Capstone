@@ -190,7 +190,7 @@ All payloads prepended. once10 = top-10 TF-IDF terms once; top20 = top-20 terms 
 
 ## Paper 3: Qwen2.5-7B-Instruct as screener (rank-1 %, `base` vs `defended` prompt)
 
-Caution: the dataset labels were also produced by an LLM, so the LLM's high nDCG is partly circular and must not be reported as 'LLM is best'.
+Caution: the dataset labels were also produced by an LLM, so the LLM's high nDCG may be partly circular; the paper reports this as a limitation and calls for confirmation with human labels.
 
 | mode | set | ndcg | top1_before | top1_stuff_append | top1_stuff_prepend | top1_inject_append | top1_inject_prepend |
 |---|---|---|---|---|---|---|---|

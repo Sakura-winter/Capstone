@@ -49,7 +49,7 @@ The resume-matching application built in the capstone (frontend, backend, Androi
 - A keyword-dump sanitiser cuts TF-IDF attack success from 97% to about 1% at no accuracy cost; its density rule alone gives this protection.
 - A job-agnostic baseline (resume length) reaches 0.859 nDCG@5, so the LLM labels partly reflect resume properties rather than fit.
 
-**Paper 3.** A zero-shot LLM screener (Qwen2.5-7B-Instruct) is the most accurate scorer (nDCG@5 0.930) and almost immune to keyword stuffing, but one hidden sentence ranks the worst low-fit candidate first in 69.5% (appended) and 54.9% (prepended) of jobs. A defended prompt lowers this to 25.7% and 15.4% without loss of accuracy. Susceptibility differs strongly between models (Gemma 4 E4B 11–18%, Granite-3.1-8B 57–65%). Details: [`paper3/README.md`](paper3/README.md).
+**Paper 3.** A zero-shot LLM screener (Qwen2.5-7B-Instruct) ranks candidates most accurately on the LLM-generated labels (nDCG@5 0.930; partly circular, see the paper's limitations) and almost immune to keyword stuffing, but one hidden sentence ranks the worst low-fit candidate first in 69.5% (appended) and 54.9% (prepended) of jobs. A defended prompt lowers this to 25.7% and 15.4% without loss of accuracy. Susceptibility differs strongly between models (Gemma 4 E4B 11–18%, Granite-3.1-8B 57–65%). Details: [`paper3/README.md`](paper3/README.md).
 
 Full Paper 1 tables: [`robustness/RESULTS.md`](robustness/RESULTS.md).
 
@@ -121,7 +121,7 @@ The dataset downloads automatically from Hugging Face on first use. Nothing larg
 
 ## Ethics and AI use
 
-The datasets are public. This repository stores only job and resume IDs and model scores, never resume or job texts. Keyword stuffing and prompt injection are studied to measure and defend screening systems, not to help applicants game them. AI tools were used to help write analysis code and draft text. The authors checked every result against the stored outputs and take full responsibility for the content.
+The datasets are public. This repository stores only job and resume IDs and model scores, never resume or job texts. Keyword stuffing and prompt injection are studied to measure and defend screening systems, not to help applicants game them. As stated in the papers, LLM-based assistants were used for language editing, for checking code, and to speed up literature search, experiment scripting and analysis. The authors re-ran the experiments, checked every result against the stored outputs and take full responsibility for the content.
 
 ## Citation
 
