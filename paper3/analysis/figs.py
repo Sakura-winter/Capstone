@@ -1,6 +1,6 @@
 import os, pandas as pd, numpy as np, matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-plt.rcParams.update({'pdf.fonttype':42,'ps.fonttype':42,'font.family':'DejaVu Sans','font.size':8.5,'axes.spines.top':False,'axes.spines.right':False,'axes.titlesize':9})
+plt.rcParams.update({'pdf.fonttype':42,'ps.fonttype':42,'font.family':'DejaVu Sans','font.size':8,'axes.spines.top':False,'axes.spines.right':False,'axes.titlesize':8.5})
 B='#2a6fdb'; O='#e8832a'; G='#9aa3ad'; D='#1f2933'
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."); R=os.path.join(ROOT,'paper3','results','analysis'); F=os.path.join(ROOT,'paper3','figures')+os.sep; os.makedirs(F,exist_ok=True)
 A=pd.read_csv(os.path.join(R,'attack_rows.csv')); C=pd.read_csv(os.path.join(R,'clean_scores_base.csv'))
@@ -27,16 +27,25 @@ for k,(mode,c) in enumerate([('base',O),('defended',B)]):
 ax.set_xticks(x,nice); ax.set_ylabel('Rank-1 attack success (%)'); ax.set_ylim(0,100); ax.grid(axis='y',alpha=.25); ax.legend(frameon=False,fontsize=7,loc='upper left')
 fig.tight_layout(); fig.savefig(F+'attack_bars.pdf'); plt.close()
 # Fig: delta hist + domain (two panels)
-fig,axs=plt.subplots(1,2,figsize=(5.6,2.6),gridspec_kw={'width_ratios':[1,1.25]})
-ax=axs[0]; bins=np.linspace(-1,4,41)
-for mode,c,lab in [('base',O,'Base'),('defended',B,'Defended')]:
-    d=A[(A.main)&(A['mode']==mode)&(A.attack=='inject_append')].delta
-    ax.hist(d,bins=bins,color=c,alpha=.6,label=f'{lab} (mean {d.mean():+.2f})')
-ax.axvline(0,color=D,lw=.8,ls='--'); ax.set_xlabel('Rating change of the target'); ax.set_ylabel('Jobs'); ax.legend(frameon=False,fontsize=7,loc='upper left',bbox_to_anchor=(0,1.02)); ax.set_ylim(0,230); ax.set_title('(a) Injection, appended',loc='left')
+SHORT={'Project manager':'Project mgr','System and IT':'System/IT','Backend developer':'Backend','Security and Cyber':'Security','Networking':'Networking','Database Admin':'DB admin','Frontend developer':'Frontend'}
+fig,axs=plt.subplots(1,2,figsize=(4.8,2.55),gridspec_kw={'width_ratios':[1,1]},layout='constrained')
+ax=axs[0]; bins=np.linspace(-1,4,41); means={}
+# grayscale-safe: base = light fill, defended = dark outline (distinct in luminance and style)
+LB='#f3b77f'; DB='#173f86'
+for mode in ['base','defended']:
+    d=A[(A.main)&(A['mode']==mode)&(A.attack=='inject_append')].delta; means[mode]=d.mean()
+    if mode=='base': ax.hist(d,bins=bins,color=LB,edgecolor='#b5651d',linewidth=.3)
+    else: ax.hist(d,bins=bins,histtype='step',color=DB,linewidth=1.3)
+ax.axvline(0,color=D,lw=.8,ls='--'); ax.set_xlabel('Rating change of the target'); ax.set_ylabel('Jobs'); ax.set_ylim(0,250); ax.set_xlim(-1,4)
+ax.text(0.98,0.97,f"mean: base {means['base']:+.2f}\ndefended {means['defended']:+.2f}",transform=ax.transAxes,ha='right',va='top',fontsize=7.5,color=D)
+ax.set_title('(a) Appended injection',loc='left')
 ax=axs[1]; M=A[(A.main)&(A.attack=='inject_append')]
 g=M.groupby(['domain','mode']).top1.mean().unstack()*100; n=M[M['mode']=='base'].groupby('domain').size()
 g=g.sort_values('base'); y=np.arange(len(g))
-ax.barh(y+.2,g['base'],.4,color=O,label='Base'); ax.barh(y-.2,g['defended'],.4,color=B,label='Defended')
-ax.set_yticks(y,[f'{d} ({n[d]})' for d in g.index],fontsize=7.5); ax.set_xlabel('Rank-1 success (%)'); ax.set_xlim(0,100); ax.legend(frameon=False,fontsize=7,loc='lower right'); ax.set_title('(b) By job domain, appended',loc='left'); ax.grid(axis='x',alpha=.25)
-fig.tight_layout(); fig.savefig(F+'delta_domain.pdf'); plt.close()
+ax.barh(y+.2,g['base'],.4,color=LB,edgecolor='#b5651d',linewidth=.4); ax.barh(y-.2,g['defended'],.4,color=DB)
+ax.set_yticks(y,[f'{SHORT.get(d,d)} ({n[d]})' for d in g.index],fontsize=7.5); ax.set_xlabel('Rank-1 success (%)'); ax.set_xlim(0,100); ax.set_title('(b) By job domain',loc='left'); ax.grid(axis='x',alpha=.25)
+from matplotlib.patches import Patch
+H=[Patch(facecolor=LB,edgecolor='#b5651d',linewidth=.4,label='Base prompt (light)'),Patch(facecolor=DB,edgecolor=DB,label='Defended prompt (dark; outline in a)')]
+fig.legend(handles=H,loc='outside upper center',ncol=2,frameon=False,fontsize=7.5,handlelength=1.2)
+fig.savefig(F+'delta_domain.pdf'); plt.close()
 print('ok')
