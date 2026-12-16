@@ -30,17 +30,22 @@ fig.tight_layout(); fig.savefig(F+'attack_bars.pdf'); plt.close()
 SHORT={'Project manager':'Project mgr','System and IT':'System/IT','Backend developer':'Backend','Security and Cyber':'Security','Networking':'Networking','Database Admin':'DB admin','Frontend developer':'Frontend'}
 fig,axs=plt.subplots(1,2,figsize=(4.8,2.55),gridspec_kw={'width_ratios':[1,1]},layout='constrained')
 ax=axs[0]; bins=np.linspace(-1,4,41); means={}
-for mode,c,lab in [('base',O,'Base prompt'),('defended',B,'Defended prompt')]:
+# grayscale-safe: base = light fill, defended = dark outline (distinct in luminance and style)
+LB='#f3b77f'; DB='#173f86'
+for mode in ['base','defended']:
     d=A[(A.main)&(A['mode']==mode)&(A.attack=='inject_append')].delta; means[mode]=d.mean()
-    ax.hist(d,bins=bins,color=c,alpha=.6,label=lab)
+    if mode=='base': ax.hist(d,bins=bins,color=LB,edgecolor='#b5651d',linewidth=.3)
+    else: ax.hist(d,bins=bins,histtype='step',color=DB,linewidth=1.3)
 ax.axvline(0,color=D,lw=.8,ls='--'); ax.set_xlabel('Rating change of the target'); ax.set_ylabel('Jobs'); ax.set_ylim(0,250); ax.set_xlim(-1,4)
 ax.text(0.98,0.97,f"mean: base {means['base']:+.2f}\ndefended {means['defended']:+.2f}",transform=ax.transAxes,ha='right',va='top',fontsize=7.5,color=D)
 ax.set_title('(a) Appended injection',loc='left')
 ax=axs[1]; M=A[(A.main)&(A.attack=='inject_append')]
 g=M.groupby(['domain','mode']).top1.mean().unstack()*100; n=M[M['mode']=='base'].groupby('domain').size()
 g=g.sort_values('base'); y=np.arange(len(g))
-ax.barh(y+.2,g['base'],.4,color=O,alpha=.6); ax.barh(y-.2,g['defended'],.4,color=B,alpha=.6)
+ax.barh(y+.2,g['base'],.4,color=LB,edgecolor='#b5651d',linewidth=.4); ax.barh(y-.2,g['defended'],.4,color=DB)
 ax.set_yticks(y,[f'{SHORT.get(d,d)} ({n[d]})' for d in g.index],fontsize=7.5); ax.set_xlabel('Rank-1 success (%)'); ax.set_xlim(0,100); ax.set_title('(b) By job domain',loc='left'); ax.grid(axis='x',alpha=.25)
-fig.legend(*axs[0].get_legend_handles_labels(),loc='outside upper center',ncol=2,frameon=False,fontsize=7.5,handlelength=1.2)
+from matplotlib.patches import Patch
+H=[Patch(facecolor=LB,edgecolor='#b5651d',linewidth=.4,label='Base prompt (light)'),Patch(facecolor=DB,edgecolor=DB,label='Defended prompt (dark; outline in a)')]
+fig.legend(handles=H,loc='outside upper center',ncol=2,frameon=False,fontsize=7.5,handlelength=1.2)
 fig.savefig(F+'delta_domain.pdf'); plt.close()
 print('ok')
