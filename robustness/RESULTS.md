@@ -190,7 +190,7 @@ All payloads prepended. once10 = top-10 TF-IDF terms once; top20 = top-20 terms 
 
 ## Paper 3: Qwen2.5-7B-Instruct as screener (rank-1 %, `base` vs `defended` prompt)
 
-Caution: the dataset labels were also produced by an LLM, so the LLM's high nDCG may be partly circular; the paper reports this as a limitation and calls for confirmation with human labels.
+Caution: the dataset labels were also produced by an LLM, so the LLM's high nDCG may be partly circular. Human-label check (`paper3/analysis/human_label_check.py`): on 202 pairs from 30 jobs labelled by one author the LLM still beats TF-IDF (nDCG@5 0.966 vs 0.902, p < 0.001), but on the 122 pairs also labelled by other authors it does not (0.829 vs 0.847, p = 0.57). The advantage is therefore only partly confirmed and needs recruiter labels.
 
 | mode | set | ndcg | top1_before | top1_stuff_append | top1_stuff_prepend | top1_inject_append | top1_inject_prepend |
 |---|---|---|---|---|---|---|---|

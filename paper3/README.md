@@ -7,7 +7,7 @@ The main Qwen2.5-7B-Instruct run (all 1,552 main-set jobs and the held-out set) 
 | Folder | Contents | Paper |
 |---|---|---|
 | `code/` | `llm_screen.py` (scorer: expected rating from next-token probabilities of "1"–"5"), `llm_variants.py` (three models × five payloads × two positions × two prompts on 300 jobs), `run_all.sh` (one-command GPU run), `run_main_exact.sh` (optional one-prompt-at-a-time rerun), helper modules used for the run | Sec. 3–4, 5.4 |
-| `analysis/` | `analysis.py` (Tables 2–4, Fig. 3, rating statistics), `figs.py` (figures), `summarize_variants.py` (Table 5), `compare_batched_exact.py` (batching check in Sec. 4) | Sec. 5 |
+| `analysis/` | `analysis.py` (Tables 2–4, Fig. 3, rating statistics), `figs.py` (figures), `summarize_variants.py` (Table 5), `compare_batched_exact.py` (batching check in Sec. 4), `human_label_check.py` (LLM vs TF-IDF on the human labels; labels not in git while labelling is ongoing) | Sec. 4–6 |
 | `pdf_experiment/` | `pdf_extraction.py` (1,000 generated PDFs, five extractors, visible-text sanitiser), `detector_variants.py` (phrase filter vs. 27 reworded payloads) | Sec. 5.5 |
 | `results/analysis/` | outputs of `analysis.py` | Tables 2–4, Fig. 3 |
 | `results/variants/<model>/` | per-pair scores (`clean_*`, `attack_*`), `targets.csv`, `summary.csv`; `all_models_summary.csv` | Table 5 |
