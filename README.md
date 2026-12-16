@@ -2,13 +2,23 @@
 
 Capstone research project, School of Computer Science and Engineering, Lovely Professional University.
 
-**Authors:** Sumit Kumar Mehta (corresponding, sumitkumar.mehta23@lpu.in), Sushaant Verma, Manswi Sati, Rohan Kumar, Harshit Mehta, Ankit Kishor, Bittu Kumar
+**Authors:**
+
+| Author | ORCID |
+|---|---|
+| Sumit Kumar Mehta (corresponding, sumitkumar.mehta23@lpu.in) | [0009-0000-7708-3607](https://orcid.org/0009-0000-7708-3607) |
+| Sushaant Verma | [0009-0007-3181-2908](https://orcid.org/0009-0007-3181-2908) |
+| Manswi Sati | [0009-0007-9202-9773](https://orcid.org/0009-0007-9202-9773) |
+| Rohan Kumar | [0009-0006-2785-6775](https://orcid.org/0009-0006-2785-6775) |
+| Harshit Mehta | [0009-0004-5865-5269](https://orcid.org/0009-0004-5865-5269) |
+| Ankit Kishor | [0009-0009-2273-3743](https://orcid.org/0009-0009-2273-3743) |
+| Bittu Kumar | [0009-0001-9677-5702](https://orcid.org/0009-0001-9677-5702) |
 
 This repository holds the experiment code, per-pair scores, results and review data behind three papers on automated resume screening. Manuscript sources and compiled PDFs are not included.
 
 | | Paper | Status | Code and results |
 |---|---|---|---|
-| 1 | Keyword-stuffing robustness of lexical, dense and fine-tuned resume rankers | Under double-anonymous review | [`robustness/`](robustness/) |
+| 1 | Robustness of resume-ranking models (title withheld during review) | Under double-anonymous review | [`robustness/`](robustness/) |
 | 2 | *Gaming the Algorithmic Gatekeeper: A Systematic Review of Applicant Manipulation and Defences in AI-Based Résumé Screening* | Submitted | [`paper2/`](paper2/) |
 | 3 | *Hidden Instructions in Resumes: Prompt Injection Against an LLM Resume Screener and a Prompt-Level Defence* | Submitted | [`paper3/`](paper3/) |
 
