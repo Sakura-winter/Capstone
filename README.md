@@ -121,7 +121,7 @@ The dataset downloads automatically from Hugging Face on first use. Nothing larg
 
 ## Ethics and AI use
 
-The datasets are public. This repository stores only job and resume IDs and model scores, never resume or job texts. Keyword stuffing and prompt injection are studied to measure and defend screening systems, not to help applicants game them. AI tools were used to help write analysis code and draft text. The authors checked every result against the stored outputs and take full responsibility for the content.
+The datasets are public. This repository stores only job and resume IDs and model scores, never resume or job texts. Keyword stuffing and prompt injection are studied to measure and defend screening systems, not to help applicants game them. As stated in the papers, LLM-based assistants were used for language editing, for checking code, and to speed up literature search, experiment scripting and analysis. The authors re-ran the experiments, checked every result against the stored outputs and take full responsibility for the content.
 
 ## Citation
 

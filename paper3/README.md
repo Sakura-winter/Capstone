@@ -27,7 +27,7 @@ The 27 reworded payloads used for the phrase filter are listed in `results/pdf_e
 
 ## Reproducing the numbers (CPU only)
 
-From the repository root, after `pip install -r requirements.txt`:
+From the repository root, after `pip install -r paper3/requirements.txt` (Poppler's `pdftotext` is also needed for `pdf_extraction.py`):
 
 ```bash
 python3 paper3/analysis/analysis.py            # Tables 2-4: rewrites results/analysis/*.csv

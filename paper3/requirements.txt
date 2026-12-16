@@ -1,0 +1,13 @@
+# CPU reproduction of Paper 3 (tables, figures, PDF study)
+pandas
+numpy
+scipy
+scikit-learn
+matplotlib
+huggingface_hub
+pypdf
+pdfplumber
+pdfminer.six
+pymupdf
+reportlab
+# GPU re-run of the models additionally needs: torch, transformers, accelerate (see robustness/code/requirements.txt)
